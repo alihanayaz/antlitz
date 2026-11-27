@@ -1,5 +1,6 @@
 import { Separator, Text } from "antlitz";
 import { Link } from "antlitz/next";
+import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const sections = [
@@ -52,22 +53,52 @@ const sections = [
 
 export function SiteNav() {
   return (
-    <nav aria-label="Documentation" className="w-44 shrink-0">
-      <Link
-        href="/"
-        variant="plain"
-        className="inline-block text-lg font-semibold tracking-tight lg:text-xl"
-      >
-        antlitz
-      </Link>
+    <>
+      <div className="flex flex-col gap-4 md:hidden">
+        <div className="flex items-center justify-between">
+          <Home />
+          <ThemeToggle />
+        </div>
+        <MobileMenu>
+          <nav aria-label="Documentation">
+            <Sections idPrefix="mobile" />
+          </nav>
+        </MobileMenu>
+      </div>
 
-      <Separator decorative className="my-4" />
+      <nav aria-label="Documentation" className="hidden w-44 shrink-0 md:block">
+        <Home />
+        <Separator decorative className="my-4" />
+        <Sections idPrefix="desktop" />
+        <Separator decorative className="my-6" />
+        <ThemeToggle />
+      </nav>
+    </>
+  );
+}
 
-      <div className="flex flex-col gap-6">
-        {sections.map((section) => (
+function Home() {
+  return (
+    <Link
+      href="/"
+      variant="plain"
+      className="inline-block text-lg font-semibold tracking-tight lg:text-xl"
+    >
+      antlitz
+    </Link>
+  );
+}
+
+function Sections({ idPrefix }: { idPrefix: string }) {
+  return (
+    <div className="flex flex-col gap-6">
+      {sections.map((section) => {
+        const titleId = `${idPrefix}-${section.title}-nav`;
+
+        return (
           <div key={section.title} className="flex flex-col gap-2">
             <Text
-              id={`${section.title}-nav`}
+              id={titleId}
               size="xs"
               tone="subtle"
               className="font-mono tracking-wide uppercase"
@@ -75,8 +106,8 @@ export function SiteNav() {
               {section.title}
             </Text>
             <ul
-              aria-labelledby={`${section.title}-nav`}
-              className="flex flex-col gap-1.5"
+              aria-labelledby={titleId}
+              className="grid grid-cols-2 gap-x-6 gap-y-1.5 md:flex md:flex-col"
             >
               {section.items.map((item) => (
                 <li key={item.href}>
@@ -94,12 +125,8 @@ export function SiteNav() {
               ))}
             </ul>
           </div>
-        ))}
-      </div>
-
-      <Separator decorative className="my-6" />
-
-      <ThemeToggle />
-    </nav>
+        );
+      })}
+    </div>
   );
 }

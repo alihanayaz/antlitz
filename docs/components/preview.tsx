@@ -29,7 +29,7 @@ export async function Preview({
 
   return (
     <div className={cn("border-border my-6 border", isolate && "not-typeset")}>
-      <div className={cn("p-8", layouts[layout])}>
+      <div className={cn("p-4 md:p-8", layouts[layout])}>
         <Demo />
       </div>
       <pre className="border-border bg-muted-subtle overflow-x-auto border-t p-4 font-mono text-sm">
