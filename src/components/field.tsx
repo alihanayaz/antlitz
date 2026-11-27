@@ -41,7 +41,7 @@ export function Field({
   const generatedId = React.useId();
   const control = React.Children.only(children);
 
-  const id = controlId ?? control.props.id ?? generatedId;
+  const id = control.props.id ?? controlId ?? generatedId;
 
   const describedBy = fieldDescribedBy(
     id,
