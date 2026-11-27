@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { cn } from "antlitz";
+import { CodeBlock, cn } from "antlitz";
 
 const examplesDir = path.join(process.cwd(), "examples");
 
@@ -28,13 +28,15 @@ export async function Preview({
   const code = extract(source, name, file);
 
   return (
-    <div className={cn("border-border my-6 border", isolate && "not-typeset")}>
-      <div className={cn("p-4 md:p-8", layouts[layout])}>
-        <Demo />
+    <div className={cn("my-6", isolate && "not-typeset")}>
+      <div className="border-border border border-b-0 p-4 md:p-8">
+        <div className={layouts[layout]}>
+          <Demo />
+        </div>
       </div>
-      <pre className="border-border bg-muted-subtle overflow-x-auto border-t p-4 font-mono text-sm">
+      <CodeBlock>
         <code>{code}</code>
-      </pre>
+      </CodeBlock>
     </div>
   );
 }
