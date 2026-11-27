@@ -14,6 +14,8 @@ export function Pagination({
   className,
   ...props
 }: PaginationProps) {
+  const items = React.Children.toArray(children);
+
   return (
     <nav
       ref={ref}
@@ -29,8 +31,8 @@ export function Pagination({
       {...props}
     >
       <ul className="flex flex-wrap items-center gap-1">
-        {React.Children.map(children, (child) => (
-          <li>{child}</li>
+        {items.map((item, index) => (
+          <li key={index}>{item}</li>
         ))}
       </ul>
     </nav>

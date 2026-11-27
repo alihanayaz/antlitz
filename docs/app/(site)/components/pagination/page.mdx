@@ -13,9 +13,11 @@ import { Pagination } from "antlitz";
 
 <PropsTable component="Pagination" />
 
-Each child becomes one entry, wrapped in an `li`. Mark the current page with
-`aria-current="page"` and it is announced as current and filled in — the
-attribute does both jobs, so nothing has to be styled by hand.
+Each child becomes one entry, wrapped in an `li`. Empty children — `false`,
+`null` — are skipped, so an entry rendered conditionally leaves no gap in the
+list. Mark the current page with `aria-current="page"` and it is announced as
+current and filled in — the attribute does both jobs, so nothing has to be
+styled by hand.
 
 Like `Breadcrumb`, it takes children rather than a page count, so an entry can
 be a link, a `Button` that submits, or a span.
