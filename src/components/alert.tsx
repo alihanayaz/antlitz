@@ -55,11 +55,11 @@ const liveRoles = {
 type AlertTone = VariantProps<typeof alertVariants>["tone"];
 
 type AlertToneProps =
+  | { variant?: "soft" | "outline" | "plain"; tone?: AlertTone }
   | {
-      variant?: "solid" | "danger" | "success" | "warning" | "info";
+      variant: "solid" | "danger" | "success" | "warning" | "info";
       tone?: never;
-    }
-  | { variant: "soft" | "outline" | "plain"; tone?: AlertTone };
+    };
 
 export type AlertProps = React.HTMLAttributes<HTMLDivElement> &
   Omit<VariantProps<typeof alertVariants>, "variant" | "tone"> &
