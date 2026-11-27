@@ -14,7 +14,8 @@ import { Progress } from "antlitz";
 <PropsTable component="Progress" />
 
 `value` is required and is clamped into `0`–`max`, so an out-of-range number
-from a calculation cannot render a bar wider than its track.
+from a calculation cannot render a bar wider than its track. `NaN`, or a `max`
+of zero, renders an empty bar rather than a full one.
 
 ## Usage
 

@@ -46,21 +46,23 @@ export function Progress({
   className,
   ...props
 }: ProgressProps) {
-  const clamped = Math.min(Math.max(value, 0), max);
+  const ceiling = Math.max(max, 0);
+  const clamped = Math.min(Math.max(value || 0, 0), ceiling);
+  const ratio = ceiling > 0 ? clamped / ceiling : 0;
 
   return (
     <div
       ref={ref}
       role="progressbar"
       aria-valuemin={0}
-      aria-valuemax={max}
+      aria-valuemax={ceiling}
       aria-valuenow={clamped}
       className={cn(progressVariants({ size, radius }), className)}
       {...props}
     >
       <div
         className={indicatorVariants()}
-        style={{ inlineSize: `${(clamped / max) * 100}%` }}
+        style={{ inlineSize: `${ratio * 100}%` }}
       />
     </div>
   );
