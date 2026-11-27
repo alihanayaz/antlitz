@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "@radix-ui/react-slot";
-import { appendRefParam, cn, isExternalLink } from "@/lib";
+import { appendRefParam, cn, isExternalLink, isInternalLink } from "@/lib";
 
 const linkVariants = cva("break-words", {
   variants: {
@@ -69,7 +69,8 @@ export function Link({
     );
   }
 
-  const Comp = asChild ? Slot : href.startsWith("/") ? (as ?? "a") : "a";
+  const routable = isInternalLink(href) && !href.startsWith("#");
+  const Comp = asChild ? Slot : routable ? (as ?? "a") : "a";
   return (
     <Comp
       ref={ref}

@@ -16,6 +16,11 @@ export function isExternalLink(href: string): boolean {
   return url !== undefined && url.origin !== INTERNAL_ORIGIN;
 }
 
+export function isInternalLink(href: string): boolean {
+  const url = parseWebUrl(href, INTERNAL_ORIGIN);
+  return url !== undefined && url.origin === INTERNAL_ORIGIN;
+}
+
 export function appendRefParam(href: string, value: string): string {
   const url = parseWebUrl(href);
   if (!url) return href;

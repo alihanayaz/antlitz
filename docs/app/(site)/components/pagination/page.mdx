@@ -9,6 +9,13 @@ unordered list and gives every entry the same hit target.
 import { Pagination } from "antlitz";
 ```
 
+In a Next.js app, take the entries from `antlitz/next` so they navigate on the
+client, query-string links such as `?page=2` included.
+
+```tsx
+import { Link } from "antlitz/next";
+```
+
 ## API
 
 <PropsTable component="Pagination" />

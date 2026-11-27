@@ -28,6 +28,11 @@ External links get `target="_blank"` and `rel="noopener noreferrer"`
 automatically. Internal ones do not, so in-app navigation is never hijacked
 into a new tab.
 
+Through `antlitz/next`, every same-origin `href` renders through `next/link` —
+a path, a query string such as `?page=2`, a relative link. Hash-only links and
+other schemes such as `mailto:` stay plain anchors, since there is nothing for
+the router to do.
+
 `variant="plain"` removes the underline and colour, for links already styled by
 what they wrap — a card, a logo, a nav item.
 
