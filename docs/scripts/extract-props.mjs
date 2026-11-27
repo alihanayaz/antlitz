@@ -46,9 +46,7 @@ const exported = parsed.fileNames
           (ts.isTypeAliasDeclaration(statement) ||
             ts.isInterfaceDeclaration(statement)) &&
           statement.name.text.endsWith("Props") &&
-          statement.modifiers?.some(
-            (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
-          ),
+          isExported(statement),
       )
       .map((statement) => ({
         name: statement.name.text,
@@ -91,6 +89,7 @@ const probeSymbol = checker.getSymbolAtLocation(
   program.getSourceFile(probePath),
 );
 
+const defaultsByFile = new Map();
 const out = {};
 
 for (const probe of checker.getExportsOfModule(probeSymbol)) {
@@ -99,8 +98,7 @@ for (const probe of checker.getExportsOfModule(probeSymbol)) {
   );
   if (!entry) continue;
 
-  const src = readFileSync(entry.file, "utf8");
-  const props = propsOf(checker.getDeclaredTypeOfSymbol(probe), entry, src);
+  const props = propsOf(checker.getDeclaredTypeOfSymbol(probe), entry);
 
   if (entry.generic && props.length === 0) {
     console.log(`props: ${entry.name} did not resolve — skipped`);
@@ -122,32 +120,40 @@ console.log(
   `props: ${Object.keys(out).length} components -> docs/generated/props.json`,
 );
 
-function propsOf(type, entry, src) {
-  const defaults = readDefaults(src);
+function propsOf(type, entry) {
+  const own = defaultsOf(entry.file);
 
   return checker
     .getPropertiesOfType(type)
     .flatMap((prop) => {
       const decl = prop.declarations?.[0];
       if (!decl) return [];
-      if (!decl.getSourceFile().fileName.startsWith(componentsDir)) return [];
+      const declFile = decl.getSourceFile();
+      if (!declFile.fileName.startsWith(componentsDir)) return [];
       if (prop.getName() === "ref") return [];
 
+      const name = prop.getName();
       const declared = decl.type?.getText?.();
       const resolved =
         entry.typeParams[declared] ??
         typeText(checker.getTypeOfSymbolAtLocation(prop, decl));
 
       return {
-        name: prop.getName(),
+        name,
         type: Array.isArray(resolved)
-          ? order(resolved, src, prop.getName()).join(" | ")
-          : resolved,
+          ? order(resolved, declFile.text, name).join(" | ")
+          : tidy(resolved),
         required: !(prop.flags & ts.SymbolFlags.Optional),
-        default: defaults[prop.getName()] ?? null,
+        default: own[name] ?? defaultsOf(declFile.fileName)[name] ?? null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function tidy(text) {
+  return text
+    .replace(/\bReact\./g, "")
+    .replace(/^(ReactElement|ElementType)<.*>$/, "$1");
 }
 
 function typeText(type) {
@@ -179,19 +185,63 @@ function order(values, src, name) {
   ];
 }
 
-function readDefaults(src) {
+function defaultsOf(fileName) {
+  if (!defaultsByFile.has(fileName)) {
+    defaultsByFile.set(fileName, readDefaults(program.getSourceFile(fileName)));
+  }
+  return defaultsByFile.get(fileName);
+}
+
+function readDefaults(source) {
   const defaults = {};
-  for (
-    let at = src.indexOf("defaultVariants");
-    at !== -1;
-    at = src.indexOf("defaultVariants", at + 1)
-  ) {
-    const block = src.slice(at, src.indexOf("}", at));
-    for (const match of block.matchAll(/(\w+):\s*"([^"]+)"/g)) {
-      defaults[match[1]] ??= match[2];
+
+  (function visit(node) {
+    if (
+      ts.isPropertyAssignment(node) &&
+      node.name.getText(source) === "defaultVariants" &&
+      ts.isObjectLiteralExpression(node.initializer)
+    ) {
+      for (const property of node.initializer.properties) {
+        if (!ts.isPropertyAssignment(property)) continue;
+        const value = literalText(property.initializer);
+        if (value !== null) defaults[property.name.getText(source)] ??= value;
+      }
+    }
+    ts.forEachChild(node, visit);
+  })(source);
+
+  for (const statement of source.statements) {
+    if (!ts.isFunctionDeclaration(statement) || !isExported(statement))
+      continue;
+
+    const pattern = statement.parameters[0]?.name;
+    if (!pattern || !ts.isObjectBindingPattern(pattern)) continue;
+
+    for (const element of pattern.elements) {
+      const key = element.propertyName ?? element.name;
+      const value = element.initializer && literalText(element.initializer);
+      if (value && (ts.isIdentifier(key) || ts.isStringLiteral(key))) {
+        defaults[key.text] = value;
+      }
     }
   }
+
   return defaults;
+}
+
+function literalText(node) {
+  if (ts.isStringLiteral(node) || ts.isNumericLiteral(node)) return node.text;
+  if (node.kind === ts.SyntaxKind.TrueKeyword) return "true";
+  if (node.kind === ts.SyntaxKind.FalseKeyword) return "false";
+  return null;
+}
+
+function isExported(node) {
+  return (
+    node.modifiers?.some(
+      (modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword,
+    ) ?? false
+  );
 }
 
 function blockAfter(src, opening) {
