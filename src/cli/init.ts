@@ -40,6 +40,10 @@ const POSTCSS_CONFIG_CANDIDATES = [
 const TAILWIND_IMPORT = '@import "tailwindcss";';
 const THEME_IMPORT = '@import "antlitz/theme.css";';
 
+const TAILWIND_IMPORT_PATTERN =
+  /^\s*@import\s+["']tailwindcss(?:\/[^"']*)?["']/;
+const THEME_IMPORT_PATTERN = /^\s*@import\s+["']antlitz\/theme\.css["']/m;
+
 const POSTCSS_CONFIG_CONTENTS = `const config = {
   plugins: ["@tailwindcss/postcss"],
 };
@@ -62,18 +66,23 @@ function patchGlobalCss(
   }
 
   const contents = readFileSync(cssPath, "utf8");
-  if (contents.includes(THEME_IMPORT)) return "already-configured";
+  if (THEME_IMPORT_PATTERN.test(contents)) return "already-configured";
 
-  const lines = contents.split("\n");
-  const tailwindLineIndex = lines.findIndex(
-    (line) => line.trim() === TAILWIND_IMPORT,
+  const eol = contents.includes("\r\n") ? "\r\n" : "\n";
+  const lines = contents.split(eol);
+  const lastTailwindLine = lines.reduce(
+    (last, line, index) => (TAILWIND_IMPORT_PATTERN.test(line) ? index : last),
+    -1,
   );
 
-  if (tailwindLineIndex === -1) {
-    writeFileSync(cssPath, `${TAILWIND_IMPORT}\n${THEME_IMPORT}\n${contents}`);
+  if (lastTailwindLine === -1) {
+    writeFileSync(
+      cssPath,
+      `${TAILWIND_IMPORT}${eol}${THEME_IMPORT}${eol}${contents}`,
+    );
   } else {
-    lines.splice(tailwindLineIndex + 1, 0, THEME_IMPORT);
-    writeFileSync(cssPath, lines.join("\n"));
+    lines.splice(lastTailwindLine + 1, 0, THEME_IMPORT);
+    writeFileSync(cssPath, lines.join(eol));
   }
 
   return "patched";
