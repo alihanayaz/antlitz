@@ -39,5 +39,7 @@ Images carry a muted background while they load, so layout does not flash
 white, and fade in once decoded. Images already in the browser cache skip the
 animation — the reveal only runs when there was actually a wait.
 
-This is the one animation in the package gated behind `motion-safe`: it is
-decorative, unlike the Spinner, which conveys state.
+The reveal is the one animation in the package gated behind `motion-safe`. It
+scales and blurs the image, which is movement, and it is decorative.
+Skeleton's pulse only fades, which is not movement; the Spinner moves, but it
+conveys state.
