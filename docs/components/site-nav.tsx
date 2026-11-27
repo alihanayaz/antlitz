@@ -1,6 +1,7 @@
 import { Separator, Text } from "antlitz";
 import { Link } from "antlitz/next";
 import { MobileMenu } from "@/components/mobile-menu";
+import { NavLink } from "@/components/nav-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const sections = [
@@ -111,16 +112,7 @@ function Sections({ idPrefix }: { idPrefix: string }) {
             >
               {section.items.map((item) => (
                 <li key={item.href}>
-                  <Text
-                    as={Link}
-                    href={item.href}
-                    variant="plain"
-                    size="sm"
-                    tone="muted"
-                    className="hover:text-foreground transition-colors"
-                  >
-                    {item.name}
-                  </Text>
+                  <NavLink href={item.href}>{item.name}</NavLink>
                 </li>
               ))}
             </ul>
