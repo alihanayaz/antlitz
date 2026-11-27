@@ -109,7 +109,7 @@ export function Button({
       className={cn(buttonVariants({ variant, size, radius, tone }), className)}
       {...props}
     >
-      {loading && <Spinner size={16} />}
+      {loading && <Spinner size={16} role={undefined} aria-label={undefined} />}
       <Slottable>{children}</Slottable>
     </Comp>
   );

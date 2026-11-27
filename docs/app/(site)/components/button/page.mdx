@@ -45,8 +45,12 @@ background of their own.
 
 <Preview file="button" name="States" />
 
-`loading` swaps in a `Spinner` and sets `aria-busy`. It also disables the
-button, so `loading` and `disabled` need not be combined.
+`loading` adds a `Spinner` before the label and sets `aria-busy`. It also
+disables the button, so `loading` and `disabled` need not be combined.
+
+The spinner is hidden from assistive technology. `aria-busy` already reports
+the state, so the button keeps its own name rather than being announced as
+"Loading Saving".
 
 ## Composition
 
