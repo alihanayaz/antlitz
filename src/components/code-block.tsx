@@ -35,7 +35,7 @@ const headerVariants = cva(
 const preVariants = cva(
   [
     "overflow-x-auto border-0 bg-transparent font-mono",
-    "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:text-inherit",
+    "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:text-inherit [&_code]:[font-size:inherit]",
   ],
   {
     variants: {
