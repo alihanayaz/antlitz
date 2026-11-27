@@ -2,8 +2,8 @@ export const metadata = { title: "Alert" };
 
 # Alert
 
-A short message about the state of the page or an action. Renders a `div` with
-`role="alert"` unless told otherwise.
+A short message about the state of the page or an action. Renders a plain
+`div` — no role, no live region — unless `live` asks for one.
 
 ```tsx
 import { Alert } from "antlitz";
@@ -13,9 +13,14 @@ import { Alert } from "antlitz";
 
 <PropsTable component="Alert" />
 
-`live` sets `aria-live` and defaults to `off`. Use `polite` for a message that
-appears after load — a save confirmation — so a screen reader announces it
-without interrupting. Reserve `assertive` for content the user must act on.
+`live` defaults to `off`. `polite` gives the alert `role="status"` and
+`assertive` gives it `role="alert"`. Each role implies its own `aria-live`, so
+nothing else needs setting, and an explicit `role` takes precedence over
+`live`.
+
+Use `polite` for a message that appears after load — a save confirmation — so
+a screen reader announces it without interrupting. Reserve `assertive` for
+content the user must act on.
 
 An alert present on first render needs no live region: it is read as part of
 the page.
