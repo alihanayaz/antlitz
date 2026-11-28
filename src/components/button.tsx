@@ -27,11 +27,13 @@ const buttonVariants = cva(
         plain: "bg-transparent",
       },
       size: {
-        xs: "p-1",
-        sm: "p-2",
+        xs: "px-2 py-0.5",
+        sm: "px-3 py-1",
         md: "px-4 py-2",
-        lg: "px-8 py-2",
-        icon: "aspect-square size-10",
+        lg: "px-6 py-3",
+        "icon-sm": "size-7.5 shrink-0",
+        icon: "size-9.5 shrink-0",
+        "icon-lg": "size-11.5 shrink-0",
       },
       radius,
       tone: {

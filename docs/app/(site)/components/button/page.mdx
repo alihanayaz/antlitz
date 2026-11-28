@@ -27,8 +27,16 @@ should not look like primary actions.
 
 <Preview file="button" name="Sizes" />
 
-`icon` is square and expects a single `Icon` child rather than a label.
-`size="md"` matches `Input` `size="md"`, so a field and its button line up.
+`sm`, `md` and `lg` are the same heights as `Input` and `Select` at the same
+size — 30, 38 and 46 pixels — so a field and its button line up at every step.
+`xs` sits below the field scale, for buttons inside dense rows.
+
+<Preview file="button" name="IconSizes" />
+
+The icon sizes are square and expect a single `Icon` child rather than a
+label. `icon-sm`, `icon` and `icon-lg` match `sm`, `md` and `lg`.
+
+<Preview file="button" name="Alignment" layout="stack" />
 
 ## Radius
 

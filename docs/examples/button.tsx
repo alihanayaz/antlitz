@@ -1,4 +1,4 @@
-import { Button, Icon, Link } from "antlitz";
+import { Button, Icon, Input, Link } from "antlitz";
 import { RADII } from "./shared";
 
 const VARIANTS = [
@@ -27,13 +27,37 @@ export function Sizes() {
       <Button size="sm">Small</Button>
       <Button size="md">Medium</Button>
       <Button size="lg">Large</Button>
-      <Button size="icon" variant="outline" aria-label="Add">
-        <Icon size={16}>
-          <path d="M12 5v14M5 12h14" />
-        </Icon>
-      </Button>
     </>
   );
+}
+
+export function IconSizes() {
+  return (["icon-sm", "icon", "icon-lg"] as const).map((size) => (
+    <Button key={size} size={size} variant="outline" aria-label="Add">
+      <Icon size={16}>
+        <path d="M12 5v14M5 12h14" />
+      </Icon>
+    </Button>
+  ));
+}
+
+export function Alignment() {
+  return (["sm", "md", "lg"] as const).map((size) => (
+    <div key={size} className="flex w-full max-w-md gap-2">
+      <Input size={size} placeholder={`Input ${size}`} />
+      <Button size={size}>Button</Button>
+      <Button
+        size={size === "md" ? "icon" : `icon-${size}`}
+        variant="outline"
+        aria-label="Search"
+      >
+        <Icon size={16}>
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </Icon>
+      </Button>
+    </div>
+  ));
 }
 
 export function Radius() {
