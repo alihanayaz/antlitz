@@ -2,11 +2,12 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { toggleBase, toggleWrapper, type ToggleInputProps } from "./toggle";
+import { radius } from "./variants";
 
 const switchVariants = cva(
   [
     ...toggleBase,
-    "bg-muted rounded-full",
+    "bg-muted",
     "checked:bg-primary",
     "aria-invalid:checked:bg-danger",
   ],
@@ -17,16 +18,18 @@ const switchVariants = cva(
         md: "h-5 w-9",
         lg: "h-6 w-11",
       },
+      radius,
     },
     defaultVariants: {
       size: "md",
+      radius: "full",
     },
   },
 );
 
 const thumbVariants = cva(
   [
-    "pointer-events-none absolute top-0.5 left-0.5 rounded-full",
+    "pointer-events-none absolute top-0.5 left-0.5",
     "bg-foreground-muted peer-checked:bg-primary-foreground",
     "peer-aria-invalid:peer-checked:bg-danger-foreground",
     "transition-[background-color,translate]",
@@ -38,9 +41,11 @@ const thumbVariants = cva(
         md: "size-4 peer-checked:translate-x-4",
         lg: "size-5 peer-checked:translate-x-5",
       },
+      radius,
     },
     defaultVariants: {
       size: "md",
+      radius: "full",
     },
   },
 );
@@ -50,17 +55,23 @@ export type SwitchProps = ToggleInputProps &
     ref?: React.Ref<HTMLInputElement>;
   };
 
-export function Switch({ size, ref, className, ...props }: SwitchProps) {
+export function Switch({
+  size,
+  radius,
+  ref,
+  className,
+  ...props
+}: SwitchProps) {
   return (
     <span className={toggleWrapper}>
       <input
         ref={ref}
         type="checkbox"
         role="switch"
-        className={cn(switchVariants({ size }), className)}
+        className={cn(switchVariants({ size, radius }), className)}
         {...props}
       />
-      <span className={thumbVariants({ size })} />
+      <span className={thumbVariants({ size, radius })} />
     </span>
   );
 }

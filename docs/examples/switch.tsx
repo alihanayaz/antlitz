@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Field, Label, Switch, Text } from "antlitz";
+import { RADII } from "./shared";
 
 export function Basic() {
   return (
@@ -20,6 +21,18 @@ export function Sizes() {
       <Switch size="lg" defaultChecked aria-label="Large" readOnly />
     </>
   );
+}
+
+export function Radius() {
+  return RADII.map((radius) => (
+    <Switch
+      key={radius}
+      radius={radius}
+      defaultChecked
+      aria-label={radius}
+      readOnly
+    />
+  ));
 }
 
 export function States() {
