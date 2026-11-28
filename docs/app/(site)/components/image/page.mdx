@@ -43,3 +43,31 @@ The reveal is the one animation in the package gated behind `motion-safe`. It
 scales and blurs the image, which is movement, and it is decorative.
 Skeleton's pulse only fades, which is not movement; the Spinner moves, but it
 conveys state.
+
+## Next.js
+
+Through `antlitz/next`, `src` also takes a static import. The width, height
+and blur placeholder come from the file, as they do with `next/image`; pass
+only a `width` and the height follows the image's proportions.
+
+```tsx
+import { Image } from "antlitz/next";
+import hero from "./hero.jpg";
+
+<Image src={hero} alt="The studio at dusk" placeholder="blur" />;
+```
+
+A local path renders through `next/image`. An external URL renders a plain
+`img` by default, because `next/image` refuses any host missing from
+`images.remotePatterns` and antlitz cannot see your config. Once the host is
+listed, set `optimize` to send the URL through `next/image` as well.
+
+```tsx
+<Image
+  src="https://cdn.example.com/a.jpg"
+  alt="…"
+  width={800}
+  height={600}
+  optimize
+/>
+```
