@@ -71,3 +71,9 @@ listed, set `optimize` to send the URL through `next/image` as well.
   optimize
 />
 ```
+
+The plain `img` keeps the `next/image` props that still mean something:
+`fill` positions it absolutely over its container, and `priority` or
+`preload` loads it eagerly at high fetch priority. Props that only
+`next/image` understands — `quality`, `placeholder`, `blurDataURL`, `loader`
+— are dropped rather than written to the element.

@@ -1,5 +1,5 @@
 import { act } from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { Avatar, Image } from "@/components";
 import { Image as NextImage } from "@/next";
 import { mount, render } from "./helpers";
@@ -127,6 +127,43 @@ describe("antlitz/next Image", () => {
     expect(plain.hasAttribute("data-nimg")).toBe(false);
     expect(plain.getAttribute("src")).toBe("https://cdn.example.com/a.jpg");
     expect(optimized.hasAttribute("data-nimg")).toBe(true);
+  });
+
+  it("translates next/image props for a plain img instead of leaking them", () => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    const img = render(
+      <NextImage
+        src="https://cdn.example.com/a.jpg"
+        alt="A"
+        width={100}
+        height={50}
+        fill
+        priority
+        placeholder="blur"
+        blurDataURL="data:image/png;base64,AAAA"
+        quality={80}
+        className="object-cover"
+      />,
+    ).querySelector("img")!;
+
+    expect(error).not.toHaveBeenCalled();
+    error.mockRestore();
+    expect(img.hasAttribute("data-nimg")).toBe(false);
+    for (const name of [
+      "fill",
+      "priority",
+      "placeholder",
+      "quality",
+      "blurdataurl",
+      "width",
+      "height",
+    ]) {
+      expect(img.hasAttribute(name)).toBe(false);
+    }
+    expect(img.className).toContain("absolute inset-0 size-full");
+    expect(img.className).toContain("object-cover");
+    expect(img.getAttribute("loading")).toBe("eager");
+    expect(img.getAttribute("fetchpriority")).toBe("high");
   });
 
   it("renders a local path through next/image", () => {
