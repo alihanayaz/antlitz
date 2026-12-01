@@ -1,0 +1,78 @@
+export const metadata = { title: "Avatar" };
+
+# Avatar
+
+A picture of a person, with something to show in its place when there is no
+picture.
+
+```tsx
+import { Avatar } from "antlitz";
+```
+
+## API
+
+<PropsTable component="Avatar" />
+
+`children` are the fallback — initials, an icon — shown when `src` is missing
+or fails to load. Without children the fallback is a silhouette.
+
+`alt` is required. It names the avatar in every state, so a screen reader
+hears the same name whether the photo or the initials are on screen. Pass an
+empty string when the name is already written beside the avatar, and the
+avatar is hidden from assistive technology.
+
+## Usage
+
+<Preview file="avatar" name="Basic" />
+
+## Fallback
+
+<Preview file="avatar" name="Fallback" />
+
+The first has no `src`, the second points at an image that does not exist,
+and the third has neither a source nor children.
+
+Avatar does not derive initials from `alt`. Names do not split into initials
+the same way in every language, so the fallback is whatever you pass.
+
+## Variants
+
+<Preview file="avatar" name="Variants" />
+
+Variants style the fallback. A loaded image covers the fill; the `outline`
+border stays visible around it.
+
+## Sizes
+
+<Preview file="avatar" name="Sizes" />
+
+The sizes are 30, 38 and 46 pixels — the heights of `Button`'s icon sizes —
+so an avatar sits flush beside the controls in a toolbar.
+
+<Preview file="avatar" name="Toolbar" />
+
+## Radius
+
+<Preview file="avatar" name="Radius" />
+
+The default is `none`, like everything else in the system. A square avatar
+still reads as a person, so the shape carries no meaning that would justify an
+exception the way it does for `Radio` and `Switch`.
+
+## Groups
+
+<Preview file="avatar" name="Group" />
+
+A stack of avatars is a flex row with negative spacing and a ring in the page
+colour to separate the overlaps. There is no `AvatarGroup`; the arrangement is
+a handful of utilities.
+
+## Loading
+
+The image is in the server-rendered HTML, layered over the fallback, which
+shows through until the picture arrives. Avatar is a client component only so
+that it can drop an image that fails.
+
+It renders a plain `img`. An avatar is drawn at one small size, so the
+optimisation worth having is a source already sized for it — ask your image
+host for the pixel size times the device pixel ratio.

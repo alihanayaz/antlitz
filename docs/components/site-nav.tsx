@@ -20,6 +20,7 @@ const sections = [
     title: "Components",
     items: [
       { name: "Alert", href: "/components/alert" },
+      { name: "Avatar", href: "/components/avatar" },
       { name: "Badge", href: "/components/badge" },
       { name: "Breadcrumb", href: "/components/breadcrumb" },
       { name: "Button", href: "/components/button" },
