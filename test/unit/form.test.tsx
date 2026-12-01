@@ -86,7 +86,7 @@ describe("Fieldset", () => {
     ).querySelector("fieldset")!;
 
     expect(fieldset.getAttribute("aria-describedby")).toBe("plan-error");
-    expect(fieldset.getAttribute("aria-invalid")).toBe("true");
+    expect(fieldset.hasAttribute("aria-invalid")).toBe(false);
     expect(fieldset.querySelector("legend")?.textContent).toBe("Plan");
   });
 });

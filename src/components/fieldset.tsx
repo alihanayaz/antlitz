@@ -24,7 +24,6 @@ export function Fieldset({
   ref,
   className,
   "aria-describedby": ariaDescribedBy,
-  "aria-invalid": ariaInvalid,
   ...props
 }: FieldsetProps) {
   const generatedId = React.useId();
@@ -43,7 +42,6 @@ export function Fieldset({
       id={fieldsetId}
       className={cn("group/fieldset min-w-0", className)}
       aria-describedby={describedBy}
-      aria-invalid={error ? true : ariaInvalid}
       {...props}
     >
       {legend && (
