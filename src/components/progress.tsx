@@ -3,35 +3,39 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { radius } from "./variants";
 
-const progressVariants = cva(
-  ["group/progress bg-muted w-full overflow-hidden"],
-  {
-    variants: {
-      size: {
-        sm: "h-1",
-        md: "h-2",
-        lg: "h-3",
-      },
-      radius,
+const progressVariants = cva("bg-muted w-full overflow-hidden", {
+  variants: {
+    size: {
+      sm: "h-1",
+      md: "h-2",
+      lg: "h-3",
     },
-    defaultVariants: {
-      size: "md",
-      radius: "none",
+    radius,
+  },
+  defaultVariants: {
+    size: "md",
+    radius: "none",
+  },
+});
+
+const indicatorVariants = cva("h-full transition-[inline-size]", {
+  variants: {
+    variant: {
+      solid: "bg-primary",
+      danger: "bg-danger",
     },
   },
-);
-
-const indicatorVariants = cva([
-  "bg-primary h-full",
-  "transition-[inline-size]",
-  "group-aria-invalid/progress:bg-danger",
-]);
+  defaultVariants: {
+    variant: "solid",
+  },
+});
 
 export type ProgressProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > &
-  VariantProps<typeof progressVariants> & {
+  VariantProps<typeof progressVariants> &
+  VariantProps<typeof indicatorVariants> & {
     value: number;
     max?: number;
     ref?: React.Ref<HTMLDivElement>;
@@ -40,6 +44,7 @@ export type ProgressProps = Omit<
 export function Progress({
   value,
   max = 100,
+  variant,
   size,
   radius,
   ref,
@@ -61,7 +66,7 @@ export function Progress({
       {...props}
     >
       <div
-        className={indicatorVariants()}
+        className={indicatorVariants({ variant })}
         style={{ inlineSize: `${ratio * 100}%` }}
       />
     </div>

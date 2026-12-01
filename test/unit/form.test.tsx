@@ -137,7 +137,6 @@ describe("Progress", () => {
   it("fills in proportion to max", () => {
     expect(read(3, 8)).toEqual({ now: "3", max: "8", width: "37.5%" });
   });
-
   it("clamps values outside the range", () => {
     expect(read(150)).toEqual({ now: "100", max: "100", width: "100%" });
     expect(read(-5)).toEqual({ now: "0", max: "100", width: "0%" });

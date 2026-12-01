@@ -21,8 +21,8 @@ export function Radius() {
   ));
 }
 
-export function Invalid() {
-  return <Progress value={96} aria-invalid aria-label="Storage used" />;
+export function Danger() {
+  return <Progress value={96} variant="danger" aria-label="Storage used" />;
 }
 
 export function Scale() {

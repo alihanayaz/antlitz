@@ -29,13 +29,17 @@ of zero, renders an empty bar rather than a full one.
 
 <Preview file="progress" name="Radius" layout="col" />
 
-## Invalid
+## Danger
 
-<Preview file="progress" name="Invalid" layout="col" />
+<Preview file="progress" name="Danger" layout="col" />
 
-`aria-invalid` turns the fill red — the same attribute every other component in
-the system reacts to, rather than a variant of its own. Use it when the value
-is a problem rather than a milestone: a quota nearly spent, a budget overrun.
+`variant="danger"` turns the fill red. Use it when the value is a problem
+rather than a milestone: a quota nearly spent, a budget overrun. Colour alone
+is not announced, so say the same thing in the label or the text beside the
+bar.
+
+A progress bar is not a form control, so `aria-invalid` has no meaning on it
+and does not change its colour.
 
 ## Scale
 
