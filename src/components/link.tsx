@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "@radix-ui/react-slot";
 import { appendRefParam, cn, isExternalLink, isInternalLink } from "@/lib";
 
-const linkVariants = cva("break-words", {
+const linkVariants = cva("wrap-break-word", {
   variants: {
     variant: {
       default: "link",
