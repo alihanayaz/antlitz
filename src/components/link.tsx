@@ -42,7 +42,7 @@ export function Link({
   const isExternal = isExternalLink(href);
   const classes = cn(
     linkVariants({ variant }),
-    isExternal && variant !== "plain" && "after:content-['_↗']",
+    isExternal && variant !== "plain" && "after:content-['_↗'_/_'']",
     className,
   );
 

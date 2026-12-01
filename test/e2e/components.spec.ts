@@ -119,3 +119,30 @@ test.describe("in a right-to-left page", () => {
     await expect.poll(() => thumbSide(off)).toBe("right");
   });
 });
+
+test("an external link's arrow stays out of its accessible name", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/components/link");
+  const link = page.locator('.not-typeset a[href^="https://"]').first();
+
+  const arrow = await link.evaluate(
+    (element) => getComputedStyle(element, "::after").content,
+  );
+  expect(arrow).toBe('" ↗" / ""');
+
+  if (browserName === "chromium") {
+    const session = await page.context().newCDPSession(page);
+    const { root } = await session.send("DOM.getDocument", { depth: -1 });
+    const { nodeId } = await session.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: '.not-typeset a[href^="https://"]',
+    });
+    const { nodes } = await session.send("Accessibility.getPartialAXTree", {
+      nodeId,
+      fetchRelatives: false,
+    });
+    expect(nodes[0].name?.value).toBe("External link (opens in new tab)");
+  }
+});
