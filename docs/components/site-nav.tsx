@@ -34,6 +34,7 @@ const sections = [
       { name: "Icon", href: "/components/icon" },
       { name: "Image", href: "/components/image" },
       { name: "Input", href: "/components/input" },
+      { name: "Kbd", href: "/components/kbd" },
       { name: "Label", href: "/components/label" },
       { name: "Link", href: "/components/link" },
       { name: "Pagination", href: "/components/pagination" },

@@ -1,0 +1,65 @@
+export const metadata = { title: "Kbd" };
+
+# Kbd
+
+A key the reader is meant to press — a shortcut in a tooltip, a hint beside a
+search field. Renders a native `kbd`.
+
+```tsx
+import { Kbd } from "antlitz";
+```
+
+## API
+
+<PropsTable component="Kbd" />
+
+## Usage
+
+<Preview file="kbd" name="Basic" />
+
+## Variants
+
+<Preview file="kbd" name="Variants" />
+
+`outline` is the default because a key reads as a key when it looks like one:
+a bordered cap on a fill a shade off the page. Every variant keeps a 1px
+border — transparent where it is not drawn — so switching variants never
+changes the size of a key sitting in a line of text.
+
+## Sizes
+
+<Preview file="kbd" name="Sizes" />
+
+Like `Code`, size sets padding and the text is `0.875em`, so a key stays in
+proportion with the sentence around it.
+
+## Radius
+
+<Preview file="kbd" name="Radius" />
+
+## Tones
+
+<Preview file="kbd" name="Tones" />
+
+## Combinations
+
+<Preview file="kbd" name="Combination" />
+
+HTML marks up a key combination as a `kbd` of `kbd`s: one element for the
+whole input, one for each key in it. Wrap the keys in a plain `kbd` rather
+than another `Kbd` — nesting the component would draw a cap around the caps,
+and shrink the inner text to `0.875em` of `0.875em`.
+
+## Symbols
+
+<Preview file="kbd" name="Symbols" />
+
+A screen reader announces `⌘` by its Unicode name, "place of interest sign".
+Hide the symbol and put the key's name beside it in screen-reader-only text.
+`kbd` has no role of its own, so an `aria-label` on it is not reliably read.
+
+## Prose
+
+Kbd is for interface text. Inside content rendered with the Typeset
+stylesheet, a plain `kbd` element is already styled and no component is
+needed.
