@@ -33,8 +33,17 @@ const checkboxVariants = cva(
 const indicator = [
   "text-primary-foreground peer-aria-invalid:text-danger-foreground",
   "pointer-events-none absolute inset-0 m-auto size-[65%]",
-  "transition-opacity opacity-0 peer-checked:opacity-100 peer-indeterminate:opacity-100",
+  "opacity-0 transition-opacity",
+];
+
+const checkIndicator = [
+  ...indicator,
+  "peer-checked:opacity-100 peer-indeterminate:opacity-0",
 ].join(" ");
+
+const dashIndicator = [...indicator, "peer-indeterminate:opacity-100"].join(
+  " ",
+);
 
 export type CheckboxProps = ToggleInputProps &
   VariantProps<typeof checkboxVariants> & {
@@ -66,8 +75,11 @@ export function Checkbox({
         className={cn(checkboxVariants({ size, radius }), className)}
         {...props}
       />
-      <Icon className={indicator}>
-        <path d={indeterminate ? "M5 12h14" : "M20 6 9 17l-5-5"} />
+      <Icon className={checkIndicator}>
+        <path d="M20 6 9 17l-5-5" />
+      </Icon>
+      <Icon className={dashIndicator}>
+        <path d="M5 12h14" />
       </Icon>
     </span>
   );

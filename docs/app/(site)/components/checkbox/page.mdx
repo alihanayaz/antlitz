@@ -15,7 +15,9 @@ import { Checkbox } from "antlitz";
 <PropsTable component="Checkbox" />
 
 `indeterminate` has no HTML attribute — it is a DOM property — so the component
-sets it on the element through a ref.
+sets it on the element through a ref. The mark is drawn from the element's
+state rather than the prop, so when a click clears `indeterminate` the box
+shows a tick straight away, even before your state catches up.
 
 ## Usage
 

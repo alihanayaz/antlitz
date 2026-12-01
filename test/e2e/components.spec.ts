@@ -146,3 +146,22 @@ test("an external link's arrow stays out of its accessible name", async ({
     expect(nodes[0].name?.value).toBe("External link (opens in new tab)");
   }
 });
+
+test("a checkbox's mark follows its state after an indeterminate click", async ({
+  page,
+}) => {
+  await page.goto("/components/checkbox");
+  const box = page.getByRole("checkbox", { name: "Indeterminate" });
+
+  const visibleMarks = () =>
+    box.evaluate((input) =>
+      [...input.parentElement!.querySelectorAll("svg")]
+        .filter((svg) => getComputedStyle(svg).opacity === "1")
+        .map((svg) => svg.querySelector("path")!.getAttribute("d")),
+    );
+
+  await expect.poll(visibleMarks).toEqual(["M5 12h14"]);
+  await box.click();
+  await expect(box).toBeChecked();
+  await expect.poll(visibleMarks).toEqual(["M20 6 9 17l-5-5"]);
+});
