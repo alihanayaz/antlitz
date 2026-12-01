@@ -1,0 +1,58 @@
+import { expect, test } from "./fixtures";
+
+const sidebar = 'nav[aria-label="Documentation"].md\\:block';
+const menu = 'details:has(nav[aria-label="Documentation"])';
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("folds the navigation into a menu that closes after use", async ({
+    page,
+  }) => {
+    await page.goto("/components/pagination");
+
+    await expect(page.locator(sidebar)).toBeHidden();
+    await expect(page.locator(menu)).not.toHaveAttribute("open", "");
+
+    await page.locator(`${menu} summary`).click();
+    await page.locator(menu).getByRole("link", { name: "Alert" }).click();
+
+    await expect(page).toHaveURL(/\/components\/alert$/);
+    await expect(page.locator(menu)).not.toHaveAttribute("open", "");
+    await expect(page.locator(`${menu} a[aria-current="page"]`)).toHaveText(
+      "Alert",
+    );
+  });
+
+  test("never scrolls sideways", async ({ page }) => {
+    test.setTimeout(60_000);
+    await page.goto("/");
+    const routes = await page
+      .locator(`${menu} a`)
+      .evaluateAll((links) =>
+        links.map((link) => new URL((link as HTMLAnchorElement).href).pathname),
+      );
+
+    const overflowing: string[] = [];
+    for (const route of routes) {
+      await page.goto(route);
+      const [scrollWidth, width] = await page.evaluate(() => [
+        document.documentElement.scrollWidth,
+        innerWidth,
+      ]);
+      if (scrollWidth > width) overflowing.push(route);
+    }
+
+    expect(routes.length).toBeGreaterThan(30);
+    expect(overflowing).toEqual([]);
+  });
+});
+
+test("marks the current page in the sidebar", async ({ page }) => {
+  await page.goto("/components/pagination");
+
+  await expect(page.locator(sidebar)).toBeVisible();
+  await expect(page.locator(`${sidebar} a[aria-current="page"]`)).toHaveText(
+    "Pagination",
+  );
+});

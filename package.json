@@ -53,6 +53,7 @@
     "format": "prettier --write .",
     "check": "pnpm typecheck && pnpm lint && pnpm build && publint && pnpm test",
     "test": "vitest run",
+    "test:e2e": "playwright test",
     "prepublishOnly": "pnpm check"
   },
   "peerDependencies": {
@@ -83,6 +84,7 @@
     "@babel/preset-typescript": "^7.29.7",
     "@clack/prompts": "^1.7.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
     "@types/node": "^26.1.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
