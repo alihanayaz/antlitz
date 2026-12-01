@@ -80,6 +80,15 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   ButtonToneProps & {
     asChild?: boolean;
     loading?: boolean;
+    command?:
+      | "show-modal"
+      | "close"
+      | "request-close"
+      | "show-popover"
+      | "hide-popover"
+      | "toggle-popover"
+      | `--${string}`;
+    commandFor?: string;
     ref?: React.Ref<HTMLButtonElement>;
   };
 
@@ -92,6 +101,8 @@ export function Button({
   radius,
   type,
   disabled,
+  command,
+  commandFor,
   ref,
   className,
   children,
@@ -99,6 +110,7 @@ export function Button({
 }: ButtonProps) {
   const Comp = asChild ? Slot : "button";
   const isDisabled = disabled || loading;
+  const invoker = { command, commandfor: commandFor };
 
   return (
     <Comp
@@ -109,6 +121,7 @@ export function Button({
       aria-busy={loading || undefined}
       data-loading={loading || undefined}
       className={cn(buttonVariants({ variant, size, radius, tone }), className)}
+      {...invoker}
       {...props}
     >
       {loading && <Spinner size={16} role={undefined} aria-label={undefined} />}

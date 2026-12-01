@@ -1,4 +1,4 @@
-import { Button, Icon, Input, Link } from "antlitz";
+import { Button, Icon, Input, Link, Popover } from "antlitz";
 import { RADII } from "./shared";
 
 const VARIANTS = [
@@ -110,6 +110,21 @@ export function Composition() {
           External
         </Link>
       </Button>
+    </>
+  );
+}
+
+export function Commands() {
+  return (
+    <>
+      <Button
+        variant="outline"
+        command="toggle-popover"
+        commandFor="button-command"
+      >
+        Toggle
+      </Button>
+      <Popover id="button-command">Opened by an invoker command.</Popover>
     </>
   );
 }

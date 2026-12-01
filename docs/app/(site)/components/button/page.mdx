@@ -60,6 +60,20 @@ The spinner is hidden from assistive technology. `aria-busy` already reports
 the state, so the button keeps its own name rather than being announced as
 "Loading Saving".
 
+## Commands
+
+<Preview file="button" name="Commands" />
+
+`command` and `commandFor` are the native invoker command attributes: the
+button acts on the element whose `id` is in `commandFor`. `show-modal`,
+`close` and `request-close` drive a `dialog`; `toggle-popover`,
+`show-popover` and `hide-popover` drive a popover; a custom `--name` reaches
+the target as a `command` event for your own script to handle.
+
+React does not know these attributes yet, so Button takes them as props and
+writes them to the element itself. Invoker commands are recent — a browser
+without them ignores the attributes, and the button does nothing.
+
 ## Composition
 
 <Preview file="button" name="Composition" />
