@@ -1,0 +1,103 @@
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib";
+import { Heading } from "./heading";
+import { Text } from "./text";
+import { radius } from "./variants";
+
+const dialogVariants = cva(
+  [
+    "border-border bg-background text-foreground m-auto w-full border",
+    "backdrop:bg-overlay",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "max-w-[min(var(--container-sm),calc(100%-2rem))] p-4",
+        md: "max-w-[min(var(--container-md),calc(100%-2rem))] p-6",
+        lg: "max-w-[min(var(--container-2xl),calc(100%-2rem))] p-8",
+      },
+      radius,
+    },
+    defaultVariants: {
+      size: "md",
+      radius: "none",
+    },
+  },
+);
+
+const bodyVariants = cva("flex flex-col", {
+  variants: {
+    size: {
+      sm: "gap-3",
+      md: "gap-4",
+      lg: "gap-6",
+    },
+  },
+  defaultVariants: { size: "md" },
+});
+
+export type DialogProps = Omit<
+  React.DialogHTMLAttributes<HTMLDialogElement>,
+  "title"
+> &
+  VariantProps<typeof dialogVariants> & {
+    title?: React.ReactNode;
+    description?: React.ReactNode;
+    actions?: React.ReactNode;
+    ref?: React.Ref<HTMLDialogElement>;
+  };
+
+export function Dialog({
+  title,
+  description,
+  actions,
+  size,
+  radius,
+  children,
+  ref,
+  className,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  ...props
+}: DialogProps) {
+  const baseId = React.useId();
+  const titleId = `${baseId}-title`;
+  const descriptionId = `${baseId}-description`;
+
+  const describedBy =
+    [ariaDescribedBy, description ? descriptionId : undefined]
+      .filter(Boolean)
+      .join(" ") || undefined;
+
+  return (
+    <dialog
+      ref={ref}
+      aria-labelledby={ariaLabelledBy ?? (title ? titleId : undefined)}
+      aria-describedby={describedBy}
+      className={cn(dialogVariants({ size, radius }), className)}
+      {...props}
+    >
+      <div className={bodyVariants({ size })}>
+        {(title || description) && (
+          <div className="flex flex-col gap-1">
+            {title && (
+              <Heading id={titleId} as="h2" size="xs">
+                {title}
+              </Heading>
+            )}
+            {description && (
+              <Text id={descriptionId} size="sm" tone="muted">
+                {description}
+              </Text>
+            )}
+          </div>
+        )}
+        {children}
+        {actions && (
+          <div className="flex flex-wrap justify-end gap-2">{actions}</div>
+        )}
+      </div>
+    </dialog>
+  );
+}

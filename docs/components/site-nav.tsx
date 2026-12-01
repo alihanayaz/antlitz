@@ -28,6 +28,7 @@ const sections = [
       { name: "Checkbox", href: "/components/checkbox" },
       { name: "Code", href: "/components/code" },
       { name: "Code Block", href: "/components/code-block" },
+      { name: "Dialog", href: "/components/dialog" },
       { name: "Disclosure", href: "/components/disclosure" },
       { name: "Field", href: "/components/field" },
       { name: "Fieldset", href: "/components/fieldset" },

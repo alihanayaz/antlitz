@@ -40,6 +40,7 @@
 
   --border: oklch(87% 0 0); /* neutral-300 */
   --ring: oklch(26.9% 0 0); /* neutral-800 */
+  --overlay: oklch(14.5% 0 0 / 40%); /* neutral-950 / 40% */
 }
 
 .dark {
@@ -75,6 +76,7 @@
 
   --border: oklch(26.9% 0 0); /* neutral-800 */
   --ring: oklch(92.2% 0 0); /* neutral-200 */
+  --overlay: oklch(0% 0 0 / 60%); /* black / 60% */
 }
 
 @theme inline {
@@ -114,6 +116,7 @@
 
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
 }
 
 @theme {

@@ -1,0 +1,100 @@
+export const metadata = { title: "Dialog" };
+
+# Dialog
+
+A modal window over the page. Renders a native `dialog`, so the backdrop,
+moving focus in, Escape, returning focus to the trigger and making the page
+behind inert all come from the platform — there is no JavaScript in this
+component.
+
+```tsx
+import { Dialog } from "antlitz";
+```
+
+A `Button` opens it with an invoker command that names the dialog's `id`,
+and another inside it closes it.
+
+```tsx
+<Button command="show-modal" commandFor="rename">Rename</Button>
+<Dialog id="rename" title="Rename project">…</Dialog>
+```
+
+## API
+
+<PropsTable component="Dialog" />
+
+`title` and `description` are wired to the dialog with generated ids, so a
+screen reader announces the title as the dialog's name and reads the
+description when it opens. `actions` is a row at the end for the buttons.
+Every remaining prop reaches the `dialog` element.
+
+## Usage
+
+<Preview file="dialog" name="Basic" />
+
+Focus moves to the first control in the dialog when it opens and back to the
+button that opened it when it closes. The page behind cannot be clicked or
+tabbed into while it is open.
+
+`command="close"` closes the dialog and leaves the button's `value` in the
+dialog's `returnValue`, so a script listening for `close` can tell Delete from
+Cancel.
+
+## Forms
+
+<Preview file="dialog" name="Form" />
+
+A form with `method="dialog"` closes the dialog when it is submitted, after
+the browser's own validation passes — an empty required field keeps it open.
+The Save button sits in `actions`, outside the form, and reaches it through
+the native `form` attribute.
+
+## Dismissing
+
+<Preview file="dialog" name="Dismiss" />
+
+Escape always closes a dialog. `closedby="any"` lets a click on the backdrop
+close it too, which suits dialogs that only show something. Leave it off where
+closing by accident would lose the reader's work.
+
+## Sizes
+
+<Preview file="dialog" name="Sizes" />
+
+Size sets the width and the padding together. Every size keeps a 16px margin
+on each side, so on a phone the dialog fills the screen without touching its
+edges.
+
+## Radius
+
+<Preview file="dialog" name="Radius" />
+
+## Opening from script
+
+Where invoker commands are missing, or when something other than a button
+opens the dialog, call `showModal()` on it through a `ref`.
+
+```tsx
+dialogRef.current?.showModal();
+```
+
+## Scrolling
+
+A modal dialog makes the page inert, but the page still scrolls under it. One
+rule in the global stylesheet holds it still while any modal dialog is open —
+this site uses it.
+
+```css
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+```
+
+Dialog leaves it to you because it reaches outside the component, to the
+whole page.
+
+## Not a popover
+
+A `Popover` floats beside its trigger and leaves the page usable. A dialog
+takes over until it is dealt with. Reach for a dialog when the reader has to
+answer before going on.
