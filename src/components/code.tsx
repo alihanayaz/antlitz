@@ -4,28 +4,31 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@/lib";
 import { radius, tone } from "./variants";
 
-const codeVariants = cva("font-mono text-[0.875em] wrap-break-word", {
-  variants: {
-    variant: {
-      soft: "bg-muted",
-      outline: "border-border border",
-      plain: "bg-transparent",
+const codeVariants = cva(
+  "border border-transparent font-mono text-[0.875em] wrap-break-word",
+  {
+    variants: {
+      variant: {
+        soft: "bg-muted",
+        outline: "border-border",
+        plain: "bg-transparent",
+      },
+      size: {
+        sm: "px-1 py-0.5",
+        md: "px-1.5 py-0.5",
+        lg: "px-2 py-1",
+      },
+      radius,
+      tone,
     },
-    size: {
-      sm: "px-1 py-0.5",
-      md: "px-1.5 py-0.5",
-      lg: "px-2 py-1",
+    defaultVariants: {
+      variant: "soft",
+      size: "md",
+      radius: "none",
+      tone: "base",
     },
-    radius,
-    tone,
   },
-  defaultVariants: {
-    variant: "soft",
-    size: "md",
-    radius: "none",
-    tone: "base",
-  },
-});
+);
 
 export type CodeProps = React.HTMLAttributes<HTMLElement> &
   VariantProps<typeof codeVariants> & {

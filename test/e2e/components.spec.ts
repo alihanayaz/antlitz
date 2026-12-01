@@ -52,3 +52,21 @@ test("a disclosure opens natively and shares a name as an accordion", async ({
   await expect(second).toHaveAttribute("open", "");
   await expect(first).not.toHaveAttribute("open", "");
 });
+
+for (const component of ["code", "kbd"]) {
+  test(`${component} keeps one height across variants`, async ({ page }) => {
+    await page.goto(`/components/${component}`);
+
+    const heights = await page
+      .locator(".not-typeset")
+      .filter({ hasText: "export function Variants()" })
+      .locator(":scope > div:first-child")
+      .locator(component)
+      .evaluateAll((elements) =>
+        elements.map((element) => element.getBoundingClientRect().height),
+      );
+
+    expect(heights).toHaveLength(3);
+    expect(new Set(heights).size).toBe(1);
+  });
+}
