@@ -1,0 +1,94 @@
+export const metadata = { title: "Popover" };
+
+# Popover
+
+Content that floats over the page, anchored to the button that opens it.
+Renders a native `popover`, so opening, closing, Escape and clicking away all
+come from the platform — there is no JavaScript in this component.
+
+```tsx
+import { Popover } from "antlitz";
+```
+
+Any button opens it by naming its `id` in `popoverTarget`, a native attribute
+that `Button` passes through.
+
+```tsx
+<Button popoverTarget="filters">Filters</Button>
+<Popover id="filters">…</Popover>
+```
+
+## API
+
+<PropsTable component="Popover" />
+
+`id` is required because the trigger points at it. `popover` is the native
+mode: `auto` closes when the reader clicks elsewhere, presses Escape or opens
+another popover; `manual` stays open until something closes it; `hint`
+behaves like `auto`, except that opening one leaves an open `auto` popover
+alone — the mode meant for tooltips.
+
+## Usage
+
+<Preview file="popover" name="Basic" />
+
+The trigger is announced as expanded or collapsed without an `aria-expanded`
+written by hand, and Tab moves from the trigger into the open popover, so it
+can be reached from the keyboard however far apart the two sit in the
+markup.
+
+## Placement
+
+<Preview file="popover" name="Sides" />
+
+`side` is physical — `top`, `right`, `bottom`, `left`.
+
+<Preview file="popover" name="Alignment" />
+
+`align` follows the writing direction: `start` lines the popover up with the
+trigger's leading edge, which is its right edge in a right-to-left page. When
+there is no room on the chosen side, the popover flips to the opposite one.
+
+Placement uses CSS anchor positioning. A browser without it opens the popover
+centred in the viewport, as a native popover does on its own — still usable,
+only not beside its trigger.
+
+To open one from script, pass the trigger as the `source` — without it the
+browser has nothing to anchor the popover to.
+
+```tsx
+popover.showPopover({ source: button });
+```
+
+## Variants
+
+<Preview file="popover" name="Variants" />
+
+## Sizes
+
+<Preview file="popover" name="Sizes" />
+
+Size sets padding. The width follows the content; set one with `className`
+when the content should wrap at a fixed measure.
+
+## Radius
+
+<Preview file="popover" name="Radius" />
+
+## Composition
+
+<Preview file="popover" name="Composition" />
+
+A button inside the popover with `popoverTargetAction="hide"` closes it, so a
+panel can carry its own Done or Cancel without any state.
+
+Popover is not a menu. `role="menu"` promises arrow-key navigation between
+items, which takes script; a popover of plain buttons and links is reached
+with Tab and needs no role.
+
+## Manual
+
+<Preview file="popover" name="Manual" />
+
+`popoverTargetAction` also takes `show`, so separate buttons can open and
+close a manual popover.
