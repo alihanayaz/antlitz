@@ -8,7 +8,7 @@ const inputVariants = cva(
     ...fieldBase,
     "placeholder:text-foreground-subtle",
     "disabled:opacity-50",
-    "file:text-foreground file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-medium",
+    "file:text-foreground file:me-3 file:border-0 file:bg-transparent file:text-sm file:font-medium",
     "[&::-webkit-search-cancel-button]:appearance-none",
   ],
   {

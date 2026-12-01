@@ -47,7 +47,7 @@ export function Label({
     >
       <Slottable>{children}</Slottable>
       {required && (
-        <span aria-hidden="true" className="text-foreground-danger -ml-1">
+        <span aria-hidden="true" className="text-foreground-danger -ms-1">
           *
         </span>
       )}

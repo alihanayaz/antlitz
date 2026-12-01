@@ -70,3 +70,52 @@ for (const component of ["code", "kbd"]) {
     expect(new Set(heights).size).toBe(1);
   });
 }
+
+test.describe("in a right-to-left page", () => {
+  const setDirection = (page: import("@playwright/test").Page, dir: string) =>
+    page.evaluate((value) => {
+      document.documentElement.dir = value;
+    }, dir);
+
+  test("a select keeps its chevron at the inline end", async ({ page }) => {
+    await page.goto("/components/select");
+    const select = page
+      .locator(".not-typeset > div:first-child select")
+      .first();
+    const chevron = select.locator("xpath=following-sibling::*[name()='svg']");
+
+    const side = async () => {
+      const field = await rect(select);
+      const icon = await rect(chevron);
+      return icon.left - field.left < field.right - icon.right
+        ? "left"
+        : "right";
+    };
+
+    await expect.poll(side).toBe("right");
+    await setDirection(page, "rtl");
+    await expect.poll(side).toBe("left");
+  });
+
+  test("a switch thumb travels toward the inline end", async ({ page }) => {
+    await page.goto("/components/switch");
+    const demo = page.locator(".not-typeset > div:first-child");
+    const on = demo.locator('input[role="switch"]:checked').first();
+    const off = demo.locator('input[role="switch"]:not(:checked)').first();
+
+    const thumbSide = (input: typeof on) =>
+      input.evaluate((element) => {
+        const track = element.getBoundingClientRect();
+        const thumb = element.nextElementSibling!.getBoundingClientRect();
+        return thumb.left + thumb.width / 2 > track.left + track.width / 2
+          ? "right"
+          : "left";
+      });
+
+    expect(await thumbSide(on)).toBe("right");
+    expect(await thumbSide(off)).toBe("left");
+    await setDirection(page, "rtl");
+    await expect.poll(() => thumbSide(on)).toBe("left");
+    await expect.poll(() => thumbSide(off)).toBe("right");
+  });
+});

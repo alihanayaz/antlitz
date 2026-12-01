@@ -29,7 +29,7 @@ const switchVariants = cva(
 
 const thumbVariants = cva(
   [
-    "pointer-events-none absolute top-0.5 left-0.5",
+    "pointer-events-none absolute start-0.5 top-0.5",
     "bg-foreground-muted peer-checked:bg-primary-foreground",
     "peer-aria-invalid:peer-checked:bg-danger-foreground",
     "transition-[background-color,translate]",
@@ -37,9 +37,9 @@ const thumbVariants = cva(
   {
     variants: {
       size: {
-        sm: "size-3 peer-checked:translate-x-3",
-        md: "size-4 peer-checked:translate-x-4",
-        lg: "size-5 peer-checked:translate-x-5",
+        sm: "size-3 peer-checked:translate-x-3 rtl:peer-checked:-translate-x-3",
+        md: "size-4 peer-checked:translate-x-4 rtl:peer-checked:-translate-x-4",
+        lg: "size-5 peer-checked:translate-x-5 rtl:peer-checked:-translate-x-5",
       },
       radius,
     },

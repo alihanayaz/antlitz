@@ -12,9 +12,9 @@ const selectVariants = cva([...fieldBase, "appearance-none"], {
       plain: "bg-transparent",
     },
     size: {
-      sm: "py-0.5 pr-7 pl-2.5 md:py-1",
-      md: "py-1.5 pr-8 pl-3 md:py-2",
-      lg: "py-2.5 pr-9 pl-3.5 md:py-3",
+      sm: "py-0.5 ps-2.5 pe-7 md:py-1",
+      md: "py-1.5 ps-3 pe-8 md:py-2",
+      lg: "py-2.5 ps-3.5 pe-9 md:py-3",
     },
     radius,
   },
@@ -30,9 +30,9 @@ const chevronVariants = cva(
   {
     variants: {
       size: {
-        sm: "right-2.5 size-3.5",
-        md: "right-3 size-4",
-        lg: "right-3.5 size-4",
+        sm: "end-2.5 size-3.5",
+        md: "end-3 size-4",
+        lg: "end-3.5 size-4",
       },
     },
     defaultVariants: { size: "md" },
