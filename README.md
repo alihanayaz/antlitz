@@ -10,7 +10,8 @@ A minimal design system for React and Tailwind CSS. Atomic components and design
 pnpm dlx antlitz init
 ```
 
-`init` installs the package and wires up Tailwind CSS v4 and the theme import.
+`init` installs the package and wires up Tailwind CSS v4 and the theme import
+in a Next.js or Vite project.
 To do it by hand:
 
 ```sh

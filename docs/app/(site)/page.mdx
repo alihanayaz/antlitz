@@ -12,9 +12,12 @@ pnpm dlx antlitz init
 ```
 
 `init` installs the package, adds Tailwind CSS v4 if the project has no v4
-yet, and writes the imports into your global stylesheet — creating it, and a
-PostCSS config, when they are missing. It detects the package manager from the
-lockfile.
+yet, and writes the imports into your global stylesheet — creating it when it
+is missing. It detects the package manager from the lockfile.
+
+In a Next.js app it also writes the PostCSS config Tailwind needs. In a Vite
+app it installs `@tailwindcss/vite` and prints the lines to add to your Vite
+config, which it leaves for you to edit.
 
 To do it by hand instead:
 

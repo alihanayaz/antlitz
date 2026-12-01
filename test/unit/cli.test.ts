@@ -1,6 +1,14 @@
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { stripVTControlCharacters } from "node:util";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 vi.mock("node:child_process", () => ({
@@ -9,9 +17,43 @@ vi.mock("node:child_process", () => ({
 
 const { init } = await import("../../src/cli/init");
 
+const output: string[] = [];
+
 beforeAll(() => {
-  vi.spyOn(process.stdout, "write").mockImplementation(() => true);
+  vi.spyOn(process.stdout, "write").mockImplementation((chunk) => {
+    output.push(String(chunk));
+    return true;
+  });
 });
+
+async function run(
+  dependencies: Record<string, string>,
+  files: Record<string, string> = {},
+) {
+  const cwd = mkdtempSync(path.join(tmpdir(), "antlitz-init-"));
+  writeFileSync(
+    path.join(cwd, "package.json"),
+    JSON.stringify({ dependencies }),
+  );
+  writeFileSync(path.join(cwd, "pnpm-lock.yaml"), "");
+  for (const [file, contents] of Object.entries(files)) {
+    mkdirSync(path.dirname(path.join(cwd, file)), { recursive: true });
+    writeFileSync(path.join(cwd, file), contents);
+  }
+
+  vi.mocked(spawnSync).mockClear();
+  output.length = 0;
+  await init({ yes: true, cwd });
+
+  return {
+    installed: vi.mocked(spawnSync).mock.calls[0]?.[1],
+    read: (file: string) => readFileSync(path.join(cwd, file), "utf8"),
+    exists: (file: string) => existsSync(path.join(cwd, file)),
+    output: stripVTControlCharacters(output.join(""))
+      .replace(/[│◇◆●▲■└┌├─╮╯╰╭]/g, " ")
+      .replace(/\s+/g, " "),
+  };
+}
 
 async function patch(stylesheet: string | null) {
   const cwd = mkdtempSync(path.join(tmpdir(), "antlitz-init-"));
@@ -92,5 +134,83 @@ describe("antlitz init", () => {
     expect(await patch('@import "tailwindcss";\r\nbody {}\r\n')).toBe(
       `@import "tailwindcss";\r\n${THEME}\r\nbody {}\r\n`,
     );
+  });
+});
+
+describe("antlitz init in a Vite project", () => {
+  it("installs the Vite plugin and patches src/index.css", async () => {
+    const result = await run(
+      { vite: "^7.0.0" },
+      { "src/index.css": ":root {}\n" },
+    );
+
+    expect(result.installed).toEqual([
+      "add",
+      "antlitz",
+      "tailwindcss@^4",
+      "@tailwindcss/vite@^4",
+    ]);
+    expect(result.read("src/index.css")).toBe(
+      `@import "tailwindcss";\n${THEME}\n:root {}\n`,
+    );
+    expect(result.output).toContain(
+      "Add the Tailwind CSS plugin to your Vite config",
+    );
+    expect(result.output).toContain(
+      'import tailwindcss from "@tailwindcss/vite";',
+    );
+    expect(result.exists("app/globals.css")).toBe(false);
+  });
+
+  it("finds the stylesheet a Vue template uses", async () => {
+    const result = await run(
+      { vite: "^7.0.0", tailwindcss: "^4.1.0" },
+      { "src/style.css": '@import "tailwindcss";\n' },
+    );
+
+    expect(result.installed).toEqual(["add", "antlitz"]);
+    expect(result.read("src/style.css")).toBe(
+      `@import "tailwindcss";\n${THEME}\n`,
+    );
+  });
+
+  it("creates src/index.css and says it needs importing", async () => {
+    const result = await run({ vite: "^7.0.0", tailwindcss: "^4.1.0" });
+
+    expect(result.read("src/index.css")).toBe(
+      `@import "tailwindcss";\n${THEME}\n`,
+    );
+    expect(result.output).toContain(
+      "import it from your root layout or entry file",
+    );
+  });
+
+  it("skips the plugin note when the config already uses it", async () => {
+    const result = await run(
+      { vite: "^7.0.0" },
+      {
+        "src/index.css": "",
+        "vite.config.ts": 'import tailwindcss from "@tailwindcss/vite";\n',
+      },
+    );
+
+    expect(result.output).not.toContain("Add the Tailwind CSS plugin");
+  });
+});
+
+describe("antlitz init in a Next.js project without Tailwind", () => {
+  it("installs the PostCSS plugin and writes its config", async () => {
+    const result = await run({ next: "16.0.0" }, { "app/globals.css": "" });
+
+    expect(result.installed).toEqual([
+      "add",
+      "antlitz",
+      "tailwindcss@^4",
+      "@tailwindcss/postcss@^4",
+    ]);
+    expect(result.read("postcss.config.mjs")).toContain(
+      '"@tailwindcss/postcss"',
+    );
+    expect(result.output).not.toContain("@tailwindcss/vite");
   });
 });

@@ -23,11 +23,27 @@ const LOCKFILES: [file: string, manager: PackageManager][] = [
   ["package-lock.json", "npm"],
 ];
 
-const GLOBAL_CSS_CANDIDATES = [
+const NEXT_CSS_CANDIDATES = [
   "app/globals.css",
   "src/app/globals.css",
   "styles/globals.css",
   "src/styles/globals.css",
+];
+
+const VITE_CSS_CANDIDATES = [
+  "src/index.css",
+  "src/style.css",
+  "src/styles.css",
+  "src/app.css",
+];
+
+const VITE_CONFIG_CANDIDATES = [
+  "vite.config.ts",
+  "vite.config.mts",
+  "vite.config.js",
+  "vite.config.mjs",
+  "vite.config.cts",
+  "vite.config.cjs",
 ];
 
 const POSTCSS_CONFIG_CANDIDATES = [
@@ -50,6 +66,12 @@ const POSTCSS_CONFIG_CONTENTS = `const config = {
 
 export default config;
 `;
+
+const VITE_PLUGIN_NOTE = `import tailwindcss from "@tailwindcss/vite";
+
+export default defineConfig({
+  plugins: [tailwindcss()],
+});`;
 
 function cancel(message: string): never {
   p.cancel(message);
@@ -104,12 +126,13 @@ export async function init(options: InitOptions): Promise<void> {
     pkg.dependencies?.[name] ?? pkg.devDependencies?.[name];
 
   const isNext = dependency("next") !== undefined;
+  const isVite = !isNext && dependency("vite") !== undefined;
   const tailwindMajor = Number(dependency("tailwindcss")?.match(/\d+/)?.[0]);
   const needsTailwind = !(tailwindMajor >= 4);
 
-  if (!isNext) {
+  if (!isNext && !isVite) {
     p.log.warn(
-      "No Next.js dependency detected — continuing with a best-effort Tailwind CSS v4 setup.",
+      "Neither Next.js nor Vite detected — continuing with a best-effort Tailwind CSS v4 setup.",
     );
   }
 
@@ -122,15 +145,19 @@ export async function init(options: InitOptions): Promise<void> {
   if (needsTailwind) {
     packages.push("tailwindcss@^4");
     if (isNext) packages.push("@tailwindcss/postcss@^4");
+    if (isVite) packages.push("@tailwindcss/vite@^4");
     p.log.warn(
       "Tailwind CSS v4 not detected — installing it alongside antlitz.",
     );
   }
 
+  const cssCandidates = isVite
+    ? [...VITE_CSS_CANDIDATES, ...NEXT_CSS_CANDIDATES]
+    : [...NEXT_CSS_CANDIDATES, ...VITE_CSS_CANDIDATES];
+
   let cssTarget =
-    GLOBAL_CSS_CANDIDATES.find((candidate) =>
-      existsSync(path.join(cwd, candidate)),
-    ) ?? "app/globals.css";
+    cssCandidates.find((candidate) => existsSync(path.join(cwd, candidate))) ??
+    (isVite ? "src/index.css" : "app/globals.css");
 
   if (!options.yes) {
     const stylesheet = await p.text({
@@ -191,8 +218,26 @@ export async function init(options: InitOptions): Promise<void> {
     p.log.success(
       `Created ${cssTarget} with Tailwind and antlitz theme imports.`,
     );
+    p.log.warn(
+      `${cssTarget} is new — import it from your root layout or entry file so its styles load.`,
+    );
   } else {
     p.log.success(`Updated ${cssTarget} with the antlitz theme import.`);
+  }
+
+  const viteConfig = VITE_CONFIG_CANDIDATES.map((candidate) =>
+    path.join(cwd, candidate),
+  ).find((candidate) => existsSync(candidate));
+
+  if (
+    needsTailwind &&
+    isVite &&
+    !(
+      viteConfig &&
+      readFileSync(viteConfig, "utf8").includes("@tailwindcss/vite")
+    )
+  ) {
+    p.note(VITE_PLUGIN_NOTE, "Add the Tailwind CSS plugin to your Vite config");
   }
 
   p.outro('Done. Import atoms with: import { Button } from "antlitz";');
