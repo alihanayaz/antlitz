@@ -4,6 +4,11 @@ A minimal design system for React and Tailwind CSS. Atomic components and design
 
 **Under heavy development.** The API is unstable and minor releases may contain breaking changes.
 
+## Requirements
+
+React 19 and Tailwind CSS 4.1 or later. Next.js 15 or 16 is optional. The
+`init` command needs Node.js 22 or later.
+
 ## Installation
 
 ```sh
@@ -37,7 +42,8 @@ In a Next.js app, import `Link` and `Image` from `antlitz/next` so they render
 through `next/link` and `next/image`.
 
 For long-form content rendered from data — markdown, MDX, a CMS field — import
-the Typeset stylesheet and wrap the output in `typeset`.
+the Typeset stylesheet and wrap the output in an element with the `typeset`
+class.
 
 ```css
 @import "antlitz/typeset.css";
