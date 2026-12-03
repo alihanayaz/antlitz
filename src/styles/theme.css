@@ -175,6 +175,10 @@
     @apply cursor-not-allowed;
   }
 
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
   :focus-visible {
     @apply outline-ring outline-2 outline-offset-2;
   }
