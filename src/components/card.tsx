@@ -45,12 +45,12 @@ const cardVariants = cva(
       {
         variant: "outline",
         interactive: true,
-        className: "hover:bg-muted-subtle",
+        className: "hover:bg-muted",
       },
       {
         variant: "plain",
         interactive: true,
-        className: "hover:bg-muted-subtle",
+        className: "hover:bg-muted",
       },
     ],
   },

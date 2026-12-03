@@ -16,7 +16,7 @@ const badgeVariants = cva(
         solid:
           "bg-primary text-primary-foreground anchor:hover:bg-primary-hover",
         soft: "bg-muted anchor:hover:bg-muted-hover",
-        outline: "border-border anchor:hover:bg-muted-subtle",
+        outline: "border-border anchor:hover:bg-muted",
         danger:
           "bg-danger-soft text-danger-soft-foreground anchor:hover:bg-danger-soft-hover",
         success:

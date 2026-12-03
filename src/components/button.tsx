@@ -18,7 +18,7 @@ const buttonVariants = cva(
       variant: {
         solid: "bg-primary text-primary-foreground hover:bg-primary-hover",
         soft: "bg-muted hover:bg-muted-hover",
-        outline: "border-border hover:bg-muted-subtle",
+        outline: "border-border hover:bg-muted",
         ghost: "hover:bg-muted bg-transparent",
         danger: "bg-danger text-danger-foreground hover:bg-danger-hover",
         "danger-soft":
