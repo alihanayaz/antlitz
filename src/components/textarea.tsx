@@ -13,7 +13,7 @@ const textareaVariants = cva(
   {
     variants: {
       variant: {
-        outline: "border-border",
+        outline: "border-input",
         soft: "bg-muted",
         plain: "bg-transparent",
       },
