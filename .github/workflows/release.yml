@@ -21,9 +21,13 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '/^## /{ if (f) exit; f = ($2 == v); next } f' CHANGELOG.md | sed '/./,$!d' > release-notes.md
+          test -s release-notes.md || { echo "CHANGELOG.md has no section for $GITHUB_REF_NAME"; exit 1; }
       - run: npm install -g npm@latest
       - run: pnpm install --frozen-lockfile
       - run: npm publish --access public
       - uses: softprops/action-gh-release@v3
         with:
+          body_path: release-notes.md
           generate_release_notes: true
