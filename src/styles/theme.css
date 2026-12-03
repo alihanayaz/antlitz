@@ -63,6 +63,10 @@
   --primary-hover: oklch(87% 0 0); /* neutral-300 */
   --primary-foreground: oklch(14.5% 0 0); /* neutral-950 */
 
+  --danger: oklch(63.7% 0.237 25.331); /* red-500 */
+  --danger-hover: oklch(70.4% 0.191 22.216); /* red-400 */
+  --danger-foreground: oklch(14.5% 0 0); /* neutral-950 */
+
   --danger-soft: oklch(25.8% 0.092 26.042); /* red-950 */
   --danger-soft-hover: oklch(39.6% 0.141 25.723); /* red-900 */
   --danger-soft-foreground: oklch(80.8% 0.114 19.571); /* red-300 */
