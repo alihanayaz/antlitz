@@ -61,6 +61,10 @@ application's to make.
 The variant is defined as `&:where(.dark, .dark *)`, which adds no specificity —
 a `dark:` utility beats its light counterpart by order alone.
 
+Each mode also sets `color-scheme`, so the parts the browser draws itself — a
+Select's option list, scrollbars, date pickers, autofill — follow the theme
+instead of staying light.
+
 ## Other tokens
 
 `--font-sans` and `--font-mono` read `--font-geist-sans` and

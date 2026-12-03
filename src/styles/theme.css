@@ -4,6 +4,8 @@
 @custom-variant anchor (a&);
 
 :root {
+  color-scheme: light;
+
   --background: oklch(98.5% 0 0); /* neutral-50 */
   --muted-subtle: oklch(97% 0 0); /* neutral-100 */
   --muted: oklch(92.2% 0 0); /* neutral-200 */
@@ -45,6 +47,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --background: oklch(14.5% 0 0); /* neutral-950 */
   --muted-subtle: oklch(17.5% 0 0); /* neutral-950/900 */
   --muted: oklch(20.5% 0 0); /* neutral-900 */
