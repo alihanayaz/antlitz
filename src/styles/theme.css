@@ -11,7 +11,7 @@
 
   --foreground: oklch(14.5% 0 0); /* neutral-950 */
   --foreground-muted: oklch(37.1% 0 0); /* neutral-700 */
-  --foreground-subtle: oklch(43.9% 0 0); /* neutral-600 */
+  --foreground-subtle: oklch(50% 0 0); /* between neutral-500 and neutral-600 */
   --foreground-danger: oklch(44.4% 0.177 26.899); /* red-800 */
 
   --primary: oklch(14.5% 0 0); /* neutral-950 */
