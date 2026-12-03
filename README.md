@@ -56,7 +56,7 @@ with live examples, its full API, and usage notes.
 
 The docs app lives in [`docs/`](./docs) and is versioned with the package.
 
-Release notes live on the [releases page](https://github.com/alihanayaz/antlitz/releases).
+Release notes live in the [changelog](./CHANGELOG.md).
 
 ## Unpublished versions
 
