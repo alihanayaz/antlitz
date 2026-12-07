@@ -84,16 +84,16 @@
     ]
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.5.0",
+    "@radix-ui/react-slot": "^1.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
-    "@babel/cli": "^8.1.4",
-    "@babel/core": "^8.1.4",
-    "@babel/preset-react": "^8.0.1",
-    "@babel/preset-typescript": "^8.0.7",
+    "@babel/cli": "^8.1.5",
+    "@babel/core": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
+    "@babel/preset-typescript": "^8.1.5",
     "@clack/prompts": "^1.9.0",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.2",
@@ -106,8 +106,8 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "happy-dom": "^21.0.4",
-    "next": "^16.4.6",
-    "prettier": "^3.10.1",
+    "next": "^16.5.0",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "publint": "^0.3.25",
     "react": "^19.3.1",
