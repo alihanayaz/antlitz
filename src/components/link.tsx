@@ -23,6 +23,7 @@ export interface LinkProps
   as?: React.ElementType;
   href?: string;
   refValue?: string;
+  newTabLabel?: string;
   ref?: React.Ref<HTMLAnchorElement>;
 }
 
@@ -31,6 +32,7 @@ export function Link({
   as,
   href = "#",
   refValue,
+  newTabLabel = "(opens in new tab)",
   children,
   variant,
   target,
@@ -63,7 +65,7 @@ export function Link({
         ) : (
           <>
             {children}
-            <span className="sr-only"> (opens in new tab)</span>
+            <span className="sr-only"> {newTabLabel}</span>
           </>
         )}
       </Comp>
