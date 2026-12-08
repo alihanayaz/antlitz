@@ -1,0 +1,104 @@
+export const metadata = { title: "Toast" };
+
+# Toast
+
+A short message that appears in a corner of the screen and goes away on its
+own: confirmation that something happened, or a warning that it did not.
+
+```tsx
+import { Toaster, toast } from "antlitz";
+```
+
+Render `Toaster` once, near the root of the app, and call `toast()` from
+anywhere on the client.
+
+```tsx
+// app/layout.tsx
+<body>
+  {children}
+  <Toaster />
+</body>
+```
+
+## API
+
+<PropsTable component="Toaster" />
+
+`toast()` takes a title, or an object:
+
+| Option        | Type                                                         | Default        |
+| ------------- | ------------------------------------------------------------ | -------------- |
+| `title`       | `ReactNode`                                                  | —              |
+| `description` | `ReactNode`                                                  | —              |
+| `action`      | `ReactNode`                                                  | —              |
+| `variant`     | `"default" \| "success" \| "warning" \| "danger" \| "info"` | `"default"`    |
+| `duration`    | `number`, in milliseconds                                    | the Toaster's  |
+| `id`          | `string`                                                     | generated      |
+
+It returns the toast's `id`. `toast.dismiss(id)` closes that toast, and
+`toast.dismiss()` closes them all. Calling `toast()` again with an `id`
+already on screen replaces that toast in place instead of adding another.
+
+## Usage
+
+<Preview file="toast" name="Basic" />
+
+<Preview file="toast" name="Description" />
+
+Toasts are announced through a polite live region, so a screen reader reads
+them when it finishes what it is saying. A `danger` toast is an `alert` and
+interrupts.
+
+## Variants
+
+<Preview file="toast" name="Variants" />
+
+## Action
+
+<Preview file="toast" name="Action" />
+
+An action is any element, usually a small `Button`. A toast closes on its own,
+so do not make the action the only way to do something: undo belongs in a
+menu or on the page as well.
+
+## Duration
+
+<Preview file="toast" name="Persistent" />
+
+A toast stays for `duration` milliseconds — 5000 by default — and the timer
+stops while the pointer is over the toasts or focus is inside them, so one
+cannot vanish while it is being read or reached. `Infinity` keeps it until it
+is dismissed. Every toast has a close button.
+
+`label` names the region that holds the toasts and `dismissLabel` names each
+close button. Both default to English; set them for a page in another
+language.
+
+## Update
+
+<Preview file="toast" name="Update" />
+
+A toast for work in progress can become its result. Call `toast()` with the
+`id` it returned: the new toast takes the old one's place and its timer starts
+over, so a toast that waited with `duration: Infinity` closes on its own once
+the work is done.
+
+## Placement
+
+`position` puts the stack in a corner or at the middle of an edge:
+`top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center` or
+`bottom-end`. `start` and `end` follow the writing direction. New toasts
+appear nearest the edge.
+
+The Toaster is a `manual` popover, so it sits in the top layer: a toast shown
+while a modal `Dialog` is open appears above the dialog and its backdrop. It
+cannot be clicked until the dialog closes — a modal dialog makes the rest of
+the page inert, the Toaster included — but it still closes on its own.
+Toasts slide in with `@starting-style`, only when motion is allowed.
+
+## Why there is script
+
+A toast is shown from code — after a save, a failed request — rather than
+by markup, so `toast()` keeps a small store that the Toaster reads. It is the
+only component here that holds application state. When a message belongs to
+part of the page, an `Alert` there is usually the better choice.

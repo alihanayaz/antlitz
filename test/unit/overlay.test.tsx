@@ -1,6 +1,6 @@
-import type { ReactElement } from "react";
-import { describe, expect, it } from "vitest";
-import { Dialog, Popover, Tooltip } from "@/components";
+import { act, type ReactElement } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { Dialog, Popover, Toaster, Tooltip, toast } from "@/components";
 import { mount, render } from "./helpers";
 
 describe("Dialog", () => {
@@ -104,5 +104,63 @@ describe("Tooltip", () => {
       container.querySelector("button")!.getAttribute("aria-describedby"),
     ).toBe(`hint ${tooltip.id}`);
     await unmount();
+  });
+});
+
+describe("toast", () => {
+  const titles = (container: HTMLElement) =>
+    [...container.querySelectorAll("li")].map((item) => item.textContent);
+
+  it("adds toasts, replaces one in place by id and dismisses them", async () => {
+    const { container, unmount } = await mount(<Toaster />);
+
+    await act(async () => {
+      toast({ id: "upload", title: "First" });
+      toast("Second");
+    });
+    expect(titles(container)).toEqual(["First", "Second"]);
+
+    await act(async () => {
+      toast({ id: "upload", title: "Replaced" });
+    });
+    expect(titles(container)).toEqual(["Replaced", "Second"]);
+
+    await act(async () => {
+      toast.dismiss("upload");
+    });
+    expect(titles(container)).toEqual(["Second"]);
+
+    await act(async () => {
+      toast.dismiss();
+    });
+    expect(titles(container)).toEqual([]);
+    await unmount();
+  });
+
+  it("starts the timer again with the duration of a replacement", async () => {
+    vi.useFakeTimers();
+    const { container, unmount } = await mount(<Toaster />);
+    const wait = (ms: number) => act(async () => vi.advanceTimersByTime(ms));
+
+    await act(async () => {
+      toast({ id: "save", title: "Saving", duration: Infinity });
+    });
+    await wait(10_000);
+    expect(titles(container)).toEqual(["Saving"]);
+
+    await act(async () => {
+      toast({ id: "save", title: "Saved", duration: 1000 });
+    });
+    await wait(900);
+    await act(async () => {
+      toast({ id: "save", title: "Saved again", duration: 1000 });
+    });
+    await wait(900);
+    expect(titles(container)).toEqual(["Saved again"]);
+
+    await wait(100);
+    expect(titles(container)).toEqual([]);
+    await unmount();
+    vi.useRealTimers();
   });
 });
