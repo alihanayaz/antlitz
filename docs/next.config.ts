@@ -7,4 +7,6 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
 };
 
-export default createMDX()(nextConfig);
+export default createMDX({
+  options: { remarkPlugins: ["remark-gfm"] },
+})(nextConfig);
