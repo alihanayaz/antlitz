@@ -187,3 +187,23 @@ test("a disclosure's focus ring stays inside its clipped box", async ({
   expect(ring.visible).toBe(true);
   expect(ring.reach).toBeLessThanOrEqual(0);
 });
+
+test("an image drops its loading background once it has loaded", async ({
+  page,
+}) => {
+  await page.goto("/components/image");
+  const images = page.locator(".not-typeset img");
+
+  await expect(images).not.toHaveCount(0);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate((element: HTMLImageElement) => ({
+          loaded: element.complete && element.naturalWidth > 0,
+          background: getComputedStyle(element).backgroundColor,
+        })),
+      )
+      .toEqual({ loaded: true, background: "rgba(0, 0, 0, 0)" });
+  }
+});

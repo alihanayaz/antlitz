@@ -30,12 +30,14 @@ export function Image({
   const [hasError, setHasError] = React.useState(false);
   const [prevSrc, setPrevSrc] = React.useState(src);
   const [shouldReveal, setShouldReveal] = React.useState(false);
+  const [loaded, setLoaded] = React.useState(false);
   const cachedAtMount = React.useRef(false);
 
   if (src !== prevSrc) {
     setPrevSrc(src);
     setHasError(false);
     setShouldReveal(false);
+    setLoaded(false);
   }
 
   const resolvedSrc = (hasError || !src?.trim()) && fallback ? fallback : src;
@@ -43,7 +45,15 @@ export function Image({
 
   const assignRef = React.useCallback(
     (node: HTMLImageElement | null) => {
-      if (node) cachedAtMount.current = node.complete;
+      if (node) {
+        cachedAtMount.current = node.complete;
+        if (node.complete) {
+          node.decode().then(
+            () => setLoaded(true),
+            () => setHasError(true),
+          );
+        }
+      }
       setRef(ref, node);
     },
     [ref],
@@ -57,7 +67,7 @@ export function Image({
       loading={loading}
       decoding={decoding}
       className={cn(
-        "bg-muted",
+        !loaded && "bg-muted",
         shouldReveal && "motion-safe:animate-reveal",
         className,
       )}
@@ -67,6 +77,7 @@ export function Image({
       }}
       onLoad={(event: React.SyntheticEvent<HTMLImageElement>) => {
         if (!cachedAtMount.current) setShouldReveal(true);
+        setLoaded(true);
         onLoad?.(event);
       }}
       {...props}
