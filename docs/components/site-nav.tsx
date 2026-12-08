@@ -52,6 +52,7 @@ const sections = [
       { name: "Table", href: "/components/table" },
       { name: "Text", href: "/components/text" },
       { name: "Textarea", href: "/components/textarea" },
+      { name: "Tooltip", href: "/components/tooltip" },
     ],
   },
 ];

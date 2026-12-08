@@ -1,0 +1,85 @@
+export const metadata = { title: "Tooltip" };
+
+# Tooltip
+
+A short label that appears beside a control while the pointer rests on it or
+the keyboard focuses it. Renders a native `popover="hint"`, anchored to its
+trigger, so it sits in the top layer and flips when there is no room.
+
+```tsx
+import { Tooltip } from "antlitz";
+```
+
+## API
+
+<PropsTable component="Tooltip" />
+
+`children` is the trigger: a single element, usually a `Button`. `content` is
+what the tooltip says, and `type` is what it is to the trigger: a
+`description` or its `label`. Every other prop reaches the tooltip itself, a
+`Popover`, so `side`, `align`, `variant` and `radius` work as they do there.
+
+## Usage
+
+<Preview file="tooltip" name="Basic" />
+
+With `type="label"`, the tooltip names its trigger. The trigger points at it
+with `aria-labelledby`, so an icon-only button needs no `aria-label` and a
+screen reader hears the name once; the open tooltip is hidden from it, so it
+is not read again. Use it only on a trigger that shows no text: on one that
+does, the tooltip would replace what the button says, and someone using voice
+control could no longer reach it by saying what they see.
+
+<Preview file="tooltip" name="Describing" />
+
+By default a tooltip describes. The trigger keeps its own name and points at
+the tooltip with `aria-describedby`, so a screen reader reads the tooltip
+after the name. It suits a hint that adds to a visible label, such as a
+keyboard shortcut.
+
+Keep the content short and plain. A tooltip cannot be clicked or tabbed into,
+so links, buttons and anything a reader has to act on belong in a `Popover`.
+
+## Behaviour
+
+It opens after `delay` milliseconds of hover (300 by default), and at once
+when the trigger receives keyboard focus. A click that focuses the trigger
+does not open it.
+
+The pointer can move from the trigger onto the tooltip without closing it,
+Escape closes it, and it stays open until the pointer or focus leaves. Those
+are the three things WCAG asks of content that appears on hover. Touch does
+not open it: there is no hover to rest on, and a tap means activate.
+
+A disabled `button` receives no pointer events, so its tooltip never opens.
+Wrap the button in a `span` and put the tooltip on the span, or leave the
+button enabled with `aria-disabled`.
+
+## Placement
+
+<Preview file="tooltip" name="Sides" />
+
+`side` defaults to `top` and `align` to `center`. Placement uses CSS anchor
+positioning; a browser without it opens the tooltip centred in the viewport.
+
+## Variants
+
+<Preview file="tooltip" name="Variants" />
+
+## Sizes
+
+<Preview file="tooltip" name="Sizes" />
+
+## Radius
+
+<Preview file="tooltip" name="Radius" />
+
+## Why there is script
+
+HTML can already open a popover on hover and focus with no script at all: an
+`interestfor` attribute on the trigger. In December 2026 only Chromium
+supports it, and stable Safari does not support `popover="hint"` either, so
+Tooltip opens and closes the popover itself, in a few lines that run the same
+way in every engine. Where `hint` is missing, the browser treats the popover
+as `manual`, and Tooltip's own Escape handling keeps it dismissible. When
+`interestfor` reaches every engine, the script can go.

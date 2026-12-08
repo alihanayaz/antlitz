@@ -1,6 +1,7 @@
+import type { ReactElement } from "react";
 import { describe, expect, it } from "vitest";
-import { Dialog, Popover } from "@/components";
-import { render } from "./helpers";
+import { Dialog, Popover, Tooltip } from "@/components";
+import { mount, render } from "./helpers";
 
 describe("Dialog", () => {
   it("names and describes itself by its title and description", () => {
@@ -65,4 +66,43 @@ describe("Popover", () => {
       expect(classes).toContain("m-auto");
     },
   );
+});
+
+describe("Tooltip", () => {
+  const serverElement = (element: ReactElement) =>
+    ({
+      $$typeof: Symbol.for("react.lazy"),
+      _payload: Object.assign(Promise.resolve(element), {
+        status: "fulfilled",
+        value: element,
+      }),
+      _init: (payload: { value: ReactElement }) => payload.value,
+    }) as unknown as ReactElement;
+
+  it("describes a trigger that arrives as a lazy server element", async () => {
+    const { container, unmount } = await mount(
+      <Tooltip content="Copy link">
+        {serverElement(<button aria-label="Copy link">C</button>)}
+      </Tooltip>,
+    );
+    const trigger = container.querySelector("button")!;
+    const tooltip = container.querySelector('[role="tooltip"]')!;
+
+    expect(trigger.getAttribute("aria-describedby")).toBe(tooltip.id);
+    await unmount();
+  });
+
+  it("keeps the trigger's own description", async () => {
+    const { container, unmount } = await mount(
+      <Tooltip content="Saves a draft">
+        <button aria-describedby="hint">Save</button>
+      </Tooltip>,
+    );
+    const tooltip = container.querySelector('[role="tooltip"]')!;
+
+    expect(
+      container.querySelector("button")!.getAttribute("aria-describedby"),
+    ).toBe(`hint ${tooltip.id}`);
+    await unmount();
+  });
 });
