@@ -2,6 +2,25 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.20.0 (2026-12-08)
+
+### New
+
+- Tooltip component. `type="label"` makes the tooltip the name of an icon-only trigger instead of its description.
+- Tabs component, following the WAI-ARIA tabs pattern.
+- Menu component, following the WAI-ARIA menu button pattern.
+- Toast component: `toast()` shows a message from anywhere on the client, and `Toaster` renders the stack.
+- Link: `newTabLabel` prop changes the "(opens in new tab)" text read to screen readers.
+
+### Fixes
+
+- Link says "(opens in new tab)" only when it opens one, not when `target` is set to something other than `_blank`.
+- `antlitz/next` Image with `priority` or `preload` loads eagerly, instead of throwing in development and lazy-loading in production.
+- Image drops its placeholder background when the image loaded before hydration.
+- CodeBlock can be scrolled with the keyboard.
+- The Disclosure focus ring is no longer clipped.
+- Pagination hover is visible, and the current page is marked with a border.
+
 ## 0.19.0 (2026-12-03)
 
 ### Breaking changes
