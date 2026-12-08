@@ -50,6 +50,7 @@ const sections = [
       { name: "Spinner", href: "/components/spinner" },
       { name: "Switch", href: "/components/switch" },
       { name: "Table", href: "/components/table" },
+      { name: "Tabs", href: "/components/tabs" },
       { name: "Text", href: "/components/text" },
       { name: "Textarea", href: "/components/textarea" },
       { name: "Tooltip", href: "/components/tooltip" },

@@ -1,0 +1,77 @@
+export const metadata = { title: "Tabs" };
+
+# Tabs
+
+Panels of related content, one visible at a time, switched by a row of tabs.
+
+```tsx
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "antlitz";
+```
+
+## API
+
+<PropsTable component="Tabs" />
+
+<PropsTable component="TabsList" />
+
+<PropsTable component="TabsTrigger" />
+
+<PropsTable component="TabsContent" />
+
+`value` ties a trigger to its panel, and every trigger needs one: the tab
+points at the panel it controls. Give `Tabs` a `defaultValue` for the tab that
+opens first, or `value` and `onValueChange` to control it.
+
+## Usage
+
+<Preview file="tabs" name="Basic" layout="stack" />
+
+The roles and links come from the components: `TabsList` is a `tablist`, each
+trigger a `tab` that names the panel it controls, and each panel a `tabpanel`
+labelled by its tab. Give the list an `aria-label`, so the set has a name.
+
+Only the selected tab is in the Tab order. The arrow keys move between tabs
+and select as they go, Home and End jump to the first and last, and Tab moves
+on into the panel. In a right-to-left page the left and right arrows swap, so
+they still follow the order the tabs read in.
+
+Every panel is rendered; the ones not selected carry `hidden`. Their content
+is in the HTML from the server, and switching tabs never remounts it.
+
+## Soft
+
+<Preview file="tabs" name="Soft" />
+
+`variant="soft"` sets the tabs in a filled track, with the selected one
+raised to the page background — a segmented control for switching a view.
+
+## Vertical
+
+<Preview file="tabs" name="Vertical" />
+
+With `orientation="vertical"`, the list stacks beside the panels and Up and
+Down take over from Left and Right.
+
+## Disabled
+
+<Preview file="tabs" name="Disabled" />
+
+A disabled trigger cannot be clicked, and the arrow keys pass over it.
+
+## Sizes
+
+<Preview file="tabs" name="Sizes" />
+
+## Radius
+
+<Preview file="tabs" name="Radius" />
+
+`radius` rounds the soft track and its tabs; the underline variant stays
+square.
+
+## Why there is script
+
+There is no native element for tabs. Choosing a tab, moving between them with
+the arrow keys, and keeping one in the Tab order all need state, so Tabs is a
+client component. A row of links to separate pages needs none of it; use
+`Link`s in a `nav` instead.
