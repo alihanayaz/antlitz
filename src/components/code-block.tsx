@@ -35,6 +35,7 @@ const headerVariants = cva(
 const preVariants = cva(
   [
     "overflow-x-auto border-0 bg-transparent font-mono",
+    "focus-visible:-outline-offset-2",
     "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:text-inherit [&_code]:[font-size:inherit]",
   ],
   {
@@ -75,7 +76,12 @@ export function CodeBlock({
           {action && <span className="ms-auto">{action}</span>}
         </div>
       )}
-      <pre ref={ref} className={preVariants({ size })} {...props} />
+      <pre
+        ref={ref}
+        tabIndex={0}
+        className={preVariants({ size })}
+        {...props}
+      />
     </div>
   );
 }

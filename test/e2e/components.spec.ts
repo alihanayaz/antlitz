@@ -207,3 +207,32 @@ test("an image drops its loading background once it has loaded", async ({
       .toEqual({ loaded: true, background: "rgba(0, 0, 0, 0)" });
   }
 });
+
+test("a code block too wide for its box scrolls from the keyboard", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/components/slider");
+  const block = page.locator("pre");
+  const wide = await block.evaluateAll((elements) =>
+    elements.findIndex((element) => element.scrollWidth > element.clientWidth),
+  );
+  expect(wide).toBeGreaterThan(-1);
+  const pre = block.nth(wide);
+
+  await pre.scrollIntoViewIfNeeded();
+  await pre.evaluate((element) => {
+    const before = document.createElement("button");
+    before.textContent = "before";
+    element.before(before);
+    before.focus();
+  });
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await expect(pre).toBeFocused();
+
+  if (browserName === "webkit") return;
+  await page.keyboard.press("ArrowRight");
+  await expect
+    .poll(() => pre.evaluate((element) => element.scrollLeft))
+    .toBeGreaterThan(0);
+});

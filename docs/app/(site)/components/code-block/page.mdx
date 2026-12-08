@@ -23,6 +23,11 @@ CodeBlock renders the `pre` itself. Preserved whitespace is what makes a code
 block a code block, so leaving that element to the caller would mean the
 component breaks whenever someone forgets it.
 
+The `pre` takes keyboard focus, so a line wider than the box can be scrolled
+without a pointer — Safari does not make scrollable areas focusable on its
+own. Its focus ring is drawn inside the edge, where the box's clipping cannot
+hide it.
+
 ## Header
 
 <Preview file="code-block" name="Title" layout="stack" />
