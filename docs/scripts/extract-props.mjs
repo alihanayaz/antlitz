@@ -122,6 +122,7 @@ console.log(
 
 function propsOf(type, entry) {
   const own = defaultsOf(entry.file);
+  const component = componentDefaults(entry);
 
   return checker
     .getPropertiesOfType(type)
@@ -144,7 +145,11 @@ function propsOf(type, entry) {
           ? order(resolved, declFile.text, name).join(" | ")
           : tidy(resolved),
         required: !(prop.flags & ts.SymbolFlags.Optional),
-        default: own[name] ?? defaultsOf(declFile.fileName)[name] ?? null,
+        default:
+          component[name] ??
+          defaultsOf(declFile.fileName)[name] ??
+          own[name] ??
+          null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name));
@@ -211,18 +216,37 @@ function readDefaults(source) {
   })(source);
 
   for (const statement of source.statements) {
-    if (!ts.isFunctionDeclaration(statement) || !isExported(statement))
-      continue;
+    if (ts.isFunctionDeclaration(statement) && isExported(statement)) {
+      Object.assign(defaults, bindingDefaults(statement));
+    }
+  }
 
-    const pattern = statement.parameters[0]?.name;
-    if (!pattern || !ts.isObjectBindingPattern(pattern)) continue;
+  return defaults;
+}
 
-    for (const element of pattern.elements) {
-      const key = element.propertyName ?? element.name;
-      const value = element.initializer && literalText(element.initializer);
-      if (value && (ts.isIdentifier(key) || ts.isStringLiteral(key))) {
-        defaults[key.text] = value;
-      }
+function componentDefaults(entry) {
+  const name = entry.name.replace(/Props$/, "");
+  const component = program
+    .getSourceFile(entry.file)
+    .statements.find(
+      (statement) =>
+        ts.isFunctionDeclaration(statement) &&
+        statement.name?.text === name &&
+        isExported(statement),
+    );
+  return component ? bindingDefaults(component) : {};
+}
+
+function bindingDefaults(declaration) {
+  const defaults = {};
+  const pattern = declaration.parameters[0]?.name;
+  if (!pattern || !ts.isObjectBindingPattern(pattern)) return defaults;
+
+  for (const element of pattern.elements) {
+    const key = element.propertyName ?? element.name;
+    const value = element.initializer && literalText(element.initializer);
+    if (value && (ts.isIdentifier(key) || ts.isStringLiteral(key))) {
+      defaults[key.text] = value;
     }
   }
 
