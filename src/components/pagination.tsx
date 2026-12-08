@@ -22,9 +22,9 @@ export function Pagination({
       aria-label={label}
       className={cn(
         "text-foreground-muted text-sm",
-        "[&_li>*]:inline-flex [&_li>*]:min-w-9 [&_li>*]:items-center [&_li>*]:justify-center [&_li>*]:px-2 [&_li>*]:py-1.5",
-        "[&_li>a:hover]:bg-muted-subtle [&_li>button:hover]:bg-muted-subtle",
-        "[&_[aria-current]]:bg-muted [&_[aria-current]]:text-foreground [&_[aria-current]]:font-medium",
+        "[&_li>*]:inline-flex [&_li>*]:min-w-9 [&_li>*]:items-center [&_li>*]:justify-center [&_li>*]:border [&_li>*]:border-transparent [&_li>*]:px-2 [&_li>*]:py-1.5 [&_li>*]:transition-colors",
+        "[&_li>a:hover]:bg-muted [&_li>button:hover]:bg-muted",
+        "[&_[aria-current]]:border-border [&_[aria-current]]:text-foreground [&_[aria-current]]:font-medium",
         "[&_[aria-disabled=true]]:pointer-events-none [&_[aria-disabled=true]]:opacity-50",
         className,
       )}
