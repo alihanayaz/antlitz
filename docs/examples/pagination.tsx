@@ -69,11 +69,11 @@ export function PrevNext() {
 export function Edges() {
   return (
     <Pagination>
-      <span aria-disabled="true" aria-label="Previous page">
+      <a role="link" aria-disabled="true" aria-label="Previous page">
         <Icon size={16}>
           <path d="m15 18-6-6 6-6" />
         </Icon>
-      </span>
+      </a>
       <Link href="?page=1" variant="plain" aria-current="page">
         1
       </Link>

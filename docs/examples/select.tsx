@@ -5,7 +5,12 @@ export function Variants() {
   return (
     <>
       {(["outline", "soft", "plain"] as const).map((variant) => (
-        <Select key={variant} variant={variant} defaultValue={variant}>
+        <Select
+          key={variant}
+          aria-label={variant}
+          variant={variant}
+          defaultValue={variant}
+        >
           <option value={variant}>{variant}</option>
         </Select>
       ))}
@@ -17,7 +22,7 @@ export function Sizes() {
   return (
     <>
       {(["sm", "md", "lg"] as const).map((size) => (
-        <Select key={size} size={size} defaultValue={size}>
+        <Select key={size} aria-label={size} size={size} defaultValue={size}>
           <option value={size}>{size}</option>
         </Select>
       ))}
@@ -27,7 +32,12 @@ export function Sizes() {
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Select key={radius} radius={radius} defaultValue={radius}>
+    <Select
+      key={radius}
+      aria-label={radius}
+      radius={radius}
+      defaultValue={radius}
+    >
       <option value={radius}>{radius}</option>
     </Select>
   ));
@@ -36,13 +46,18 @@ export function Radius() {
 export function States() {
   return (
     <>
-      <Select disabled defaultValue="a">
+      <Select aria-label="Disabled" disabled defaultValue="a">
         <option value="a">Disabled</option>
       </Select>
-      <Select aria-invalid defaultValue="a">
+      <Select aria-label="Invalid" aria-invalid defaultValue="a">
         <option value="a">Invalid</option>
       </Select>
-      <Select multiple defaultValue={["a"]} className="h-auto">
+      <Select
+        aria-label="Multiple"
+        multiple
+        defaultValue={["a"]}
+        className="h-auto"
+      >
         <option value="a">Multiple</option>
         <option value="b">No chevron</option>
       </Select>

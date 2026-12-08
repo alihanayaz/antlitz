@@ -63,7 +63,8 @@ link is what is announced.
 
 <Preview file="pagination" name="Edges" />
 
-On the first page there is no previous page to link to. Render the arrow as a
-non-link carrying `aria-disabled="true"` — Pagination dims it and takes it out
-of the pointer flow. A disabled `a` with an `href` would still be focusable
-and still navigate.
+On the first page there is no previous page to link to. Render the arrow as an
+`a` without an `href`, with `role="link"` and `aria-disabled="true"` —
+Pagination dims it and takes it out of the pointer flow, and a screen reader
+still announces it, as an unavailable link. A disabled `a` with an `href`
+would still be focusable and still navigate.

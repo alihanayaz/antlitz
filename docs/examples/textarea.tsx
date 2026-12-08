@@ -4,9 +4,9 @@ import { RADII } from "./shared";
 export function Variants() {
   return (
     <>
-      <Textarea placeholder="Outline" />
-      <Textarea variant="soft" placeholder="Soft" />
-      <Textarea variant="plain" placeholder="Plain" />
+      <Textarea aria-label="Outline" placeholder="Outline" />
+      <Textarea aria-label="Soft" variant="soft" placeholder="Soft" />
+      <Textarea aria-label="Plain" variant="plain" placeholder="Plain" />
     </>
   );
 }
@@ -14,25 +14,30 @@ export function Variants() {
 export function Sizes() {
   return (
     <>
-      <Textarea size="sm" placeholder="Small" />
-      <Textarea size="md" placeholder="Medium" />
-      <Textarea size="lg" placeholder="Large" />
+      <Textarea aria-label="Small" size="sm" placeholder="Small" />
+      <Textarea aria-label="Medium" size="md" placeholder="Medium" />
+      <Textarea aria-label="Large" size="lg" placeholder="Large" />
     </>
   );
 }
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Textarea key={radius} radius={radius} placeholder={radius} />
+    <Textarea
+      key={radius}
+      aria-label={radius}
+      radius={radius}
+      placeholder={radius}
+    />
   ));
 }
 
 export function States() {
   return (
     <>
-      <Textarea disabled placeholder="Disabled" />
-      <Textarea readOnly defaultValue="Read-only" />
-      <Textarea aria-invalid defaultValue="Invalid" />
+      <Textarea aria-label="Disabled" disabled placeholder="Disabled" />
+      <Textarea aria-label="Read-only" readOnly defaultValue="Read-only" />
+      <Textarea aria-label="Invalid" aria-invalid defaultValue="Invalid" />
     </>
   );
 }
@@ -40,8 +45,9 @@ export function States() {
 export function Sizing() {
   return (
     <>
-      <Textarea defaultValue="Grows with its content." />
+      <Textarea aria-label="Growing" defaultValue="Grows with its content." />
       <Textarea
+        aria-label="Fixed"
         rows={4}
         className="field-sizing-fixed"
         defaultValue="Fixed to four rows."
