@@ -1,0 +1,78 @@
+export const metadata = { title: "Menu" };
+
+# Menu
+
+A list of actions that opens from a button. Built on a native popover: the
+trigger opens and closes it with `commandfor`, and Escape and clicking away
+come from the platform.
+
+```tsx
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "antlitz";
+```
+
+## API
+
+<PropsTable component="Menu" />
+
+<PropsTable component="MenuTrigger" />
+
+<PropsTable component="MenuContent" />
+
+<PropsTable component="MenuItem" />
+
+`MenuTrigger` is a `Button` and takes all of its props. `MenuContent` is a
+`Popover`, so `side`, `align`, `variant` and `radius` place and style it. A
+`MenuItem` runs its `onClick` and then closes the menu; call
+`event.preventDefault()` in the handler to keep it open.
+
+## Usage
+
+<Preview file="menu" name="Basic" />
+
+The trigger is announced as a button that opens a menu, and as expanded while
+it is open. Opening it moves focus to the first item. The arrow keys move
+between items, Home and End jump to either end, and typing a letter moves to
+the next item that starts with it. Escape closes the menu and returns focus
+to the trigger; Tab closes it and moves on.
+
+From the trigger, Down opens the menu on its first item and Up on its last.
+
+## Icons
+
+<Preview file="menu" name="Icons" />
+
+An icon in an item is sized for you. A trigger with only an icon needs an
+`aria-label`, as any icon button does.
+
+## Links
+
+<Preview file="menu" name="Links" />
+
+With `asChild`, the item's element comes from its child, so a link in a menu
+stays a link — it can be opened in a new tab and announces where it goes —
+while it moves and closes like any other item.
+
+## Disabled
+
+<Preview file="menu" name="Disabled" />
+
+A disabled item is announced as unavailable, cannot be chosen, and the arrow
+keys pass over it.
+
+## Placement
+
+<Preview file="menu" name="Placement" />
+
+## Menu or popover
+
+A menu is a set of commands, each a single choice that closes it. When the
+panel holds anything else — a form, a few settings, text to read — use a
+`Popover`, where Tab moves through the content in order. The arrow-key
+movement and the `menu` role are what Menu adds, and they only fit a list of
+commands.
