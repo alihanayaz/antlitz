@@ -48,16 +48,17 @@ export function Link({
 
   if (isExternal) {
     const Comp = asChild ? Slot : "a";
+    const resolvedTarget = target ?? "_blank";
     return (
       <Comp
         ref={ref}
         href={refValue ? appendRefParam(href, refValue) : href}
-        target={target ?? "_blank"}
+        target={resolvedTarget}
         rel={rel ?? "noopener noreferrer"}
         className={classes}
         {...props}
       >
-        {asChild ? (
+        {asChild || resolvedTarget !== "_blank" ? (
           children
         ) : (
           <>

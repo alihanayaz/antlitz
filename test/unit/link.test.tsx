@@ -31,6 +31,7 @@ describe("Link", () => {
 
     expect(a.getAttribute("target")).toBe("_self");
     expect(a.getAttribute("rel")).toBe("me");
+    expect(a.querySelector(".sr-only")).toBeNull();
   });
 
   it("appends the referrer parameter to external links only", () => {

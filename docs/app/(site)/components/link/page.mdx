@@ -28,9 +28,10 @@ External links get `target="_blank"` and `rel="noopener noreferrer"`
 automatically. Internal ones do not, so in-app navigation is never hijacked
 into a new tab.
 
-An external link also says "(opens in new tab)" to screen readers. The `↗`
-beside it is drawn with empty CSS alt text, so the warning is heard once,
-without "north east arrow" after it.
+An external link also says "(opens in new tab)" to screen readers, unless you
+give it a `target` other than `_blank`. The `↗` beside it is drawn with empty
+CSS alt text, so the warning is heard once, without "north east arrow" after
+it.
 
 Through `antlitz/next`, every same-origin `href` renders through `next/link` —
 a path, a query string such as `?page=2`, a relative link. Hash-only links and
