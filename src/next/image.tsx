@@ -45,7 +45,13 @@ function plainImageProps(props: Omit<NextImageProps, "src" | "optimize">) {
   };
 }
 
-export function Image({ src, optimize = false, ...props }: NextImageProps) {
+export function Image({ src, optimize = false, ...rest }: NextImageProps) {
+  const props = {
+    ...rest,
+    loading:
+      rest.loading ?? (rest.priority || rest.preload ? "eager" : undefined),
+  };
+
   if (typeof src !== "string") {
     const data: StaticImageData = "default" in src ? src.default : src;
     const width = props.width ?? data.width;

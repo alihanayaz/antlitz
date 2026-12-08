@@ -166,6 +166,26 @@ describe("antlitz/next Image", () => {
     expect(img.getAttribute("fetchpriority")).toBe("high");
   });
 
+  it.each(["priority", "preload"] as const)(
+    "loads a %s image eagerly through next/image",
+    (flag) => {
+      for (const src of ["/a.jpg", hero]) {
+        const img = render(
+          <NextImage
+            src={src}
+            alt="A"
+            width={100}
+            height={50}
+            {...{ [flag]: true }}
+          />,
+        ).querySelector("img")!;
+
+        expect(img.hasAttribute("data-nimg")).toBe(true);
+        expect(img.getAttribute("loading")).toBe("eager");
+      }
+    },
+  );
+
   it("renders a local path through next/image", () => {
     const img = render(
       <NextImage src="/a.jpg" alt="A" width={100} height={50} unoptimized />,
