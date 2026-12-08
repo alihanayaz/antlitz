@@ -142,7 +142,7 @@ function propsOf(type, entry) {
       return {
         name,
         type: Array.isArray(resolved)
-          ? order(resolved, declFile.text, name).join(" | ")
+          ? order(resolved, declFile.text, name, decl).join(" | ")
           : tidy(resolved),
         required: !(prop.flags & ts.SymbolFlags.Optional),
         default:
@@ -176,18 +176,34 @@ function typeText(type) {
     .replace(/ \| null$/, "");
 }
 
-function order(values, src, name) {
-  const block =
-    blockAfter(src, `${name}: {`) ?? blockAfter(sharedVariants, `${name} = {`);
-  if (block === null) return values;
+function order(values, src, name, decl) {
+  const declared = variantKeys(src, name) ?? literalsOf(decl.type);
+  if (declared === null) return values;
 
-  const declared = [...block.matchAll(/"?([\w-]+)"?:\s*["[]/g)].map(
-    (match) => `"${match[1]}"`,
-  );
   return [
     ...declared.filter((value) => values.includes(value)),
     ...values.filter((value) => !declared.includes(value)),
   ];
+}
+
+function literalsOf(node) {
+  if (!node || !ts.isUnionTypeNode(node)) return null;
+  const members = node.types.map((member) =>
+    ts.isLiteralTypeNode(member) && ts.isStringLiteral(member.literal)
+      ? `"${member.literal.text}"`
+      : null,
+  );
+  return members.includes(null) ? null : members;
+}
+
+function variantKeys(src, name) {
+  const block =
+    blockAfter(src, `${name}: {`) ?? blockAfter(sharedVariants, `${name} = {`);
+  if (block === null) return null;
+
+  return [...block.matchAll(/"?([\w-]+)"?:\s*["[]/g)].map(
+    (match) => `"${match[1]}"`,
+  );
 }
 
 function defaultsOf(fileName) {
