@@ -26,6 +26,7 @@ const summaryVariants = cva(
   [
     "flex cursor-pointer list-none items-center justify-between font-medium select-none",
     "[&::-webkit-details-marker]:hidden",
+    "focus-visible:-outline-offset-2",
   ],
   {
     variants: {

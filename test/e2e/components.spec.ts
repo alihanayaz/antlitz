@@ -165,3 +165,25 @@ test("a checkbox's mark follows its state after an indeterminate click", async (
   await expect(box).toBeChecked();
   await expect.poll(visibleMarks).toEqual(["M20 6 9 17l-5-5"]);
 });
+
+test("a disclosure's focus ring stays inside its clipped box", async ({
+  page,
+}) => {
+  await page.goto("/components/disclosure");
+  const summary = page.locator(".not-typeset summary").first();
+
+  await summary.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(summary).toBeFocused();
+
+  const ring = await summary.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      visible: element.matches(":focus-visible"),
+      reach: parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth),
+    };
+  });
+  expect(ring.visible).toBe(true);
+  expect(ring.reach).toBeLessThanOrEqual(0);
+});
