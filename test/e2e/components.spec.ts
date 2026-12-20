@@ -130,7 +130,7 @@ test("an external link's arrow stays out of its accessible name", async ({
   const arrow = await link.evaluate(
     (element) => getComputedStyle(element, "::after").content,
   );
-  expect(arrow).toBe('" ↗" / ""');
+  expect(arrow).toBe('"\u00a0↗" / ""');
 
   if (browserName === "chromium") {
     const session = await page.context().newCDPSession(page);
