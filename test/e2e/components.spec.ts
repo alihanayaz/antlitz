@@ -20,6 +20,58 @@ test("an avatar keeps a loaded image and drops a broken one", async ({
   await expect(broken).toHaveText("GH");
 });
 
+test("a breadcrumb shortens a long current crumb instead of wrapping", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/components/breadcrumb");
+
+  const result = await page
+    .locator('main nav[aria-label="Breadcrumb"]')
+    .first()
+    .evaluate((nav) => {
+      const row = document.createElement("div");
+      row.className = "flex w-full items-center justify-between gap-4";
+      const action = document.createElement("button");
+      action.className = "shrink-0";
+      action.textContent = "Share";
+      const copy = nav.cloneNode(true) as HTMLElement;
+      row.append(copy, action);
+      nav.parentElement!.append(row);
+
+      const lines = (element: Element) =>
+        new Set(
+          [...element.querySelectorAll("li")].map((li) =>
+            Math.round(li.getBoundingClientRect().top),
+          ),
+        ).size;
+      const truncated = (element: Element) => {
+        const current = element.querySelector("li:last-child")!;
+        return current.scrollWidth > current.clientWidth;
+      };
+
+      return {
+        lines: lines(nav),
+        truncated: truncated(nav),
+        rowLines: lines(copy),
+        rowTruncated: truncated(copy),
+        actionInside:
+          action.getBoundingClientRect().right <=
+          row.getBoundingClientRect().right + 0.5,
+        pageOverflow: document.documentElement.scrollWidth > window.innerWidth,
+      };
+    });
+
+  expect(result).toEqual({
+    lines: 1,
+    truncated: true,
+    rowLines: 1,
+    rowTruncated: true,
+    actionInside: true,
+    pageOverflow: false,
+  });
+});
+
 test("a button command toggles an anchored popover", async ({ page }) => {
   await page.goto("/components/button");
   const trigger = page.locator('[commandfor="button-command"]');

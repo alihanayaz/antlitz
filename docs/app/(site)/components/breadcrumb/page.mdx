@@ -39,6 +39,17 @@ Ancestor crumbs are muted and the current one is not, which is styling rather
 than markup: the `nav` sets the muted colour and anything carrying
 `aria-current` takes it back.
 
+## Long titles
+
+The current crumb takes the space left on its line and ends in an ellipsis
+when it runs out, so a long page title never pushes the trail onto a second
+line. Its full text stays in the markup for assistive technology. When less
+than 4rem is left, it moves to a line of its own instead, and ancestor crumbs
+wrap rather than scroll the page sideways.
+
+Breadcrumb can shrink inside a flex row, so it fits beside an action such as
+a share button without a width of its own.
+
 ## Separator
 
 <Preview file="breadcrumb" name="Separator" />
