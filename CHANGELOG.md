@@ -2,6 +2,42 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.21.0 (2026-12-24)
+
+### Breaking changes
+
+- Dark tokens and the `dark` variant apply on screen only, so a page in dark mode prints in light colours. A `dark:` utility of your own no longer applies when printing.
+- Breadcrumb keeps a long current crumb on the same line and shortens it with an ellipsis, instead of wrapping it onto a second line. Ancestor crumbs still wrap when they don't fit.
+- Input, Textarea, Select, Checkbox, Radio and Switch take the danger look when the browser's own validation fails (`required`, `type="email"`, `pattern`, `min`, `max`), through `:user-invalid`, not only with `aria-invalid`. It shows only after the field has been edited or the form submitted.
+- Tabs that don't fit on one line continue on the next, instead of making the page scroll sideways. If you let the list scroll with `overflow-x-auto`, add `flex-nowrap` to keep it on one line.
+- Button stays filled while `aria-pressed` is `true`, for an option that turns on and off, such as Bold in an editor. If you style that state yourself, remove your styles or set both the background and the text colour.
+
+### New
+
+- SegmentedControl component: one choice from a few, shown as a row of buttons, built on native radios with no JavaScript.
+- SkipLink component: a link to the main content that stays hidden until it takes keyboard focus.
+- Nav component: links to the other pages of a site, in a row or a column, with the current page marked.
+- Input: `start` and `end` props place an icon, a unit or a button inside the field.
+- `theme.css` stops the page scrolling behind an open modal dialog. If you added `html:has(dialog:modal) { overflow: hidden }` yourself, you can remove it.
+- Dialog and Popover fade in and out, and so do Menu and Tooltip. The fade is off when the reader asks for reduced motion.
+- Dialog: `side` prop (`start`, `end`, `top`, `bottom`) turns it into a panel along one edge that slides in from it.
+- Disclosure grows open and shrinks closed, in browsers that can animate `::details-content` to its natural height. Its chevron flips without animation when the reader asks for reduced motion.
+- Breadcrumb can shrink inside a flex row, so it fits beside an action without a width of its own.
+- `theme.css` follows `prefers-contrast: more`: muted and subtle text, `--border` and `--input` gain contrast in both modes.
+- Typeset print styles: headings stay with the text that follows, code blocks, quotes, figures and table rows are not split across pages, and code wraps instead of being cut off. CodeBlock wraps its code when printed too.
+
+### Fixes
+
+- Dialog works in browsers without invoker commands or `closedby`, such as Safari before 26.2. There, a small script opens it from its button, closes it and handles clicks on the backdrop; other browsers don't use it.
+- Menu opens on click in the same browsers.
+- Checkbox, Switch, Progress, Slider, Separator, Skeleton, the selected tab and the current page in Pagination stay visible in forced colors modes such as Windows contrast themes. Icons take the reader's text colour there.
+- A page in dark mode no longer prints light text that disappears on white paper.
+- Link keeps its external arrow on the same line as the last word.
+- Input with `type="color"` is as tall as the other fields and shows the chosen colour, instead of collapsing to a thin line.
+- Select keeps its arrow inside when `className` makes it narrower.
+- Chrome on a Mac no longer shows code in Courier when Geist Mono isn't loaded: `--font-mono` falls back to Menlo there, and to Consolas on Windows.
+- `antlitz/next` Image keeps an explicit `loading` or `fetchPriority` on an external image with `priority` or `preload`.
+
 ## 0.20.0 (2026-12-08)
 
 ### New
