@@ -196,6 +196,10 @@
     @apply cursor-not-allowed;
   }
 
+  html:has(dialog:modal) {
+    @apply overflow-hidden;
+  }
+
   ::selection {
     @apply bg-primary text-primary-foreground;
   }

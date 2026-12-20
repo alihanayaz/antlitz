@@ -79,18 +79,9 @@ dialogRef.current?.showModal();
 
 ## Scrolling
 
-A modal dialog makes the page inert, but the page still scrolls under it. One
-rule in the global stylesheet holds it still while any modal dialog is open —
-this site uses it.
-
-```css
-html:has(dialog:modal) {
-  overflow: hidden;
-}
-```
-
-Dialog leaves it to you because it reaches outside the component, to the
-whole page.
+A modal dialog makes the page inert, but browsers still let the page scroll
+under it. `theme.css` holds the page still while any modal dialog is open, so
+there is nothing to add.
 
 ## Not a popover
 
