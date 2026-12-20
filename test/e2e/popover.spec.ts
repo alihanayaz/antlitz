@@ -150,3 +150,28 @@ test("keeps a manual popover open until it is hidden", async ({ page }) => {
     .click();
   await expect(popover).toBeHidden();
 });
+
+for (const [reducedMotion, title] of [
+  ["no-preference", "fades in when it opens"],
+  ["reduce", "opens without fading when motion is reduced"],
+] as const) {
+  test(title, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+
+    const start = await page
+      .locator("#popover-basic")
+      .evaluate((popover: HTMLElement) => {
+        popover.showPopover();
+        return getComputedStyle(popover).opacity;
+      });
+
+    expect(start).toBe(reducedMotion === "reduce" ? "1" : "0");
+    await expect
+      .poll(() =>
+        page
+          .locator("#popover-basic")
+          .evaluate((popover) => getComputedStyle(popover).opacity),
+      )
+      .toBe("1");
+  });
+}

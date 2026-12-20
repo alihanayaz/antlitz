@@ -127,6 +127,31 @@ test("keeps a 16px margin on a phone", async ({ page }) => {
   expect(Math.round(390 - box!.x - box!.width)).toBe(16);
 });
 
+for (const [reducedMotion, title] of [
+  ["no-preference", "fades in when it opens"],
+  ["reduce", "opens without fading when motion is reduced"],
+] as const) {
+  test(title, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+
+    const start = await page
+      .locator("#dialog-basic")
+      .evaluate((dialog: HTMLDialogElement) => {
+        dialog.showModal();
+        return getComputedStyle(dialog).opacity;
+      });
+
+    expect(start).toBe(reducedMotion === "reduce" ? "1" : "0");
+    await expect
+      .poll(() =>
+        page
+          .locator("#dialog-basic")
+          .evaluate((dialog) => getComputedStyle(dialog).opacity),
+      )
+      .toBe("1");
+  });
+}
+
 test.describe("without invoker commands and closedby", () => {
   test.beforeEach(({ page }) => emulateOlderBrowser(page));
 
