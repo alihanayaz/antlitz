@@ -5,8 +5,8 @@ import { cn } from "@/lib";
 const iconVariants = cva("inline-block align-middle shrink-0 select-none", {
   variants: {
     variant: {
-      stroke: "fill-none stroke-current",
-      fill: "fill-current stroke-none",
+      stroke: "fill-none stroke-current forced-color-adjust-auto",
+      fill: "fill-current stroke-none forced-color-adjust-auto",
       plain: "",
     },
   },

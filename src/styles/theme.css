@@ -89,6 +89,13 @@
   --overlay: oklch(0% 0 0 / 60%); /* black / 60% */
 }
 
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --ring: Highlight;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-muted-subtle: var(--muted-subtle);

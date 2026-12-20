@@ -260,7 +260,10 @@ export function MenuSeparator({
     <div
       ref={ref}
       role="separator"
-      className={cn("bg-border -mx-1 my-1 h-px", className)}
+      className={cn(
+        "bg-border -mx-1 my-1 h-px forced-colors:bg-[CanvasText]",
+        className,
+      )}
       {...props}
     />
   );

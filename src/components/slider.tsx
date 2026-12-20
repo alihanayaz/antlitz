@@ -11,6 +11,8 @@ const sliderVariants = cva(
     "[&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0",
     "aria-invalid:[&::-webkit-slider-thumb]:bg-danger",
     "aria-invalid:[&::-moz-range-thumb]:bg-danger",
+    "forced-colors:[&::-webkit-slider-runnable-track]:bg-[GrayText] forced-colors:[&::-moz-range-track]:bg-[GrayText]",
+    "forced-colors:[&::-webkit-slider-thumb]:bg-[Highlight]! forced-colors:[&::-moz-range-thumb]:bg-[Highlight]!",
   ],
   {
     variants: {

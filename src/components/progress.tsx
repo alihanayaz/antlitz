@@ -3,32 +3,41 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { radius } from "./variants";
 
-const progressVariants = cva("bg-muted w-full overflow-hidden", {
-  variants: {
-    size: {
-      sm: "h-1",
-      md: "h-2",
-      lg: "h-3",
+const progressVariants = cva(
+  [
+    "bg-muted w-full overflow-hidden",
+    "forced-colors:outline forced-colors:-outline-offset-1",
+  ],
+  {
+    variants: {
+      size: {
+        sm: "h-1",
+        md: "h-2",
+        lg: "h-3",
+      },
+      radius,
     },
-    radius,
+    defaultVariants: {
+      size: "md",
+      radius: "none",
+    },
   },
-  defaultVariants: {
-    size: "md",
-    radius: "none",
-  },
-});
+);
 
-const indicatorVariants = cva("h-full transition-[inline-size]", {
-  variants: {
-    variant: {
-      solid: "bg-primary",
-      danger: "bg-danger",
+const indicatorVariants = cva(
+  "h-full transition-[inline-size] forced-colors:bg-[Highlight]",
+  {
+    variants: {
+      variant: {
+        solid: "bg-primary",
+        danger: "bg-danger",
+      },
+    },
+    defaultVariants: {
+      variant: "solid",
     },
   },
-  defaultVariants: {
-    variant: "solid",
-  },
-});
+);
 
 export type ProgressProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,

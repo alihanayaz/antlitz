@@ -72,6 +72,21 @@ better on a dark page than darkening it.
 Selected text uses `--primary` and `--primary-foreground`, so a selection reads
 the same in both modes.
 
+## Forced colors
+
+In a forced colors mode, such as Windows contrast themes, the browser replaces
+every colour with the reader's own palette. Surfaces become the page colour, so
+anything shown only by a fill would disappear. Components keep a transparent
+border where they have no visible one; the browser draws it, so buttons,
+badges and alerts keep their edges. Where a fill carries the state — a switch's
+thumb, a progress bar, a slider, the selected tab, the current page — they use
+the system colours `Highlight`, `HighlightText` and `GrayText`, which the
+browser leaves in place.
+
+Add `forced-color-adjust-none` when you mark something of your own with
+`Highlight`. Without it Chromium draws a plate in the page colour behind the
+text, and a label in `HighlightText` disappears on it.
+
 ## Other tokens
 
 `--font-sans` and `--font-mono` read `--font-geist-sans` and

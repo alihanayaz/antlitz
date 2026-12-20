@@ -2,17 +2,20 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 
-const separatorVariants = cva("bg-border shrink-0 border-0", {
-  variants: {
-    orientation: {
-      horizontal: "h-px w-full",
-      vertical: "h-full w-px",
+const separatorVariants = cva(
+  "bg-border shrink-0 border-0 forced-colors:bg-[CanvasText]",
+  {
+    variants: {
+      orientation: {
+        horizontal: "h-px w-full",
+        vertical: "h-full w-px",
+      },
+    },
+    defaultVariants: {
+      orientation: "horizontal",
     },
   },
-  defaultVariants: {
-    orientation: "horizontal",
-  },
-});
+);
 
 export interface SeparatorProps
   extends

@@ -44,6 +44,7 @@ const triggerVariants = cva(
     "text-foreground-muted inline-flex items-center gap-2 border-transparent font-medium whitespace-nowrap select-none",
     "transition-colors",
     "hover:text-foreground aria-selected:text-foreground",
+    "aria-selected:forced-color-adjust-none forced-colors:aria-selected:bg-[Highlight]! forced-colors:aria-selected:text-[HighlightText]!",
     "disabled:pointer-events-none disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
