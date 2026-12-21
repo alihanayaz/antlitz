@@ -17,4 +17,5 @@ export const fieldBase = [
   "transition-colors",
   "disabled:cursor-not-allowed",
   "aria-invalid:border-danger aria-invalid:outline-danger",
+  "user-invalid:border-danger user-invalid:outline-danger",
 ];

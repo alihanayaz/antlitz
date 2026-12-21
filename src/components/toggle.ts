@@ -7,6 +7,7 @@ export const toggleBase = [
   "transition-colors",
   "checked:border-primary",
   "aria-invalid:border-danger aria-invalid:bg-danger-soft aria-invalid:outline-danger",
+  "user-invalid:border-danger user-invalid:bg-danger-soft user-invalid:outline-danger",
   "disabled:cursor-not-allowed",
 ];
 

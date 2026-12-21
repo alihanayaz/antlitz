@@ -13,6 +13,7 @@ const checkboxVariants = cva(
     "checked:bg-primary",
     "indeterminate:border-primary indeterminate:bg-primary",
     "aria-invalid:checked:bg-danger aria-invalid:indeterminate:bg-danger",
+    "user-invalid:checked:bg-danger user-invalid:indeterminate:bg-danger",
   ],
   {
     variants: {
@@ -31,7 +32,7 @@ const checkboxVariants = cva(
 );
 
 const indicator = [
-  "text-primary-foreground peer-aria-invalid:text-danger-foreground",
+  "text-primary-foreground peer-aria-invalid:text-danger-foreground peer-user-invalid:text-danger-foreground",
   "pointer-events-none absolute inset-0 m-auto size-[65%]",
   "opacity-0 transition-opacity",
 ];

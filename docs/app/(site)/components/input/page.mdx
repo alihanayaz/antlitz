@@ -37,7 +37,9 @@ adjusted so the box does not change height.
 <Preview file="input" name="States" layout="grid" />
 
 `aria-invalid` colours the border and the focus ring with the danger token. Set
-it on the control, or let `Field` set it by passing an `error`.
+it on the control, or let `Field` set it by passing an `error`. The same look
+follows `:user-invalid`, so the browser's own checks (`required`,
+`type="email"`, `pattern`) show it too once someone has edited the field.
 
 ## Types
 

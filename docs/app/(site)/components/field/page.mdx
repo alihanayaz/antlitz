@@ -34,6 +34,17 @@ Passing `error` sets `aria-invalid` on the control and appends the message's id
 to `aria-describedby`, so a screen reader announces the field as invalid and
 reads the reason. Any existing `aria-describedby` is preserved.
 
+## Browser validation
+
+<Preview file="field" name="BrowserValidation" layout="col" />
+
+Controls also take the danger look when the browser's own constraints fail
+(`required`, `type="email"`, `pattern`, `min`, `max`), through `:user-invalid`.
+It applies only after someone has edited the field or tried to submit the form,
+so an empty required field is not red when the page loads. It needs no
+JavaScript and no `error`; pass `error` as well when the reason should be
+written out and announced.
+
 ## Required
 
 <Preview file="field" name="Required" layout="col" />

@@ -249,6 +249,30 @@ for (const [reducedMotion, title] of [
   });
 }
 
+test("a control the browser finds invalid takes the danger look once edited", async ({
+  page,
+}) => {
+  await page.goto("/components/field");
+  const email = page.getByRole("textbox", { name: "Work email" });
+  const terms = page.getByRole("checkbox", { name: "Accept the terms" });
+  const flagged = page.locator('input[aria-invalid="true"]').first();
+
+  const border = (locator: typeof email) =>
+    locator.evaluate((element) => getComputedStyle(element).borderColor);
+  const danger = await border(flagged);
+
+  expect(await border(email)).not.toBe(danger);
+  expect(await border(terms)).not.toBe(danger);
+
+  await email.fill("not an email");
+  await email.blur();
+  await terms.check();
+  await terms.uncheck();
+
+  await expect.poll(() => border(email)).toBe(danger);
+  await expect.poll(() => border(terms)).toBe(danger);
+});
+
 test("an image drops its loading background once it has loaded", async ({
   page,
 }) => {

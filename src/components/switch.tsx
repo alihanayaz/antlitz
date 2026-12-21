@@ -9,7 +9,7 @@ const switchVariants = cva(
     ...toggleBase,
     "bg-muted",
     "checked:bg-primary",
-    "aria-invalid:checked:bg-danger",
+    "aria-invalid:checked:bg-danger user-invalid:checked:bg-danger",
     "forced-colors:checked:bg-[Highlight]!",
   ],
   {
@@ -32,7 +32,7 @@ const thumbVariants = cva(
   [
     "pointer-events-none absolute start-0.5 top-0.5",
     "bg-foreground-muted peer-checked:bg-primary-foreground",
-    "peer-aria-invalid:peer-checked:bg-danger-foreground",
+    "peer-aria-invalid:peer-checked:bg-danger-foreground peer-user-invalid:peer-checked:bg-danger-foreground",
     "forced-colors:bg-[CanvasText] forced-colors:peer-checked:bg-[HighlightText]!",
     "transition-[background-color,translate]",
   ],

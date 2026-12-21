@@ -21,7 +21,7 @@ const radioVariants = cva(toggleBase, {
 });
 
 const indicator = [
-  "text-primary peer-aria-invalid:text-danger",
+  "text-primary peer-aria-invalid:text-danger peer-user-invalid:text-danger",
   "pointer-events-none absolute inset-0 m-auto size-[45%]",
   "transition-opacity opacity-0 peer-checked:opacity-100",
 ].join(" ");

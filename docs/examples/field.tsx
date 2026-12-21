@@ -30,6 +30,19 @@ export function Validation() {
   );
 }
 
+export function BrowserValidation() {
+  return (
+    <>
+      <Field label="Work email" description="Type anything but an email.">
+        <Input type="email" required placeholder="you@example.com" />
+      </Field>
+      <Field orientation="horizontal" label="Accept the terms">
+        <Checkbox required />
+      </Field>
+    </>
+  );
+}
+
 export function Required() {
   return (
     <>
