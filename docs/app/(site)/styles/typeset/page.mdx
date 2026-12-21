@@ -49,6 +49,17 @@ Spacing only ever comes from the start edge — a block is spaced by what
 precedes it, never by what follows — so appending to streamed content never
 restyles what is already on screen.
 
+## Printing
+
+On paper, a heading stays with the text that follows it, code blocks, quotes,
+figures and table rows are not split across pages, and a paragraph leaves at
+least three lines at the foot or head of a page. Code wraps instead of being
+cut off at the right edge, and `CodeBlock` does the same.
+
+Link addresses are not printed after the text. `Link` uses that spot for its
+external arrow, so links in the same article would print differently; a site
+that wants the addresses can add them in its own print stylesheet.
+
 ## Overriding
 
 Typeset sits in the `components` cascade layer with every element selector

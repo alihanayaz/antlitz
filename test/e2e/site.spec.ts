@@ -76,3 +76,17 @@ test("prints a dark page in light colours", async ({ page }) => {
   expect(dark).not.toEqual(light);
   expect(await tokens(true)).toEqual(light);
 });
+
+test("printed prose keeps headings with their text and wraps code", async ({
+  page,
+}) => {
+  await page.goto("/styles/typeset");
+  await page.emulateMedia({ media: "print" });
+
+  expect(
+    await page.evaluate(() => ({
+      heading: getComputedStyle(document.querySelector("main h2")!).breakAfter,
+      code: getComputedStyle(document.querySelector("main pre")!).whiteSpace,
+    })),
+  ).toEqual({ heading: "avoid", code: "pre-wrap" });
+});

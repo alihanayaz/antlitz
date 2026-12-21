@@ -187,6 +187,25 @@
       @apply font-medium;
     }
 
+    @media print {
+      & :where(h1, h2, h3, h4, h5, h6) {
+        break-after: avoid;
+      }
+
+      & :where(pre, blockquote, figure, img, tr) {
+        break-inside: avoid;
+      }
+
+      & :where(p, li) {
+        orphans: 3;
+        widows: 3;
+      }
+
+      & :where(pre) {
+        @apply wrap-anywhere whitespace-pre-wrap;
+      }
+    }
+
     & .not-typeset,
     & .not-typeset *,
     & [data-not-typeset],
