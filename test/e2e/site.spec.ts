@@ -56,3 +56,23 @@ test("marks the current page in the sidebar", async ({ page }) => {
     "Pagination",
   );
 });
+
+test("prints a dark page in light colours", async ({ page }) => {
+  await page.goto("/styles/typeset");
+
+  const tokens = (dark: boolean) =>
+    page.evaluate((dark) => {
+      document.documentElement.classList.toggle("dark", dark);
+      const root = getComputedStyle(document.documentElement);
+      return ["--background", "--foreground"].map((token) =>
+        root.getPropertyValue(token).trim(),
+      );
+    }, dark);
+
+  const light = await tokens(false);
+  const dark = await tokens(true);
+  await page.emulateMedia({ media: "print" });
+
+  expect(dark).not.toEqual(light);
+  expect(await tokens(true)).toEqual(light);
+});
