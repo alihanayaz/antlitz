@@ -76,6 +76,15 @@ better on a dark page than darkening it.
 Selected text uses `--primary` and `--primary-foreground`, so a selection reads
 the same in both modes.
 
+## More contrast
+
+When the reader asks for more contrast (Increase contrast on macOS and iOS,
+for example), `prefers-contrast: more` darkens four tokens in light mode and
+lightens them in dark mode. Muted and subtle text reach at least 7:1,
+`--border` reaches 3:1 so dividers and card edges stand out, and `--input`
+rises above that. Every other token stays as it is, so the page keeps its
+look rather than switching to a separate theme.
+
 ## Forced colors
 
 In a forced colors mode, such as Windows contrast themes, the browser replaces

@@ -97,6 +97,24 @@
   }
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --foreground-muted: oklch(26.9% 0 0); /* neutral-800 */
+    --foreground-subtle: oklch(37.1% 0 0); /* neutral-700 */
+    --border: oklch(64% 0 0); /* the default --input */
+    --input: oklch(50% 0 0); /* between neutral-500 and neutral-600 */
+  }
+}
+
+@media screen and (prefers-contrast: more) {
+  .dark {
+    --foreground-muted: oklch(92.2% 0 0); /* neutral-200 */
+    --foreground-subtle: oklch(87% 0 0); /* neutral-300 */
+    --border: oklch(50% 0 0); /* the default dark --input */
+    --input: oklch(64% 0 0); /* between neutral-400 and neutral-500 */
+  }
+}
+
 @media (forced-colors: active) {
   :root,
   .dark {
