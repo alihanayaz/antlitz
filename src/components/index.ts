@@ -23,6 +23,7 @@ export * from "./pagination";
 export * from "./popover";
 export * from "./progress";
 export * from "./radio";
+export * from "./segmented-control";
 export * from "./select";
 export * from "./separator";
 export * from "./skeleton";

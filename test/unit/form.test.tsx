@@ -5,6 +5,8 @@ import {
   Fieldset,
   Input,
   Progress,
+  SegmentedControl,
+  SegmentedControlItem,
   Select,
 } from "@/components";
 import { mount, render } from "./helpers";
@@ -146,5 +148,38 @@ describe("Progress", () => {
     expect(read(Number.NaN).width).toBe("0%");
     expect(read(5, 0)).toEqual({ now: "0", max: "0", width: "0%" });
     expect(read(5, -10)).toEqual({ now: "0", max: "0", width: "0%" });
+  });
+});
+
+describe("SegmentedControlItem", () => {
+  it("gives its props and ref to the radio and its class to the label", async () => {
+    let radio: HTMLInputElement | null = null;
+    const { container, unmount } = await mount(
+      <SegmentedControl aria-label="View">
+        <SegmentedControlItem
+          ref={(element) => {
+            radio = element;
+          }}
+          name="view"
+          value="grid"
+          aria-label="Grid view"
+          className="custom"
+          defaultChecked
+        >
+          Grid
+        </SegmentedControlItem>
+      </SegmentedControl>,
+    );
+
+    const input = container.querySelector("input");
+    expect(radio).toBe(input);
+    expect(input?.type).toBe("radio");
+    expect(input?.name).toBe("view");
+    expect(input?.value).toBe("grid");
+    expect(input?.checked).toBe(true);
+    expect(input?.getAttribute("aria-label")).toBe("Grid view");
+    expect(input?.closest("label")?.classList.contains("custom")).toBe(true);
+    expect(input?.classList.contains("custom")).toBe(false);
+    await unmount();
   });
 });

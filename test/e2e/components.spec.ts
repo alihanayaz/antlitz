@@ -198,6 +198,42 @@ test("an external link's arrow stays out of its accessible name", async ({
   }
 });
 
+test("a segmented control picks with a click and moves with the arrow keys", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/components/segmented-control");
+  const view = page.getByRole("radiogroup", { name: "View" });
+  const grid = view.getByRole("radio", { name: "Grid" });
+  const board = view.getByRole("radio", { name: "Board" });
+
+  await view.getByText("Grid").click();
+  await expect(grid).toBeChecked();
+
+  await page.locator(".not-typeset", { has: view }).locator("pre").focus();
+  await page.keyboard.press(
+    browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab",
+  );
+  await expect(grid).toBeFocused();
+  await expect
+    .poll(() =>
+      grid.evaluate(
+        (radio) => getComputedStyle(radio.closest("label")!).outlineStyle,
+      ),
+    )
+    .toBe("solid");
+  await page.keyboard.press("ArrowRight");
+  await expect(board).toBeChecked();
+  await expect(board).toBeFocused();
+
+  const plan = page.getByRole("radiogroup", { name: "Plan" });
+  await plan.getByText("Pro").click();
+  await plan.getByRole("radio", { name: "Pro" }).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(plan.getByRole("radio", { name: "Team" })).not.toBeChecked();
+  await expect(plan.getByRole("radio", { name: "Team" })).not.toBeFocused();
+});
+
 test("a select keeps its chevron inside at any width", async ({ page }) => {
   await page.goto("/components/select");
   const select = page.locator("main select").first();

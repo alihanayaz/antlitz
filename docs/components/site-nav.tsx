@@ -44,6 +44,10 @@ const sections = [
       { name: "Popover", href: "/components/popover" },
       { name: "Progress", href: "/components/progress" },
       { name: "Radio", href: "/components/radio" },
+      {
+        name: "Segmented Control",
+        href: "/components/segmented-control",
+      },
       { name: "Select", href: "/components/select" },
       { name: "Separator", href: "/components/separator" },
       { name: "Skeleton", href: "/components/skeleton" },

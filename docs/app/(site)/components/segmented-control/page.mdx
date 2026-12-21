@@ -1,0 +1,52 @@
+export const metadata = { title: "Segmented Control" };
+
+# Segmented Control
+
+One choice from a few, shown as a row of buttons. Each item is a native radio,
+so selection, arrow keys, Tab order and form submission come from the browser,
+and the component ships no JavaScript.
+
+```tsx
+import { SegmentedControl, SegmentedControlItem } from "antlitz";
+```
+
+## API
+
+<PropsTable component="SegmentedControl" />
+
+<PropsTable component="SegmentedControlItem" />
+
+`SegmentedControl` is a `radiogroup`: name it with `aria-label` or
+`aria-labelledby`. Every remaining prop of an item reaches its radio, so give
+each one the same `name`, a `value`, and `defaultChecked` on the first choice,
+or `checked` and `onChange` to control it. The items take their size and radius
+from the group, so they need no context and stay server components; that is
+also why `name` is repeated rather than set once on the group.
+
+## Usage
+
+<Preview file="segmented-control" name="Basic" />
+
+Reach for it to pick a value: a view, a period, a unit. It submits with a form
+like any radio group. To switch between panels of content, use `Tabs`, which
+links each tab to the panel it shows.
+
+## Sizes
+
+<Preview file="segmented-control" name="Sizes" layout="col" />
+
+## Radius
+
+<Preview file="segmented-control" name="Radius" />
+
+## Icons
+
+<Preview file="segmented-control" name="Icons" />
+
+An item without visible text needs `aria-label`, which reaches the radio.
+
+## Disabled
+
+<Preview file="segmented-control" name="Disabled" />
+
+The arrow keys never land on a disabled item, as with any radio group.

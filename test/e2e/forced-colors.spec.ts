@@ -62,6 +62,12 @@ for (const [name, route, chosen, other] of [
     "nav a:not([aria-current])",
   ],
   [
+    "the chosen segment",
+    "segmented-control",
+    "label:has(:checked)",
+    "label:has(:not(:checked))",
+  ],
+  [
     "the selected tab",
     "tabs",
     "[role=tab][aria-selected=true]",
