@@ -247,6 +247,29 @@ test("a select keeps its chevron inside at any width", async ({ page }) => {
   );
 });
 
+test("a skip link appears on focus and moves Tab into the main content", async ({
+  page,
+  browserName,
+}) => {
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
+  await page.goto("/components/skip-link");
+  const skip = page.getByRole("link", { name: "Skip to content" }).first();
+
+  expect((await skip.boundingBox())!.width).toBeLessThanOrEqual(1);
+
+  await page.keyboard.press(tab);
+  await expect(skip).toBeFocused();
+  expect((await skip.boundingBox())!.width).toBeGreaterThan(40);
+
+  await page.keyboard.press("Enter");
+  await page.keyboard.press(tab);
+  expect(
+    await page.evaluate(() =>
+      document.querySelector("main")!.contains(document.activeElement),
+    ),
+  ).toBe(true);
+});
+
 test.describe("in a right-to-left page", () => {
   const setDirection = (page: import("@playwright/test").Page, dir: string) =>
     page.evaluate((value) => {

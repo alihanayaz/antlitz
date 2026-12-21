@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Breadcrumb, Pagination } from "@/components";
+import { Breadcrumb, Pagination, SkipLink } from "@/components";
 import { render } from "./helpers";
 
 describe("Pagination", () => {
@@ -74,5 +74,23 @@ describe("Breadcrumb", () => {
     expect(container.querySelectorAll("li")).toHaveLength(3);
     expect(separators).toHaveLength(2);
     expect(separators[0].textContent).toBe("/");
+  });
+});
+
+describe("SkipLink", () => {
+  it("points at #main with English text by default", () => {
+    const link = render(<SkipLink />).querySelector("a");
+
+    expect(link?.getAttribute("href")).toBe("#main");
+    expect(link?.textContent).toBe("Skip to content");
+  });
+
+  it("takes another target and text", () => {
+    const link = render(
+      <SkipLink href="#results">Zu den Ergebnissen</SkipLink>,
+    ).querySelector("a");
+
+    expect(link?.getAttribute("href")).toBe("#results");
+    expect(link?.textContent).toBe("Zu den Ergebnissen");
   });
 });

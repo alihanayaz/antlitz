@@ -27,6 +27,7 @@ export * from "./segmented-control";
 export * from "./select";
 export * from "./separator";
 export * from "./skeleton";
+export * from "./skip-link";
 export * from "./slider";
 export * from "./spinner";
 export * from "./switch";

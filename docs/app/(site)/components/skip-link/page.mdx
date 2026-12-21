@@ -1,0 +1,41 @@
+export const metadata = { title: "Skip Link" };
+
+# Skip Link
+
+A link to the main content that keyboard users meet first, so they can pass
+the header and navigation instead of tabbing through them on every page. It is
+hidden until it takes focus and then appears in the top corner. Renders a plain
+`a`, with no JavaScript.
+
+```tsx
+import { SkipLink } from "antlitz";
+```
+
+## API
+
+<PropsTable component="SkipLink" />
+
+`href` defaults to `#main` and the text to "Skip to content". Pass children to
+translate it or to name a different target.
+
+## Usage
+
+Put it first in the body, before the header, and give the main content the id
+it points to.
+
+```tsx
+<body>
+  <SkipLink />
+  <header>…</header>
+  <main id="main">…</main>
+</body>
+```
+
+Following the link moves the browser's focus starting point to the target, so
+the next Tab goes to the first control inside it. The target needs no
+`tabIndex`.
+
+<Preview file="skip-link" name="Basic" />
+
+Press Tab from the address bar to see the one at the top of this page, or
+focus the example above. Both stay out of sight until then.

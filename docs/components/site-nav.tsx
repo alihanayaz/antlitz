@@ -51,6 +51,7 @@ const sections = [
       { name: "Select", href: "/components/select" },
       { name: "Separator", href: "/components/separator" },
       { name: "Skeleton", href: "/components/skeleton" },
+      { name: "Skip Link", href: "/components/skip-link" },
       { name: "Slider", href: "/components/slider" },
       { name: "Spinner", href: "/components/spinner" },
       { name: "Switch", href: "/components/switch" },
