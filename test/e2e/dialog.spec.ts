@@ -152,6 +152,43 @@ for (const [reducedMotion, title] of [
   });
 }
 
+test("a side dialog fills its edge and slides in from it", async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 700 });
+
+  const open = (side: string, dir: "ltr" | "rtl") =>
+    page
+      .locator(`#dialog-side-${side}`)
+      .evaluate(async (dialog: HTMLDialogElement, dir) => {
+        const settle = () =>
+          Promise.all(dialog.getAnimations().map(({ finished }) => finished));
+
+        document.documentElement.dir = dir;
+        dialog.showModal();
+        const from = getComputedStyle(dialog).translate;
+        await settle();
+        const box = dialog.getBoundingClientRect();
+        dialog.close();
+        await settle();
+        return {
+          box: [box.left, box.top, box.width, box.height].map(Math.round),
+          from,
+        };
+      }, dir);
+
+  expect(await open("end", "ltr")).toMatchObject({
+    box: [552, 0, 448, 700],
+    from: expect.stringMatching(/^\d/),
+  });
+  expect(await open("end", "rtl")).toMatchObject({
+    box: [0, 0, 448, 700],
+    from: expect.stringMatching(/^-/),
+  });
+  expect(await open("bottom", "ltr")).toMatchObject({
+    box: [0, 542, 1000, 158],
+    from: expect.stringMatching(/^0px \d/),
+  });
+});
+
 test.describe("without invoker commands and closedby", () => {
   test.beforeEach(({ page }) => emulateOlderBrowser(page));
 

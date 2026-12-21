@@ -1,6 +1,8 @@
 import { Button, Dialog, Field, Input } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
+const SIDES = ["start", "end", "top", "bottom"] as const;
+
 export function Basic() {
   return (
     <>
@@ -123,6 +125,32 @@ export function Radius() {
         radius={radius}
         closedby="any"
         title={`Radius ${radius}`}
+      />
+    </div>
+  ));
+}
+
+export function Sides() {
+  return SIDES.map((side) => (
+    <div key={side}>
+      <Button
+        variant="outline"
+        command="show-modal"
+        commandFor={`dialog-side-${side}`}
+      >
+        {side}
+      </Button>
+      <Dialog
+        id={`dialog-side-${side}`}
+        side={side}
+        closedby="any"
+        title="Filters"
+        description="A panel along one edge of the screen."
+        actions={
+          <Button command="close" commandFor={`dialog-side-${side}`}>
+            Done
+          </Button>
+        }
       />
     </div>
   ));

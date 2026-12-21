@@ -69,6 +69,17 @@ Size sets the width and the padding together. Every size keeps a 16px margin
 on each side, so on a phone the dialog fills the screen without touching its
 edges.
 
+## Sides
+
+<Preview file="dialog" name="Sides" layout="row" />
+
+`side` turns the dialog into a panel along one edge: a menu, filters,
+settings. It fills that edge and slides in from it, and the edge it touches
+drops its border. `start` and `end` take their width from `size` and follow the
+writing direction, so in a right-to-left page `start` is the right edge. `top`
+and `bottom` span the full width. Everything else stays a dialog: focus, Escape,
+the backdrop and `closedby`.
+
 ## Radius
 
 <Preview file="dialog" name="Radius" />
