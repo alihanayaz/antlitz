@@ -5,7 +5,13 @@ import { Icon } from "./icon";
 import { radius } from "./variants";
 
 const disclosureVariants = cva(
-  ["group/disclosure overflow-hidden", "transition-colors"],
+  [
+    "group/disclosure overflow-hidden [interpolate-size:allow-keywords]",
+    "transition-colors",
+    "not-open:details-content:h-0 not-open:details-content:opacity-0",
+    "motion-safe:not-open:details-content:transition-[height,opacity,content-visibility] motion-safe:not-open:details-content:transition-discrete",
+    "motion-safe:open:[&:is(:hover,:focus-within)]:details-content:transition-[height,opacity]",
+  ],
   {
     variants: {
       variant: {
@@ -78,7 +84,7 @@ export function Disclosure({
         {summary}
         <Icon
           size={16}
-          className="transition-transform group-open/disclosure:rotate-180"
+          className="group-open/disclosure:rotate-180 motion-safe:transition-transform"
         >
           <path d="m6 9 6 6 6-6" />
         </Icon>

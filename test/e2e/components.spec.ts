@@ -141,6 +141,62 @@ test("a disclosure's focus ring stays inside its clipped box", async ({
   expect(ring.reach).toBeLessThanOrEqual(0);
 });
 
+test("a link into a closed disclosure opens it and scrolls to the target", async ({
+  page,
+}) => {
+  await page.goto("/components/disclosure");
+  const target = page.locator("details").getByText("Roomier padding.");
+
+  await target.evaluate((element) => {
+    element.id = "target";
+    location.hash = "target";
+  });
+  await expect(target).toBeInViewport();
+});
+
+for (const [reducedMotion, title] of [
+  ["no-preference", "a disclosure grows and fades as it opens and closes"],
+  ["reduce", "a disclosure opens and closes at once when motion is reduced"],
+] as const) {
+  test(title, async ({ page, browserName }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/components/disclosure");
+    await page.addStyleTag({
+      content: "details::details-content { --tw-duration: 60s }",
+    });
+
+    const details = page.locator(".not-typeset details");
+    const toggle = async (item: typeof details) => {
+      await item.locator("summary").click();
+      return item.evaluate((element) => {
+        const style = getComputedStyle(element, "::details-content");
+        const [box, content] = [element, element.lastElementChild!].map(
+          (part) => part.getBoundingClientRect(),
+        );
+        return {
+          full: content.bottom <= box.bottom,
+          opacity: Number(style.opacity),
+          visible: style.contentVisibility === "visible",
+        };
+      });
+    };
+
+    const opening = await toggle(details.first());
+    const closing = await toggle(details.last());
+
+    if (reducedMotion === "reduce") {
+      expect(opening).toEqual({ full: true, opacity: 1, visible: true });
+      expect(closing.visible).toBe(false);
+    } else if (browserName === "firefox") {
+      expect(opening.full).toBe(true);
+    } else {
+      expect(opening.full).toBe(false);
+      expect(opening.opacity).toBeLessThan(1);
+      expect(closing.visible).toBe(true);
+    }
+  });
+}
+
 test("an image drops its loading background once it has loaded", async ({
   page,
 }) => {
