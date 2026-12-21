@@ -109,7 +109,7 @@ test("shows the dismiss button in full while it has keyboard focus", async ({
   browserName,
 }) => {
   await showToast(page, "Save", "Changes saved");
-  await page.locator("main pre").last().focus();
+  await page.locator("main :is(a[href], button, pre)").last().focus();
   await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
   const dismiss = region(page).getByRole("button", {
     name: "Dismiss notification",

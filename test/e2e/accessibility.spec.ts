@@ -30,6 +30,11 @@ for (const theme of ["light", "dark"]) {
             ),
           ),
         ).toEqual([]);
+
+        const ids = await page
+          .locator("[id]")
+          .evaluateAll((elements) => elements.map(({ id }) => id));
+        expect(ids, "every id is used once").toEqual([...new Set(ids)]);
       });
     }
   });
