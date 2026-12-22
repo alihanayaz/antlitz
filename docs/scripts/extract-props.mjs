@@ -127,11 +127,11 @@ function propsOf(type, entry) {
   return checker
     .getPropertiesOfType(type)
     .flatMap((prop) => {
-      const decl = prop.declarations?.[0];
-      if (!decl) return [];
+      const decl = prop.declarations?.find((declaration) =>
+        declaration.getSourceFile().fileName.startsWith(componentsDir),
+      );
+      if (!decl || prop.getName() === "ref") return [];
       const declFile = decl.getSourceFile();
-      if (!declFile.fileName.startsWith(componentsDir)) return [];
-      if (prop.getName() === "ref") return [];
 
       const name = prop.getName();
       const declared = decl.type?.getText?.();

@@ -1,7 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib";
 
-export type PaginationProps = Omit<React.ComponentProps<"nav">, "children"> & {
+export type PaginationProps = Omit<
+  React.HTMLAttributes<HTMLElement>,
+  "children"
+> & {
   children: React.ReactNode;
   label?: string;
   ref?: React.Ref<HTMLElement>;

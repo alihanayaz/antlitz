@@ -13,12 +13,12 @@ const iconVariants = cva("inline-block align-middle shrink-0 select-none", {
   defaultVariants: { variant: "stroke" },
 });
 
-export interface IconProps
-  extends React.SVGProps<SVGSVGElement>, VariantProps<typeof iconVariants> {
-  as?: React.ElementType;
-  size?: number | string;
-  ref?: React.Ref<SVGSVGElement>;
-}
+export type IconProps = React.SVGProps<SVGSVGElement> &
+  VariantProps<typeof iconVariants> & {
+    as?: React.ElementType;
+    size?: number | string;
+    ref?: React.Ref<SVGSVGElement>;
+  };
 
 export function Icon({
   as: Comp = "svg",

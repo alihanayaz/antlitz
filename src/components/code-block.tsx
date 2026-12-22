@@ -50,7 +50,10 @@ const preVariants = cva(
   },
 );
 
-export type CodeBlockProps = Omit<React.ComponentProps<"pre">, "title"> &
+export type CodeBlockProps = Omit<
+  React.HTMLAttributes<HTMLPreElement>,
+  "title"
+> &
   VariantProps<typeof codeBlockVariants> &
   VariantProps<typeof headerVariants> & {
     title?: React.ReactNode;

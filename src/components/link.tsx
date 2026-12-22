@@ -15,17 +15,15 @@ const linkVariants = cva("wrap-break-word", {
   },
 });
 
-export interface LinkProps
-  extends
-    React.AnchorHTMLAttributes<HTMLAnchorElement>,
-    VariantProps<typeof linkVariants> {
-  asChild?: boolean;
-  as?: React.ElementType;
-  href?: string;
-  refValue?: string;
-  newTabLabel?: string;
-  ref?: React.Ref<HTMLAnchorElement>;
-}
+export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
+  VariantProps<typeof linkVariants> & {
+    asChild?: boolean;
+    as?: React.ElementType;
+    href?: string;
+    refValue?: string;
+    newTabLabel?: string;
+    ref?: React.Ref<HTMLAnchorElement>;
+  };
 
 export function Link({
   asChild = false,

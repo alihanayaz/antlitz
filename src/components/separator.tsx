@@ -17,13 +17,11 @@ const separatorVariants = cva(
   },
 );
 
-export interface SeparatorProps
-  extends
-    Omit<React.HTMLAttributes<HTMLHRElement>, "role">,
-    VariantProps<typeof separatorVariants> {
-  decorative?: boolean;
-  ref?: React.Ref<HTMLHRElement>;
-}
+export type SeparatorProps = Omit<React.HTMLAttributes<HTMLHRElement>, "role"> &
+  VariantProps<typeof separatorVariants> & {
+    decorative?: boolean;
+    ref?: React.Ref<HTMLHRElement>;
+  };
 
 export function Separator({
   orientation,

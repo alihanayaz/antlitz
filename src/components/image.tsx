@@ -3,16 +3,16 @@
 import * as React from "react";
 import { cn, setRef } from "@/lib";
 
-export interface ImageProps extends Omit<
+export type ImageProps = Omit<
   React.ImgHTMLAttributes<HTMLImageElement>,
   "src" | "alt"
-> {
+> & {
   as?: React.ElementType;
   src: string;
   alt: string;
   fallback?: string;
   ref?: React.Ref<HTMLImageElement>;
-}
+};
 
 export function Image({
   as,

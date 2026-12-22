@@ -30,14 +30,12 @@ const headingVariants = cva("tracking-tight text-balance", {
 
 type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
 
-export interface HeadingProps
-  extends
-    React.HTMLAttributes<HTMLHeadingElement>,
-    VariantProps<typeof headingVariants> {
-  as?: HeadingTag;
-  asChild?: boolean;
-  ref?: React.Ref<HTMLHeadingElement>;
-}
+export type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> &
+  VariantProps<typeof headingVariants> & {
+    as?: HeadingTag;
+    asChild?: boolean;
+    ref?: React.Ref<HTMLHeadingElement>;
+  };
 
 export function Heading({
   as = "h2",

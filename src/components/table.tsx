@@ -33,7 +33,7 @@ const tableVariants = cva(
   },
 );
 
-export type TableProps = React.ComponentProps<"table"> &
+export type TableProps = React.TableHTMLAttributes<HTMLTableElement> &
   VariantProps<typeof tableVariants> & {
     ref?: React.Ref<HTMLTableElement>;
   };
