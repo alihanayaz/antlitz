@@ -1,22 +1,5 @@
 import { expect, near, rect, test } from "./fixtures";
 
-test("a button command toggles an anchored popover", async ({ page }) => {
-  await page.goto("/components/button");
-  const trigger = page.locator('[commandfor="button-command"]');
-  const popover = page.locator("#button-command");
-
-  await trigger.click();
-  await expect(popover).toBeVisible();
-
-  const t = await rect(trigger);
-  const p = await rect(popover);
-  near(p.left, t.left);
-  near(p.top, t.bottom + 4);
-
-  await trigger.click();
-  await expect(popover).toBeHidden();
-});
-
 test("an avatar keeps a loaded image and drops a broken one", async ({
   page,
 }) => {
@@ -37,20 +20,40 @@ test("an avatar keeps a loaded image and drops a broken one", async ({
   await expect(broken).toHaveText("GH");
 });
 
-test("a disclosure opens natively and shares a name as an accordion", async ({
+test("a button command toggles an anchored popover", async ({ page }) => {
+  await page.goto("/components/button");
+  const trigger = page.locator('[commandfor="button-command"]');
+  const popover = page.locator("#button-command");
+
+  await trigger.click();
+  await expect(popover).toBeVisible();
+
+  const t = await rect(trigger);
+  const p = await rect(popover);
+  near(p.left, t.left);
+  near(p.top, t.bottom + 4);
+
+  await trigger.click();
+  await expect(popover).toBeHidden();
+});
+
+test("a checkbox's mark follows its state after an indeterminate click", async ({
   page,
 }) => {
-  await page.goto("/components/disclosure");
+  await page.goto("/components/checkbox");
+  const box = page.getByRole("checkbox", { name: "Indeterminate" });
 
-  const accordion = page.locator("details[name]");
-  const first = accordion.nth(0);
-  const second = accordion.nth(1);
+  const visibleMarks = () =>
+    box.evaluate((input) =>
+      [...input.parentElement!.querySelectorAll("svg")]
+        .filter((svg) => getComputedStyle(svg).opacity === "1")
+        .map((svg) => svg.querySelector("path")!.getAttribute("d")),
+    );
 
-  await first.locator("summary").click();
-  await expect(first).toHaveAttribute("open", "");
-  await second.locator("summary").click();
-  await expect(second).toHaveAttribute("open", "");
-  await expect(first).not.toHaveAttribute("open", "");
+  await expect.poll(visibleMarks).toEqual(["M5 12h14"]);
+  await box.click();
+  await expect(box).toBeChecked();
+  await expect.poll(visibleMarks).toEqual(["M20 6 9 17l-5-5"]);
 });
 
 for (const component of ["code", "kbd"]) {
@@ -70,6 +73,143 @@ for (const component of ["code", "kbd"]) {
     expect(new Set(heights).size).toBe(1);
   });
 }
+
+test("a code block too wide for its box scrolls from the keyboard", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/components/slider");
+  const block = page.locator("pre");
+  const wide = await block.evaluateAll((elements) =>
+    elements.findIndex((element) => element.scrollWidth > element.clientWidth),
+  );
+  expect(wide).toBeGreaterThan(-1);
+  const pre = block.nth(wide);
+
+  await pre.scrollIntoViewIfNeeded();
+  await pre.evaluate((element) => {
+    const before = document.createElement("button");
+    before.textContent = "before";
+    element.before(before);
+    before.focus();
+  });
+  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+  await expect(pre).toBeFocused();
+
+  if (browserName === "webkit") return;
+  await page.keyboard.press("ArrowRight");
+  await expect
+    .poll(() => pre.evaluate((element) => element.scrollLeft))
+    .toBeGreaterThan(0);
+});
+
+test("a disclosure opens natively and shares a name as an accordion", async ({
+  page,
+}) => {
+  await page.goto("/components/disclosure");
+
+  const accordion = page.locator("details[name]");
+  const first = accordion.nth(0);
+  const second = accordion.nth(1);
+
+  await first.locator("summary").click();
+  await expect(first).toHaveAttribute("open", "");
+  await second.locator("summary").click();
+  await expect(second).toHaveAttribute("open", "");
+  await expect(first).not.toHaveAttribute("open", "");
+});
+
+test("a disclosure's focus ring stays inside its clipped box", async ({
+  page,
+}) => {
+  await page.goto("/components/disclosure");
+  const summary = page.locator(".not-typeset summary").first();
+
+  await summary.focus();
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Tab");
+  await expect(summary).toBeFocused();
+
+  const ring = await summary.evaluate((element) => {
+    const style = getComputedStyle(element);
+    return {
+      visible: element.matches(":focus-visible"),
+      reach: parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth),
+    };
+  });
+  expect(ring.visible).toBe(true);
+  expect(ring.reach).toBeLessThanOrEqual(0);
+});
+
+test("an image drops its loading background once it has loaded", async ({
+  page,
+}) => {
+  await page.goto("/components/image");
+  const images = page.locator(".not-typeset img");
+
+  await expect(images).not.toHaveCount(0);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate((element: HTMLImageElement) => ({
+          loaded: element.complete && element.naturalWidth > 0,
+          background: getComputedStyle(element).backgroundColor,
+        })),
+      )
+      .toEqual({ loaded: true, background: "rgba(0, 0, 0, 0)" });
+  }
+});
+
+test("a colour input is as tall as a text field", async ({ page }) => {
+  await page.goto("/components/input");
+  const height = (type: string) =>
+    page
+      .locator(`main input[type="${type}"]`)
+      .evaluate((input) => input.getBoundingClientRect().height);
+
+  near(await height("color"), await height("email"));
+});
+
+test("an external link's arrow stays out of its accessible name", async ({
+  page,
+  browserName,
+}) => {
+  await page.goto("/components/link");
+  const link = page.locator('.not-typeset a[href^="https://"]').first();
+
+  const arrow = await link.evaluate(
+    (element) => getComputedStyle(element, "::after").content,
+  );
+  expect(arrow).toBe('"\u00a0↗" / ""');
+
+  if (browserName === "chromium") {
+    const session = await page.context().newCDPSession(page);
+    const { root } = await session.send("DOM.getDocument", { depth: -1 });
+    const { nodeId } = await session.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: '.not-typeset a[href^="https://"]',
+    });
+    const { nodes } = await session.send("Accessibility.getPartialAXTree", {
+      nodeId,
+      fetchRelatives: false,
+    });
+    expect(nodes[0].name?.value).toBe("External link (opens in new tab)");
+  }
+});
+
+test("a select keeps its chevron inside at any width", async ({ page }) => {
+  await page.goto("/components/select");
+  const select = page.locator("main select").first();
+  await select.evaluate((element) => {
+    element.style.width = "10rem";
+  });
+
+  near(
+    (await rect(select.locator("+ svg"))).right,
+    (await rect(select)).right - 12,
+  );
+});
 
 test.describe("in a right-to-left page", () => {
   const setDirection = (page: import("@playwright/test").Page, dir: string) =>
@@ -118,144 +258,4 @@ test.describe("in a right-to-left page", () => {
     await expect.poll(() => thumbSide(on)).toBe("left");
     await expect.poll(() => thumbSide(off)).toBe("right");
   });
-});
-
-test("an external link's arrow stays out of its accessible name", async ({
-  page,
-  browserName,
-}) => {
-  await page.goto("/components/link");
-  const link = page.locator('.not-typeset a[href^="https://"]').first();
-
-  const arrow = await link.evaluate(
-    (element) => getComputedStyle(element, "::after").content,
-  );
-  expect(arrow).toBe('"\u00a0↗" / ""');
-
-  if (browserName === "chromium") {
-    const session = await page.context().newCDPSession(page);
-    const { root } = await session.send("DOM.getDocument", { depth: -1 });
-    const { nodeId } = await session.send("DOM.querySelector", {
-      nodeId: root.nodeId,
-      selector: '.not-typeset a[href^="https://"]',
-    });
-    const { nodes } = await session.send("Accessibility.getPartialAXTree", {
-      nodeId,
-      fetchRelatives: false,
-    });
-    expect(nodes[0].name?.value).toBe("External link (opens in new tab)");
-  }
-});
-
-test("a checkbox's mark follows its state after an indeterminate click", async ({
-  page,
-}) => {
-  await page.goto("/components/checkbox");
-  const box = page.getByRole("checkbox", { name: "Indeterminate" });
-
-  const visibleMarks = () =>
-    box.evaluate((input) =>
-      [...input.parentElement!.querySelectorAll("svg")]
-        .filter((svg) => getComputedStyle(svg).opacity === "1")
-        .map((svg) => svg.querySelector("path")!.getAttribute("d")),
-    );
-
-  await expect.poll(visibleMarks).toEqual(["M5 12h14"]);
-  await box.click();
-  await expect(box).toBeChecked();
-  await expect.poll(visibleMarks).toEqual(["M20 6 9 17l-5-5"]);
-});
-
-test("a disclosure's focus ring stays inside its clipped box", async ({
-  page,
-}) => {
-  await page.goto("/components/disclosure");
-  const summary = page.locator(".not-typeset summary").first();
-
-  await summary.focus();
-  await page.keyboard.press("Shift+Tab");
-  await page.keyboard.press("Tab");
-  await expect(summary).toBeFocused();
-
-  const ring = await summary.evaluate((element) => {
-    const style = getComputedStyle(element);
-    return {
-      visible: element.matches(":focus-visible"),
-      reach: parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth),
-    };
-  });
-  expect(ring.visible).toBe(true);
-  expect(ring.reach).toBeLessThanOrEqual(0);
-});
-
-test("an image drops its loading background once it has loaded", async ({
-  page,
-}) => {
-  await page.goto("/components/image");
-  const images = page.locator(".not-typeset img");
-
-  await expect(images).not.toHaveCount(0);
-  for (const image of await images.all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        image.evaluate((element: HTMLImageElement) => ({
-          loaded: element.complete && element.naturalWidth > 0,
-          background: getComputedStyle(element).backgroundColor,
-        })),
-      )
-      .toEqual({ loaded: true, background: "rgba(0, 0, 0, 0)" });
-  }
-});
-
-test("a code block too wide for its box scrolls from the keyboard", async ({
-  page,
-  browserName,
-}) => {
-  await page.goto("/components/slider");
-  const block = page.locator("pre");
-  const wide = await block.evaluateAll((elements) =>
-    elements.findIndex((element) => element.scrollWidth > element.clientWidth),
-  );
-  expect(wide).toBeGreaterThan(-1);
-  const pre = block.nth(wide);
-
-  await pre.scrollIntoViewIfNeeded();
-  await pre.evaluate((element) => {
-    const before = document.createElement("button");
-    before.textContent = "before";
-    element.before(before);
-    before.focus();
-  });
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
-  await expect(pre).toBeFocused();
-
-  if (browserName === "webkit") return;
-  await page.keyboard.press("ArrowRight");
-  await expect
-    .poll(() => pre.evaluate((element) => element.scrollLeft))
-    .toBeGreaterThan(0);
-});
-
-test("a colour input is as tall as a text field", async ({ page }) => {
-  await page.goto("/components/input");
-  const height = (type: string) =>
-    page
-      .locator(`main input[type="${type}"]`)
-      .evaluate((input) => input.getBoundingClientRect().height);
-
-  near(await height("color"), await height("email"));
-});
-
-test("a select keeps its chevron inside at any width", async ({ page }) => {
-  await page.goto("/components/select");
-  const select = page.locator("main select").first();
-  await select.evaluate((element) => {
-    element.style.width = "10rem";
-  });
-
-  near(
-    (await rect(select.locator("+ svg"))).right,
-    (await rect(select)).right - 12,
-  );
 });
