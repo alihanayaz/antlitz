@@ -41,6 +41,14 @@ test("closes on its own after its duration", async ({ page }) => {
   });
 });
 
+test("draws a border around a plain toast", async ({ page }) => {
+  await showToast(page, "Save", "Changes saved");
+  await expect(region(page).locator("li")).not.toHaveCSS(
+    "border-top-color",
+    "rgba(0, 0, 0, 0)",
+  );
+});
+
 test("announces a danger toast as an alert", async ({ page }) => {
   await showToast(page, "danger", "A danger toast");
   await expect(region(page).getByRole("alert")).toHaveText(/A danger toast/);
