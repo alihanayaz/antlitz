@@ -1,20 +1,19 @@
 import js from "@eslint/js";
-import tseslint from "typescript-eslint";
+import { defineConfig, globalIgnores } from "eslint/config";
 import reactHooks from "eslint-plugin-react-hooks";
+import tseslint from "typescript-eslint";
 
-export default tseslint.config(
-  {
-    ignores: [
-      "dist/",
-      "docs/.next/",
-      "docs/out/",
-      "docs/generated/",
-      "test-results/",
-      "playwright-report/",
-    ],
-  },
+export default defineConfig(
+  globalIgnores([
+    "dist/",
+    "docs/.next/",
+    "docs/out/",
+    "docs/generated/",
+    "test-results/",
+    "playwright-report/",
+  ]),
   js.configs.recommended,
-  ...tseslint.configs.recommended,
+  tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
     files: ["**/scripts/**/*.mjs"],
