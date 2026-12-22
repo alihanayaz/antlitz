@@ -1,5 +1,5 @@
 import { Field, Select } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 export function Variants() {
   return (
@@ -21,7 +21,7 @@ export function Variants() {
 export function Sizes() {
   return (
     <>
-      {(["sm", "md", "lg"] as const).map((size) => (
+      {SIZES.map((size) => (
         <Select key={size} aria-label={size} size={size} defaultValue={size}>
           <option value={size}>{size}</option>
         </Select>

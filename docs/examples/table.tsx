@@ -1,8 +1,7 @@
 import { Table } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 const VARIANTS = ["outline", "plain"] as const;
-const SIZES = ["sm", "md", "lg"] as const;
 
 const ROWS = [
   { quarter: "Q1", revenue: "120,400", change: "+4%" },

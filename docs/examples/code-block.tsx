@@ -1,8 +1,7 @@
 import { CodeBlock } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 const VARIANTS = ["outline", "soft", "plain"] as const;
-const SIZES = ["sm", "md", "lg"] as const;
 
 const SOURCE = `export function Save() {
   return <Button>Save</Button>;

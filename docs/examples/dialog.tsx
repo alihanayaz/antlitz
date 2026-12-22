@@ -1,7 +1,5 @@
 import { Button, Dialog, Field, Input } from "antlitz";
-import { RADII } from "./shared";
-
-const SIZES = ["sm", "md", "lg"] as const;
+import { RADII, SIZES } from "./shared";
 
 export function Basic() {
   return (

@@ -1,8 +1,7 @@
 import { Button, Checkbox, Field, Fieldset, Popover } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 const VARIANTS = ["outline", "soft", "solid"] as const;
-const SIZES = ["sm", "md", "lg"] as const;
 const SIDES = ["top", "right", "bottom", "left"] as const;
 const ALIGNS = ["start", "center", "end"] as const;
 

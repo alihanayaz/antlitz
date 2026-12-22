@@ -1,5 +1,5 @@
 import { Button, Icon, Input, Link, Popover } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 const VARIANTS = [
   "solid",
@@ -42,7 +42,7 @@ export function IconSizes() {
 }
 
 export function Alignment() {
-  return (["sm", "md", "lg"] as const).map((size) => (
+  return SIZES.map((size) => (
     <div key={size} className="flex w-full max-w-md gap-2">
       <Input size={size} placeholder={`Input ${size}`} />
       <Button size={size}>Button</Button>

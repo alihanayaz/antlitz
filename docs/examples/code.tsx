@@ -1,9 +1,7 @@
 import { Code, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = ["soft", "outline", "plain"] as const;
-const SIZES = ["sm", "md", "lg"] as const;
-const TONES = ["base", "muted", "subtle"] as const;
 
 export function Basic() {
   return <Code>pnpm add antlitz</Code>;

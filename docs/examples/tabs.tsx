@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 export function Basic() {
   return (
@@ -88,7 +88,7 @@ export function Disabled() {
 }
 
 export function Sizes() {
-  return (["sm", "md", "lg"] as const).map((size) => (
+  return SIZES.map((size) => (
     <Tabs key={size} defaultValue="one" variant="soft" size={size}>
       <TabsList aria-label={`Size ${size}`}>
         <TabsTrigger value="one">One</TabsTrigger>

@@ -1,9 +1,7 @@
 import { Kbd, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = ["outline", "soft", "plain"] as const;
-const SIZES = ["sm", "md", "lg"] as const;
-const TONES = ["base", "muted", "subtle"] as const;
 
 export function Basic() {
   return <Kbd>Esc</Kbd>;
