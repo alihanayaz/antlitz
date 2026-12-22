@@ -19,6 +19,7 @@ docs/.next/
 docs/out/
 docs/generated/
 docs/next-env.d.ts
+docs/AGENTS.md
 
 # tests
 test-results/
