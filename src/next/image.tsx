@@ -30,7 +30,6 @@ const NEXT_ONLY_PROPS = new Set([
 ]);
 
 function plainImageProps(props: Omit<NextImageProps, "src" | "optimize">) {
-  const eager = props.priority || props.preload;
   const rest = Object.fromEntries(
     Object.entries(props).filter(([key]) => !NEXT_ONLY_PROPS.has(key)),
   ) as Omit<BaseImageProps, "src">;
@@ -39,8 +38,9 @@ function plainImageProps(props: Omit<NextImageProps, "src" | "optimize">) {
     ...rest,
     width: props.fill ? undefined : rest.width,
     height: props.fill ? undefined : rest.height,
-    loading: eager ? ("eager" as const) : rest.loading,
-    fetchPriority: eager ? ("high" as const) : rest.fetchPriority,
+    fetchPriority:
+      rest.fetchPriority ??
+      (props.priority || props.preload ? ("high" as const) : undefined),
     className: cn(props.fill && "absolute inset-0 size-full", rest.className),
   };
 }

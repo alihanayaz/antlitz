@@ -166,6 +166,23 @@ describe("antlitz/next Image", () => {
     expect(img.getAttribute("fetchpriority")).toBe("high");
   });
 
+  it("keeps an explicit loading and fetch priority on a plain priority img", () => {
+    const img = render(
+      <NextImage
+        src="https://cdn.example.com/a.jpg"
+        alt="A"
+        width={100}
+        height={50}
+        priority
+        loading="lazy"
+        fetchPriority="low"
+      />,
+    ).querySelector("img")!;
+
+    expect(img.getAttribute("loading")).toBe("lazy");
+    expect(img.getAttribute("fetchpriority")).toBe("low");
+  });
+
   it.each(["priority", "preload"] as const)(
     "loads a %s image eagerly through next/image",
     (flag) => {
