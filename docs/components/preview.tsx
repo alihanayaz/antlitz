@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { CodeBlock, cn } from "antlitz";
+import { CopyButton } from "./copy-button";
 
 const examplesDir = path.join(process.cwd(), "examples");
 
@@ -34,7 +35,7 @@ export async function Preview({
           <Demo />
         </div>
       </div>
-      <CodeBlock>
+      <CodeBlock action={<CopyButton text={code} />}>
         <code>{code}</code>
       </CodeBlock>
     </div>

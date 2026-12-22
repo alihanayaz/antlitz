@@ -1,6 +1,7 @@
 import { isValidElement, type ComponentProps, type ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 import { CodeBlock } from "antlitz";
+import { CopyButton } from "@/components/copy-button";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
 import { TokenTable } from "@/components/token-table";
@@ -27,12 +28,23 @@ function anchored(Tag: "h2" | "h3") {
   };
 }
 
+function Pre({ children, ...props }: ComponentProps<"pre">) {
+  return (
+    <CodeBlock
+      action={<CopyButton text={textOf(children).trimEnd()} />}
+      {...props}
+    >
+      {children}
+    </CodeBlock>
+  );
+}
+
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     Preview,
     PropsTable,
     TokenTable,
-    pre: CodeBlock,
+    pre: Pre,
     h2: anchored("h2"),
     h3: anchored("h3"),
     ...components,

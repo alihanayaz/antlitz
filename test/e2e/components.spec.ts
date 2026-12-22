@@ -371,7 +371,10 @@ test("a segmented control picks with a click and moves with the arrow keys", asy
   await view.getByText("Grid").click();
   await expect(grid).toBeChecked();
 
-  await page.locator(".not-typeset", { has: view }).locator("pre").focus();
+  await page
+    .locator(".not-typeset", { has: view })
+    .getByRole("button", { name: "Copy" })
+    .focus();
   await page.keyboard.press(
     browserName === "webkit" ? "Alt+Shift+Tab" : "Shift+Tab",
   );
