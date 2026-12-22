@@ -192,8 +192,7 @@
     @apply cursor-pointer;
   }
 
-  button:disabled,
-  button[disabled] {
+  button:disabled {
     @apply cursor-not-allowed;
   }
 

@@ -9,7 +9,6 @@ const labelVariants = cva(
     "flex items-center gap-2 text-sm leading-none font-medium select-none",
     "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
     "group-has-disabled/field:cursor-not-allowed group-has-disabled/field:opacity-50",
-    "group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50",
   ],
   {
     variants: {
