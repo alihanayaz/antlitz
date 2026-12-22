@@ -6,7 +6,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://antlitz.vercel.app"),
   title: { default: "antlitz", template: "%s · antlitz" },
-  description: "A minimal React and Tailwind design system.",
+  description:
+    "A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.",
   openGraph: { type: "website", siteName: "antlitz" },
 };
 

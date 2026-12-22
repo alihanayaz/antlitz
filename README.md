@@ -1,6 +1,6 @@
 # antlitz
 
-A minimal design system for React and Tailwind CSS. Atomic components and design tokens.
+A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.
 
 **Under heavy development.** The API is unstable and minor releases may contain breaking changes.
 
