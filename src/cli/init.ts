@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import * as p from "@clack/prompts";
+import { greet } from "./greet.js";
 
 export interface InitOptions {
   yes?: boolean;
@@ -112,11 +113,10 @@ function patchGlobalCss(
 
 export async function init(options: InitOptions): Promise<void> {
   const cwd = path.resolve(options.cwd);
-  p.intro("antlitz init");
 
   const pkgPath = path.join(cwd, "package.json");
   if (!existsSync(pkgPath)) {
-    cancel(
+    throw new Error(
       `No package.json found in ${cwd} — run this inside a Node.js project.`,
     );
   }
@@ -129,17 +129,26 @@ export async function init(options: InitOptions): Promise<void> {
   const isVite = !isNext && dependency("vite") !== undefined;
   const tailwindMajor = Number(dependency("tailwindcss")?.match(/\d+/)?.[0]);
   const needsTailwind = !(tailwindMajor >= 4);
+  const packageManager =
+    LOCKFILES.find(([lockfile]) => existsSync(path.join(cwd, lockfile)))?.[1] ??
+    "npm";
+
+  greet(
+    [
+      isNext && "Next.js",
+      isVite && "Vite",
+      !needsTailwind && `Tailwind CSS v${tailwindMajor}`,
+      packageManager,
+    ]
+      .filter(Boolean)
+      .join(", "),
+  );
 
   if (!isNext && !isVite) {
     p.log.warn(
       "Neither Next.js nor Vite detected — continuing with a best-effort Tailwind CSS v4 setup.",
     );
   }
-
-  const packageManager =
-    LOCKFILES.find(([lockfile]) => existsSync(path.join(cwd, lockfile)))?.[1] ??
-    "npm";
-  p.log.info(`Package manager: ${packageManager}`);
 
   const packages = ["antlitz"];
   if (needsTailwind) {

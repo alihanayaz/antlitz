@@ -76,6 +76,14 @@ async function patch(stylesheet: string | null) {
 const THEME = '@import "antlitz/theme.css";';
 
 describe("antlitz init", () => {
+  it("stops when there is no package.json", async () => {
+    const cwd = mkdtempSync(path.join(tmpdir(), "antlitz-init-"));
+
+    await expect(init({ yes: true, cwd })).rejects.toThrow(
+      "No package.json found",
+    );
+  });
+
   it("adds the theme after a double-quoted tailwind import", async () => {
     expect(await patch('@import "tailwindcss";\n\nbody {}\n')).toBe(
       `@import "tailwindcss";\n${THEME}\n\nbody {}\n`,
@@ -212,5 +220,25 @@ describe("antlitz init in a Next.js project without Tailwind", () => {
       '"@tailwindcss/postcss"',
     );
     expect(result.output).not.toContain("@tailwindcss/vite");
+  });
+});
+
+describe("antlitz init greeting", () => {
+  it("names what it found in the project", async () => {
+    expect(
+      (await run({ next: "16.0.0", tailwindcss: "^4.1.0" })).output,
+    ).toContain("Next.js, Tailwind CSS v4, pnpm");
+    expect((await run({ vite: "^7.0.0" })).output).toContain("Vite, pnpm");
+  });
+
+  it("draws the letter only in a terminal", async () => {
+    const log = await run({});
+    process.stdout.isTTY = true;
+    const terminal = await run({});
+    process.stdout.isTTY = false;
+
+    expect(log.output).not.toContain("▄");
+    expect(terminal.output).toContain("▄");
+    expect(terminal.output).toContain("antlitz pnpm");
   });
 });
