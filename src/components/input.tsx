@@ -10,6 +10,7 @@ const inputVariants = cva(
     "disabled:opacity-50",
     "file:text-foreground file:me-3 file:border-0 file:bg-transparent file:text-sm file:font-medium",
     "[&::-webkit-search-cancel-button]:appearance-none",
+    "[&::-webkit-color-swatch-wrapper]:p-0",
   ],
   {
     variants: {
@@ -19,9 +20,9 @@ const inputVariants = cva(
         plain: "bg-transparent",
       },
       size: {
-        sm: "px-2.5 py-0.5 md:py-1",
-        md: "px-3 py-1.5 md:py-2",
-        lg: "px-3.5 py-2.5 md:py-3",
+        sm: "px-2.5 py-0.5 md:py-1 [&[type=color]]:h-7.5",
+        md: "px-3 py-1.5 md:py-2 [&[type=color]]:h-9.5",
+        lg: "px-3.5 py-2.5 md:py-3 [&[type=color]]:h-11.5",
       },
       radius,
     },

@@ -236,3 +236,13 @@ test("a code block too wide for its box scrolls from the keyboard", async ({
     .poll(() => pre.evaluate((element) => element.scrollLeft))
     .toBeGreaterThan(0);
 });
+
+test("a colour input is as tall as a text field", async ({ page }) => {
+  await page.goto("/components/input");
+  const height = (type: string) =>
+    page
+      .locator(`main input[type="${type}"]`)
+      .evaluate((input) => input.getBoundingClientRect().height);
+
+  near(await height("color"), await height("email"));
+});
