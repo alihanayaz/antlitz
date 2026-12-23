@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
+import { DialogElement } from "./dialog-client";
 import { Heading } from "./heading";
 import { Text } from "./text";
 import { radius } from "./variants";
@@ -71,7 +72,7 @@ export function Dialog({
       .join(" ") || undefined;
 
   return (
-    <dialog
+    <DialogElement
       ref={ref}
       aria-labelledby={ariaLabelledBy ?? (title ? titleId : undefined)}
       aria-describedby={describedBy}
@@ -98,6 +99,6 @@ export function Dialog({
           <div className="flex flex-wrap justify-end gap-2">{actions}</div>
         )}
       </div>
-    </dialog>
+    </DialogElement>
   );
 }

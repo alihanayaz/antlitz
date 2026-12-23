@@ -1,4 +1,9 @@
-import { test as base, expect, type Locator } from "@playwright/test";
+import {
+  test as base,
+  expect,
+  type Locator,
+  type Page,
+} from "@playwright/test";
 
 const EXPECTED_MISSING = ["/does-not-exist.png", "/does-not-exist.jpg"];
 const ABORTED_PREFETCH = /[?&]_rsc=\S* due to access control checks\.?$/;
@@ -44,4 +49,17 @@ export async function rect(locator: Locator) {
 
 export function near(actual: number, expected: number) {
   expect(Math.abs(actual - expected)).toBeLessThanOrEqual(1);
+}
+
+export async function emulateOlderBrowser(page: Page) {
+  await page.addInitScript(() => {
+    Reflect.deleteProperty(HTMLButtonElement.prototype, "commandForElement");
+    Reflect.deleteProperty(HTMLDialogElement.prototype, "closedBy");
+    const cancelNative = (event: Event) => {
+      if (event.isTrusted) event.preventDefault();
+    };
+    addEventListener("command", cancelNative, true);
+    addEventListener("cancel", cancelNative, true);
+  });
+  await page.reload();
 }

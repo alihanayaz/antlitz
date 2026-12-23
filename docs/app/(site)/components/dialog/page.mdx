@@ -4,8 +4,7 @@ export const metadata = { title: "Dialog" };
 
 A modal window over the page. Renders a native `dialog`, so the backdrop,
 moving focus in, Escape, returning focus to the trigger and making the page
-behind inert all come from the platform — there is no JavaScript in this
-component.
+behind inert all come from the platform.
 
 ```tsx
 import { Dialog } from "antlitz";
@@ -71,8 +70,8 @@ edges.
 
 ## Opening from script
 
-Where invoker commands are missing, or when something other than a button
-opens the dialog, call `showModal()` on it through a `ref`.
+When something other than a button opens the dialog, call `showModal()` on it
+through a `ref`.
 
 ```tsx
 dialogRef.current?.showModal();
@@ -98,3 +97,9 @@ whole page.
 A `Popover` floats beside its trigger and leaves the page usable. A dialog
 takes over until it is dealt with. Reach for a dialog when the reader has to
 answer before going on.
+
+## Why there is script
+
+`command` and `closedby` are native, but recent: Safari has had them since 26.2
+and 27.3. In a browser without them a small script does their work. In the
+others it does nothing.

@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { emulateOlderBrowser, expect, test } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/dialog");
@@ -125,4 +125,57 @@ test("keeps a 16px margin on a phone", async ({ page }) => {
   const box = await page.locator("#dialog-form").boundingBox();
   expect(Math.round(box!.x)).toBe(16);
   expect(Math.round(390 - box!.x - box!.width)).toBe(16);
+});
+
+test.describe("without invoker commands and closedby", () => {
+  test.beforeEach(({ page }) => emulateOlderBrowser(page));
+
+  test("opens and closes from its buttons", async ({ page }) => {
+    const dialog = page.locator("#dialog-basic");
+
+    await expect(async () => {
+      await page.locator(opener).click();
+      await expect(dialog).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(
+      true,
+    );
+
+    await dialog.locator('[value="delete"]').click();
+    await expect(dialog).toBeHidden();
+    expect(
+      await dialog.evaluate(
+        (element) => (element as HTMLDialogElement).returnValue,
+      ),
+    ).toBe("delete");
+  });
+
+  test("closes on a click that starts and ends on the backdrop", async ({
+    page,
+  }) => {
+    const dismissible = page.locator("#dialog-dismiss");
+    const strict = page.locator("#dialog-basic");
+    const { x, y } = await page.evaluate(() => ({
+      x: innerWidth / 2,
+      y: innerHeight / 2,
+    }));
+
+    await expect(async () => {
+      await page
+        .locator('[commandfor="dialog-dismiss"][command="show-modal"]')
+        .click();
+      await expect(dismissible).toBeVisible({ timeout: 1000 });
+    }).toPass();
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(5, 5);
+    await page.mouse.up();
+    await expect(dismissible).toBeVisible();
+    await page.mouse.click(5, 5);
+    await expect(dismissible).toBeHidden();
+
+    await page.locator(opener).click();
+    await page.mouse.click(5, 5);
+    await expect(strict).toBeVisible();
+  });
 });
