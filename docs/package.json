@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "props": "node scripts/extract-props.mjs",
+    "images": "node scripts/draw-share-images.mjs",
     "predev": "pnpm --filter antlitz build && pnpm props",
     "dev": "next dev",
-    "prebuild": "pnpm --filter antlitz build && pnpm props",
+    "prebuild": "pnpm --filter antlitz build && pnpm props && pnpm images",
     "build": "next build",
     "typecheck": "tsc --noEmit"
   },

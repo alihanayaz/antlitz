@@ -99,6 +99,27 @@ test("the eyes stay still under reduced motion", async ({ page }) => {
   near((await rect(eyes)).left, left);
 });
 
+test("every page has its own share image", async ({ page, request }) => {
+  await page.goto("/");
+  const routes = await page
+    .locator(`${sidebar} li a`)
+    .evaluateAll((links) =>
+      links.map((link) => new URL((link as HTMLAnchorElement).href).pathname),
+    );
+
+  const images = new Set<string>();
+  for (const route of routes) {
+    const html = await (await request.get(route)).text();
+    const [, url] = html.match(/property="og:image" content="(.+?)"/)!;
+    const image = await request.get(new URL(url).pathname);
+    expect(image.headers()["content-type"]).toBe("image/png");
+    images.add((await image.body()).toString("base64"));
+  }
+
+  expect(routes.length).toBeGreaterThan(30);
+  expect(images.size).toBe(routes.length);
+});
+
 test("prints a dark page in light colours", async ({ page }) => {
   await page.goto("/styles/typeset");
 

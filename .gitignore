@@ -18,6 +18,7 @@ dist/
 docs/.next/
 docs/out/
 docs/generated/
+docs/app/(site)/**/opengraph-image.*
 docs/next-env.d.ts
 docs/AGENTS.md
 
