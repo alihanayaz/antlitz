@@ -1,0 +1,72 @@
+export const metadata = { title: "Finding a component" };
+
+# Finding a component
+
+A component here is named after the HTML element or ARIA role it stands for, so
+a modal is a `Dialog` and a divider is a `Separator`. Where the platform has no
+word for it, it takes the one most design systems use.
+
+## Other names
+
+Some things need no component of their own, because the browser or a Tailwind
+utility already does the job.
+
+| Looking for                          | Use                                                                                         |
+| ------------------------------------ | ------------------------------------------------------------------------------------------- |
+| Accordion                            | [Disclosures](/components/disclosure#accordion) that share a `name`                         |
+| Alert dialog                         | [Dialog](/components/dialog) with `role="alertdialog"`                                      |
+| Aspect ratio, Container, Grid, Stack | Tailwind's `aspect-video`, `container`, `grid` and `flex`                                   |
+| Autocomplete                         | [Input](/components/input#suggestions) with a `datalist`                                    |
+| Banner, Callout                      | [Alert](/components/alert)                                                                  |
+| Blockquote, List                     | [Typeset](/styles/typeset)                                                                  |
+| Button group, Split button           | [Buttons](/components/button#groups) joined with utilities                                  |
+| Checkbox group, Radio group          | [Fieldset](/components/fieldset) around them                                                |
+| Chip, Pill, Tag                      | [Badge](/components/badge)                                                                  |
+| Collapsible, Details                 | [Disclosure](/components/disclosure)                                                        |
+| Color picker                         | [Input](/components/input#types) with `type="color"`                                        |
+| Data list, Description list          | A `dl` with Tailwind's `grid`                                                               |
+| Date picker, Time picker             | [Input](/components/input#types) with `type="date"` or `type="time"`                        |
+| Divider                              | [Separator](/components/separator)                                                          |
+| Drawer, Sheet                        | [Dialog](/components/dialog#sides) with a `side`                                            |
+| Dropdown                             | [Menu](/components/menu) for actions, [Select](/components/select) for a choice             |
+| Dropzone, File upload                | [Input](/components/input#types) with `type="file"`                                         |
+| Form                                 | A `form` with [Fields](/components/field)                                                   |
+| Hover card                           | [Popover](/components/popover), opened with a click                                         |
+| Icon button                          | [Button](/components/button#sizes) with an `icon` size                                      |
+| Input group                          | [Input](/components/input#icons-units-and-buttons) with a `start` or an `end`               |
+| Listbox                              | [Select](/components/select)                                                                |
+| Loader                               | [Spinner](/components/spinner)                                                              |
+| Meter                                | [Progress](/components/progress#meter) with `role="meter"`                                  |
+| Modal                                | [Dialog](/components/dialog)                                                                |
+| Multi-select                         | [Checkboxes](/components/checkbox) in a [Fieldset](/components/fieldset)                    |
+| Navbar, Sidebar                      | [Nav](/components/nav)                                                                      |
+| Notification, Snackbar               | [Toast](/components/toast)                                                                  |
+| Number field                         | [Input](/components/input#types) with `type="number"`                                       |
+| One-time code, PIN input             | [Input](/components/input) with `autoComplete="one-time-code"`                              |
+| Panel, Tile                          | [Card](/components/card)                                                                    |
+| Range                                | [Slider](/components/slider)                                                                |
+| Scroll area                          | Tailwind's `overflow-auto`                                                                  |
+| Search field                         | [Input](/components/input#icons-units-and-buttons) with `type="search"`                     |
+| Shortcut                             | [Kbd](/components/kbd)                                                                      |
+| Text field                           | [Input](/components/input)                                                                  |
+| Toggle                               | [Switch](/components/switch) for a setting, [Button](/components/button#toggles) for a tool |
+| Toggle group                         | [SegmentedControl](/components/segmented-control)                                           |
+| Typography                           | [Heading](/components/heading) and [Text](/components/text)                                 |
+| Video                                | The native `video` element                                                                  |
+| Visually hidden                      | Tailwind's `sr-only`                                                                        |
+
+## Left out
+
+These have no component here. Most fit only one kind of app, do one large job
+of their own, or are a part of a page rather than a building block.
+
+| Looking for                                   | Instead                                                                                                                                                   |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Calendar, Date range picker                   | Two Inputs with [`type="date"`](/components/input#types), or a headless library such as React Aria                                                        |
+| Carousel                                      | A row that scrolls, with Tailwind's `snap-x`                                                                                                              |
+| Chart, Data grid, Rich text editor, Tree view | A library made for that one job                                                                                                                           |
+| Combobox, Command palette                     | [Select](/components/select) or an Input with [suggestions](/components/input#suggestions); beyond that, a headless library such as React Aria or Base UI |
+| Context menu, Menubar                         | [Menu](/components/menu) on a visible button                                                                                                              |
+| Empty state, Footer, Header, Hero             | Your own, from [Heading](/components/heading), [Text](/components/text), [Nav](/components/nav) and [Button](/components/button)                          |
+| Rating                                        | [Radios](/components/radio) in a [Fieldset](/components/fieldset)                                                                                         |
+| Stepper, Steps, Timeline                      | An `ol`, with `aria-current="step"` on the current step                                                                                                   |

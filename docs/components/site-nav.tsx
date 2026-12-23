@@ -7,7 +7,10 @@ import { ThemeToggle } from "@/components/theme-toggle";
 const sections = [
   {
     title: "Overview",
-    items: [{ name: "Introduction", href: "/" }],
+    items: [
+      { name: "Introduction", href: "/" },
+      { name: "Finding a component", href: "/finding-a-component" },
+    ],
   },
   {
     title: "Styles",
