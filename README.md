@@ -1,4 +1,4 @@
-# antlitz
+# ![antlitz](docs/public/logo-tile.svg)
 
 A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.
 
