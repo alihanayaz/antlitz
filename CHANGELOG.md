@@ -2,6 +2,13 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.22.0 (2026-12-24)
+
+### New
+
+- antlitz has a logo: its name, with two eyes in the first letter. The files and the rules for using them are on the [brand page](https://antlitz.vercel.app/brand), and the docs site has a new look to match.
+- `antlitz init` opens with the logo and names what it found in the project: the framework, Tailwind CSS and the package manager. Without a terminal, in CI for example, the output stays plain text.
+
 ## 0.21.0 (2026-12-24)
 
 ### Breaking changes
