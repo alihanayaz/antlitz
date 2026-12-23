@@ -74,8 +74,7 @@ export function MenuTrigger({ onKeyDown, ...props }: MenuTriggerProps) {
   return (
     <Button
       id={menu.triggerId}
-      commandFor={menu.menuId}
-      command="toggle-popover"
+      popoverTarget={menu.menuId}
       aria-haspopup="menu"
       aria-expanded={menu.open}
       aria-controls={menu.menuId}

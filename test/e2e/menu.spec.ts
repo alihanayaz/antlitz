@@ -1,4 +1,4 @@
-import { expect, near, rect, test } from "./fixtures";
+import { emulateOlderBrowser, expect, near, rect, test } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/menu");
@@ -110,4 +110,14 @@ test("passes over a disabled item", async ({ page }) => {
   );
   await page.keyboard.press("ArrowDown");
   await expect(menu.getByRole("menuitem", { name: "Export" })).toBeFocused();
+});
+
+test("opens and closes on click without invoker commands", async ({ page }) => {
+  const { trigger, menu } = options(page);
+  await emulateOlderBrowser(page);
+
+  await trigger.click();
+  await expect(menu).toBeVisible();
+  await trigger.click();
+  await expect(menu).toBeHidden();
 });
