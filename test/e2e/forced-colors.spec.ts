@@ -56,6 +56,12 @@ async function pixelBehindText(page: Page, selector: string) {
 
 for (const [name, route, chosen, other] of [
   [
+    "the current link",
+    "nav",
+    "nav [aria-current]",
+    "nav a:not([aria-current])",
+  ],
+  [
     "the current page",
     "pagination",
     "nav [aria-current]",

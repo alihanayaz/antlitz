@@ -1,7 +1,7 @@
 import { expect, test } from "./fixtures";
 
-const sidebar = 'nav[aria-label="Documentation"].md\\:block';
-const menu = 'details:has(nav[aria-label="Documentation"])';
+const sidebar = "aside.md\\:block";
+const menu = "aside details";
 
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });

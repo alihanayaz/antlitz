@@ -19,6 +19,7 @@ export * from "./kbd";
 export * from "./label";
 export * from "./link";
 export * from "./menu";
+export * from "./nav";
 export * from "./pagination";
 export * from "./popover";
 export * from "./progress";

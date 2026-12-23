@@ -1,0 +1,87 @@
+export const metadata = { title: "Nav" };
+
+# Nav
+
+Links to the other pages of a site, such as a header menu or a sidebar.
+Renders a `nav` around an unordered list and marks the current page.
+
+```tsx
+import { Nav } from "antlitz";
+```
+
+In a Next.js app, take the links from `antlitz/next` so they navigate on the
+client.
+
+```tsx
+import { Link } from "antlitz/next";
+```
+
+## API
+
+<PropsTable component="Nav" />
+
+Each child becomes one entry, wrapped in an `li`. Empty children — `false`,
+`null` — are skipped, so a link rendered conditionally leaves no gap.
+
+## Usage
+
+<Preview file="nav" name="Basic" />
+
+Mark the current page with `aria-current="page"`. It is announced as current
+and takes the full text colour and a medium weight, so nothing has to be
+styled by hand. For a link to the section the page belongs to, use
+`aria-current="true"`.
+
+Name each `Nav` with `aria-label` when a page has more than one. Leave out the
+word "navigation": screen readers add it themselves.
+
+Keep buttons such as "Sign in" beside the `Nav`, not in it: its link styles
+would change them.
+
+## Vertical
+
+<Preview file="nav" name="Vertical" />
+
+`orientation="vertical"` stacks the links. An icon in a link lines up with the
+text without any styling.
+
+## Groups
+
+<Preview file="nav" name="Groups" layout="stack" />
+
+Give each group of a long sidebar its own `Nav`, named by its heading through
+`aria-labelledby`. Screen readers list the groups by name, so a reader can go
+straight to one.
+
+## The current page in Next.js
+
+A server component doesn't know the address, so the link that sets
+`aria-current` is a small client component of your own. The `Nav` around it
+stays on the server.
+
+```tsx
+"use client";
+
+import { usePathname } from "next/navigation";
+import { Link, type NextLinkProps } from "antlitz/next";
+
+export function NavLink({ href, ...props }: NextLinkProps) {
+  const pathname = usePathname();
+
+  return (
+    <Link
+      href={href}
+      variant="plain"
+      aria-current={pathname === href ? "page" : undefined}
+      {...props}
+    />
+  );
+}
+```
+
+## Related
+
+For links to the levels above a page, use
+[Breadcrumb](/components/breadcrumb), and for the pages of a long list,
+[Pagination](/components/pagination). To switch panels without leaving the
+page, use [Tabs](/components/tabs).

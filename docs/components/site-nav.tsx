@@ -1,4 +1,4 @@
-import { Separator, Text } from "antlitz";
+import { Nav, Separator, Text } from "antlitz";
 import { Link } from "antlitz/next";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLink } from "@/components/nav-link";
@@ -40,6 +40,7 @@ const sections = [
       { name: "Label", href: "/components/label" },
       { name: "Link", href: "/components/link" },
       { name: "Menu", href: "/components/menu" },
+      { name: "Nav", href: "/components/nav" },
       { name: "Pagination", href: "/components/pagination" },
       { name: "Popover", href: "/components/popover" },
       { name: "Progress", href: "/components/progress" },
@@ -68,25 +69,23 @@ const sections = [
 export function SiteNav() {
   return (
     <>
-      <div className="flex flex-col gap-4 md:hidden">
+      <aside className="flex flex-col gap-4 md:hidden">
         <div className="flex items-center justify-between">
           <Home />
           <ThemeToggle />
         </div>
         <MobileMenu>
-          <nav aria-label="Documentation">
-            <Sections idPrefix="mobile" />
-          </nav>
+          <Sections idPrefix="mobile" />
         </MobileMenu>
-      </div>
+      </aside>
 
-      <nav aria-label="Documentation" className="hidden w-44 shrink-0 md:block">
+      <aside className="hidden w-44 shrink-0 md:block">
         <Home />
         <Separator decorative className="my-4" />
         <Sections idPrefix="desktop" />
         <Separator decorative className="my-6" />
         <ThemeToggle />
-      </nav>
+      </aside>
     </>
   );
 }
@@ -119,16 +118,17 @@ function Sections({ idPrefix }: { idPrefix: string }) {
             >
               {section.title}
             </Text>
-            <ul
+            <Nav
               aria-labelledby={titleId}
-              className="grid grid-cols-2 gap-x-6 gap-y-1.5 md:flex md:flex-col"
+              orientation="vertical"
+              className="[&>ul]:grid [&>ul]:grid-cols-2 [&>ul]:gap-x-6 md:[&>ul]:block"
             >
-              {section.items.map((item) => (
-                <li key={item.href}>
-                  <NavLink href={item.href}>{item.name}</NavLink>
-                </li>
+              {section.items.map(({ name, href }) => (
+                <NavLink key={href} href={href}>
+                  {name}
+                </NavLink>
               ))}
-            </ul>
+            </Nav>
           </div>
         );
       })}
