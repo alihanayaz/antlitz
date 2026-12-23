@@ -62,6 +62,19 @@ export function Types() {
   );
 }
 
+export function Suggestions() {
+  return (
+    <>
+      <Input aria-label="City" list="cities" placeholder="City" />
+      <datalist id="cities">
+        <option>Lisbon</option>
+        <option>London</option>
+        <option>Los Angeles</option>
+      </datalist>
+    </>
+  );
+}
+
 export function Slots() {
   return (
     <>

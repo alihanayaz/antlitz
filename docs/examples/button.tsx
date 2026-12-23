@@ -1,7 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Icon, Input, Link, Popover } from "antlitz";
+import {
+  Button,
+  Icon,
+  Input,
+  Link,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+  Popover,
+} from "antlitz";
 import { RADII, SIZES } from "./shared";
 
 const VARIANTS = [
@@ -120,6 +130,35 @@ export function Toggles() {
       >
         Italic
       </Button>
+    </>
+  );
+}
+
+export function Groups() {
+  return (
+    <>
+      <div
+        role="group"
+        aria-label="History"
+        className="flex -space-x-px *:focus-visible:z-10"
+      >
+        <Button variant="outline">Undo</Button>
+        <Button variant="outline">Redo</Button>
+      </div>
+      <Menu>
+        <div role="group" aria-label="Save" className="flex gap-px">
+          <Button>Save</Button>
+          <MenuTrigger size="icon" aria-label="More ways to save">
+            <Icon size={16}>
+              <path d="m6 9 6 6 6-6" />
+            </Icon>
+          </MenuTrigger>
+        </div>
+        <MenuContent align="end">
+          <MenuItem>Save a copy</MenuItem>
+          <MenuItem>Save as template</MenuItem>
+        </MenuContent>
+      </Menu>
     </>
   );
 }

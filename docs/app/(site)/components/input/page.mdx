@@ -49,6 +49,18 @@ follows `:user-invalid`, so the browser's own checks (`required`,
 browser's default clear affordance, which does not follow the design system.
 `type="color"` shows the chosen colour where the text would be.
 
+Dates, times, files and colours open the browser's own picker, so there is no
+separate component for them. `month` and `week` are plain text fields in
+Firefox and in Safari on the Mac.
+
+## Suggestions
+
+<Preview file="input" name="Suggestions" layout="col" />
+
+`list` takes the `id` of a `datalist` and offers its options as suggestions,
+while any other text stays allowed. The browser draws the list, so it can't be
+styled. To allow only the options, use [Select](/components/select).
+
 ## Icons, units and buttons
 
 <Preview file="input" name="Slots" layout="grid" />

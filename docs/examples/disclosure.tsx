@@ -27,13 +27,17 @@ export function Basic() {
 }
 
 export function Accordion() {
-  return FAQ.map(({ question, answer }) => (
-    <Disclosure key={question} name="faq" summary={question}>
-      <Text size="sm" tone="muted">
-        {answer}
-      </Text>
-    </Disclosure>
-  ));
+  return (
+    <div className="-space-y-px">
+      {FAQ.map(({ question, answer }) => (
+        <Disclosure key={question} name="faq" summary={question}>
+          <Text size="sm" tone="muted">
+            {answer}
+          </Text>
+        </Disclosure>
+      ))}
+    </div>
+  );
 }
 
 export function Variants() {

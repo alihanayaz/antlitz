@@ -22,7 +22,18 @@ export function Radius() {
 }
 
 export function Danger() {
-  return <Progress value={96} variant="danger" aria-label="Storage used" />;
+  return (
+    <Progress
+      role="meter"
+      value={96}
+      variant="danger"
+      aria-label="Storage used"
+    />
+  );
+}
+
+export function Meter() {
+  return <Progress role="meter" value={62} aria-label="Storage used" />;
 }
 
 export function Scale() {
@@ -39,10 +50,10 @@ export function Scale() {
 export function Labelled() {
   return (
     <>
-      <Text as="span" id="quota" size="sm">
-        Storage used
+      <Text as="span" id="upload" size="sm">
+        Uploading photos
       </Text>
-      <Progress value={62} aria-labelledby="quota" />
+      <Progress value={62} aria-labelledby="upload" />
     </>
   );
 }
