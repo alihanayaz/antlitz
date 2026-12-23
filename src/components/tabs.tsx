@@ -22,7 +22,7 @@ const listVariants = cva("flex", {
       soft: "bg-muted w-fit gap-1 p-1",
     },
     orientation: {
-      horizontal: "",
+      horizontal: "flex-wrap",
       vertical: "flex-col",
     },
     radius,

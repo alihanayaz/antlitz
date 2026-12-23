@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, near, rect, test } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/tabs");
@@ -94,4 +94,14 @@ test("swaps Left and Right in a right-to-left page", async ({ page }) => {
       timeout: 1000,
     });
   }).toPass();
+});
+
+test("continues on the next line when the tabs don't fit", async ({ page }) => {
+  await page.setViewportSize({ width: 240, height: 800 });
+  const list = await rect(settings(page));
+  const first = await rect(settings(page).getByRole("tab").first());
+  const last = await rect(settings(page).getByRole("tab").last());
+
+  expect(last.top).toBeGreaterThan(first.top);
+  near(last.left, list.left);
 });
