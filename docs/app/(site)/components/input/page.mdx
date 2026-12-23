@@ -47,6 +47,22 @@ it on the control, or let `Field` set it by passing an `error`.
 browser's default clear affordance, which does not follow the design system.
 `type="color"` shows the chosen colour where the text would be.
 
+## Icons, units and buttons
+
+<Preview file="input" name="Slots" layout="grid" />
+
+`start` and `end` put an icon, a unit or a button inside the field. `className`,
+`ref` and every other prop still reach the `input`, so `Field` works as usual,
+and a click on an icon lands in the field.
+
+There is room for an icon or an `icon-sm` button. Wider content needs its own
+padding on the input, such as `pe-12` for the currency above. It isn't part of
+the field's name, so mention a unit in the label too.
+
+For a button that comes and goes, pass `null` while it is hidden, not
+`undefined`. With neither prop set, the field is a bare `input`, and adding one
+later would take its focus away.
+
 ## Composition
 
 <Preview file="input" name="Composition" />

@@ -171,6 +171,35 @@ test("a colour input is as tall as a text field", async ({ page }) => {
   near(await height("color"), await height("email"));
 });
 
+test("an input takes clicks on its icon but not on its button", async ({
+  page,
+}) => {
+  await page.goto("/components/input");
+  const search = page.locator("main span:has(> input)").first();
+  await search.scrollIntoViewIfNeeded();
+  const { left, top } = await rect(search.locator("svg"));
+  await page.mouse.click(left + 8, top + 8);
+  await expect(search.locator("input")).toBeFocused();
+
+  const filter = page.getByLabel("Filter");
+  await filter.fill("Reports");
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(filter).toHaveValue("");
+});
+
+test("an input keeps its button inside at any width", async ({ page }) => {
+  await page.goto("/components/input");
+  const filter = page.getByLabel("Filter");
+  await filter.evaluate((element) => {
+    element.style.width = "8rem";
+  });
+
+  near(
+    (await rect(page.getByRole("button", { name: "Clear" }))).right,
+    (await rect(filter)).right - 4,
+  );
+});
+
 test("an external link's arrow stays out of its accessible name", async ({
   page,
   browserName,

@@ -1,4 +1,4 @@
-import { Button, Input } from "antlitz";
+import { Button, Icon, Input } from "antlitz";
 import { RADII } from "./shared";
 
 export function Variants() {
@@ -58,6 +58,49 @@ export function Types() {
       <Input aria-label="Date" type="date" />
       <Input aria-label="Number" type="number" defaultValue="42" />
       <Input aria-label="Colour" type="color" defaultValue="#737373" />
+    </>
+  );
+}
+
+export function Slots() {
+  return (
+    <>
+      <Input
+        aria-label="Search"
+        type="search"
+        placeholder="Search"
+        start={
+          <Icon size={16}>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </Icon>
+        }
+      />
+      <Input
+        aria-label="Price in euros"
+        inputMode="decimal"
+        defaultValue="48.00"
+        end="EUR"
+        className="pe-12"
+      />
+      <form>
+        <Input
+          aria-label="Filter"
+          placeholder="Filter"
+          end={
+            <Button
+              type="reset"
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Clear"
+            >
+              <Icon size={16}>
+                <path d="M6 6l12 12M18 6 6 18" />
+              </Icon>
+            </Button>
+          }
+        />
+      </form>
     </>
   );
 }

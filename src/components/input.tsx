@@ -34,11 +34,33 @@ const inputVariants = cva(
   },
 );
 
+const slotVariants = cva(
+  [
+    "text-foreground-subtle pointer-events-none absolute inset-y-0 flex items-center text-base md:text-sm",
+    "has-[button]:px-1 [&_:is(a,button)]:pointer-events-auto",
+    "group-has-[input:disabled]/input:opacity-50",
+  ],
+  {
+    variants: {
+      side: { start: "start-0", end: "end-0" },
+      size: { sm: "px-2.5", md: "px-3", lg: "px-3.5" },
+    },
+    defaultVariants: { size: "md" },
+  },
+);
+
+const room = {
+  start: { sm: "ps-8", md: "ps-9", lg: "ps-9.5" },
+  end: { sm: "pe-8", md: "pe-9", lg: "pe-9.5" },
+};
+
 export type InputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "size"
 > &
   VariantProps<typeof inputVariants> & {
+    start?: React.ReactNode;
+    end?: React.ReactNode;
     ref?: React.Ref<HTMLInputElement>;
   };
 
@@ -46,15 +68,48 @@ export function Input({
   variant,
   size,
   radius,
+  start,
+  end,
   ref,
   className,
   ...props
 }: InputProps) {
-  return (
+  const input = (
     <input
       ref={ref}
-      className={cn(inputVariants({ variant, size, radius }), className)}
+      className={cn(
+        inputVariants({ variant, size, radius }),
+        start && room.start[size ?? "md"],
+        end && room.end[size ?? "md"],
+        className,
+      )}
       {...props}
     />
+  );
+
+  if (start === undefined && end === undefined) return input;
+
+  return (
+    <span className="group/input inline-flex w-full">
+      <InputSlot side="start" size={size}>
+        {start}
+      </InputSlot>
+      {input}
+      <InputSlot side="end" size={size}>
+        {end}
+      </InputSlot>
+    </span>
+  );
+}
+
+function InputSlot({
+  side,
+  size,
+  children,
+}: VariantProps<typeof slotVariants> & { children: React.ReactNode }) {
+  return (
+    <span className="relative">
+      <span className={slotVariants({ side, size })}>{children}</span>
+    </span>
   );
 }

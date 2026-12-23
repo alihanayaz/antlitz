@@ -1,3 +1,4 @@
+import { act, useState } from "react";
 import { describe, expect, it } from "vitest";
 import {
   Checkbox,
@@ -45,6 +46,18 @@ describe("Field", () => {
     expect(container.querySelector("label")?.htmlFor).toBe(id);
   });
 
+  it("labels the input itself when it holds an icon", () => {
+    const container = render(
+      <Field label="Price" error="Enter a price.">
+        <Input start="€" />
+      </Field>,
+    );
+
+    const input = container.querySelector("input");
+    expect(container.querySelector("label")?.htmlFor).toBe(input?.id);
+    expect(input?.getAttribute("aria-invalid")).toBe("true");
+  });
+
   it("describes the control by its description and error, after any existing ids", () => {
     const container = render(
       <Field
@@ -90,6 +103,27 @@ describe("Fieldset", () => {
     expect(fieldset.getAttribute("aria-describedby")).toBe("plan-error");
     expect(fieldset.hasAttribute("aria-invalid")).toBe(false);
     expect(fieldset.querySelector("legend")?.textContent).toBe("Plan");
+  });
+});
+
+describe("Input", () => {
+  it("stays the same element when a button appears in it", async () => {
+    function Filter() {
+      const [filled, setFilled] = useState(false);
+      return (
+        <Input
+          onClick={() => setFilled(true)}
+          end={filled && <button>Clear</button>}
+        />
+      );
+    }
+    const { container, unmount } = await mount(<Filter />);
+    const input = container.querySelector("input");
+    await act(async () => input?.click());
+
+    expect(container.querySelector("button")?.textContent).toBe("Clear");
+    expect(container.querySelector("input")).toBe(input);
+    await unmount();
   });
 });
 
