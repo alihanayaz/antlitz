@@ -68,3 +68,16 @@ export function Disabled() {
     </Fieldset>
   );
 }
+
+export function Required() {
+  return (
+    <Fieldset legend="Plan" required className="w-full max-w-xs">
+      <Field orientation="horizontal" label="Personal">
+        <Radio name="plan" value="personal" required />
+      </Field>
+      <Field orientation="horizontal" label="Team">
+        <Radio name="plan" value="team" required />
+      </Field>
+    </Fieldset>
+  );
+}

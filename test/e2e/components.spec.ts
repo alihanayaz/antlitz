@@ -276,6 +276,17 @@ test("a control the browser finds invalid takes the danger look once edited", as
   await expect.poll(() => border(terms)).toBe(danger);
 });
 
+test("a required radio group is marked once, on its legend", async ({
+  page,
+}) => {
+  await page.goto("/components/fieldset");
+  const plan = page.getByRole("group", { name: "Plan" });
+  const marks = plan.getByText("*", { exact: true }).filter({ visible: true });
+
+  await expect(marks).toHaveCount(1);
+  await expect(plan.locator("legend").getByText("*")).toBeVisible();
+});
+
 test("an image drops its loading background once it has loaded", async ({
   page,
 }) => {

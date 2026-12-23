@@ -45,11 +45,14 @@ match.
 
 ## Radio groups
 
-Radios sharing a `name` already form a group with arrow-key navigation and
-single selection — that behaviour is native and needs no component. What a bare
-group lacks is a name and somewhere for an error to live, which is what the
-`legend` and `error` supply.
+<Preview file="fieldset" name="Required" />
 
-There is no separate `RadioGroup` for that reason. `Fieldset` groups checkboxes
-and arbitrary fields equally well; a radio-specific component would only add
-`name` propagation, which would be wrong for the other cases.
+Radios sharing a `name` already form a group with arrow-key navigation and
+single selection. What a bare group lacks is a name and somewhere for an error
+to live, which is what the `legend` and `error` supply.
+
+When a choice is needed, put `required` on the radios and on `Fieldset`, which
+marks the legend once instead of every option.
+
+There is no separate `RadioGroup`, because `Fieldset` groups checkboxes and
+other fields equally well.

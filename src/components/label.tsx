@@ -46,7 +46,10 @@ export function Label({
     >
       <Slottable>{children}</Slottable>
       {required && (
-        <span aria-hidden="true" className="text-foreground-danger -ms-1">
+        <span
+          aria-hidden="true"
+          className="text-foreground-danger -ms-1 group-has-[[type=radio]:not([role=radiogroup]_*)]/field:hidden"
+        >
           *
         </span>
       )}
