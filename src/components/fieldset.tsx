@@ -32,7 +32,6 @@ export function Fieldset({
   const describedBy = fieldDescribedBy(
     fieldsetId,
     description,
-    error,
     ariaDescribedBy,
   );
 

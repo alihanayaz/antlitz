@@ -30,20 +30,29 @@ stable.
 
 <Preview file="field" name="Validation" layout="col" />
 
-Passing `error` sets `aria-invalid` on the control and appends the message's id
-to `aria-describedby`, so a screen reader announces the field as invalid and
-reads the reason. Any existing `aria-describedby` is preserved.
+Passing `error` sets `aria-invalid` on the control and writes the message that
+its `aria-describedby` points to, so a screen reader announces the field as
+invalid and reads the reason. Any existing `aria-describedby` is preserved.
 
 ## Browser validation
 
 <Preview file="field" name="BrowserValidation" layout="col" />
 
-Controls also take the danger look when the browser's own constraints fail
-(`required`, `type="email"`, `pattern`, `min`, `max`), through `:user-invalid`.
-It applies only after someone has edited the field or tried to submit the form,
-so an empty required field is not red when the page loads. It needs no
-JavaScript and no `error`; pass `error` as well when the reason should be
-written out and announced.
+The browser checks a field on its own when it has `required`, `type="email"`,
+`pattern`, `min` or `max`. If the value fails, the control takes the danger look
+and Field writes the reason under it, in place of the bubble the browser would
+show. Submit the form above while it is empty to see it.
+
+Nothing is red when the page loads. A field is judged after someone has edited
+it or tried to submit the form, and a failed submit moves focus to the first
+field that needs a change. The reason goes away as soon as the value is right.
+
+The words are the browser's, in the reader's language. For your own, call the
+native `setCustomValidity` on the control. `error` replaces the reason, and
+`noValidate` on the form leaves it out.
+
+Radios share one reason, so [Fieldset](/components/fieldset#radio-groups) writes
+it once, under the group.
 
 ## Required
 

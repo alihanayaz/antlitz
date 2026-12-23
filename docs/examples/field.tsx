@@ -1,4 +1,16 @@
-import { Checkbox, Field, Input, Select, Switch, Textarea } from "antlitz";
+"use client";
+
+import {
+  Button,
+  Checkbox,
+  Field,
+  Fieldset,
+  Input,
+  Radio,
+  Select,
+  Switch,
+  Textarea,
+} from "antlitz";
 
 export function Basic() {
   return (
@@ -32,14 +44,26 @@ export function Validation() {
 
 export function BrowserValidation() {
   return (
-    <>
-      <Field label="Work email" description="Type anything but an email.">
+    <form
+      className="flex flex-col items-start gap-6"
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <Field label="Work email" className="w-full">
         <Input type="email" required placeholder="you@example.com" />
       </Field>
+      <Fieldset legend="Plan" required>
+        <Field orientation="horizontal" label="Personal">
+          <Radio name="plan" value="personal" required />
+        </Field>
+        <Field orientation="horizontal" label="Team">
+          <Radio name="plan" value="team" required />
+        </Field>
+      </Fieldset>
       <Field orientation="horizontal" label="Accept the terms">
         <Checkbox required />
       </Field>
-    </>
+      <Button type="submit">Create account</Button>
+    </form>
   );
 }
 

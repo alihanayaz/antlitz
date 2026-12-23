@@ -1,4 +1,6 @@
 import type * as React from "react";
+import { cn } from "@/lib";
+import { ValidationMessage } from "./field-client";
 import { Text } from "./text";
 
 const descriptionIdFor = (id: string) => `${id}-description`;
@@ -7,18 +9,15 @@ const errorIdFor = (id: string) => `${id}-error`;
 export function fieldDescribedBy(
   id: string,
   description: React.ReactNode,
-  error: React.ReactNode,
   existing?: string,
 ) {
-  return (
-    [
-      existing,
-      description ? descriptionIdFor(id) : undefined,
-      error ? errorIdFor(id) : undefined,
-    ]
-      .filter(Boolean)
-      .join(" ") || undefined
-  );
+  return [
+    existing,
+    description ? descriptionIdFor(id) : undefined,
+    errorIdFor(id),
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 
 export type FieldMessagesProps = {
@@ -46,11 +45,14 @@ export function FieldMessages({
           {description}
         </Text>
       )}
-      {error && (
-        <Text id={errorIdFor(id)} size="xs" tone="danger" className={className}>
-          {error}
-        </Text>
-      )}
+      <Text
+        id={errorIdFor(id)}
+        size="xs"
+        tone="danger"
+        className={cn("empty:hidden", className)}
+      >
+        {error || <ValidationMessage id={id} />}
+      </Text>
     </>
   );
 }

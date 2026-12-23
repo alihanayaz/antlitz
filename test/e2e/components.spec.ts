@@ -287,6 +287,75 @@ test("a required radio group is marked once, on its legend", async ({
   await expect(plan.locator("legend").getByText("*")).toBeVisible();
 });
 
+test("a field writes the browser's reason until the value is right", async ({
+  page,
+}) => {
+  await page.goto("/components/field");
+  const email = page.getByRole("textbox", { name: "Work email" });
+  const reason = () =>
+    email.evaluate((input: HTMLInputElement) => input.validationMessage);
+
+  await expect(async () => {
+    await email.fill("ada");
+    await email.blur();
+    await expect(email).toHaveAccessibleDescription(await reason(), {
+      timeout: 1000,
+    });
+  }).toPass();
+  expect(await reason()).not.toBe("");
+
+  await email.fill("ada@example.com");
+  await expect(email).toHaveAccessibleDescription("");
+});
+
+test("a failed submit writes every reason once and goes to the first field", async ({
+  page,
+}) => {
+  await page.goto("/components/field");
+  const form = page.locator("main form");
+  const email = form.getByRole("textbox", { name: "Work email" });
+  const plan = form.getByRole("group", { name: "Plan" });
+  const team = form.getByRole("radio", { name: "Team" });
+  const reason = (locator: typeof email) =>
+    locator.evaluate((input: HTMLInputElement) => input.validationMessage);
+
+  await email.evaluate((input) =>
+    input.addEventListener("invalid", (event) => {
+      input.dataset.bubble = String(!event.defaultPrevented);
+    }),
+  );
+  await expect(async () => {
+    await form.getByRole("button", { name: "Create account" }).click();
+    await expect(email).toHaveAttribute("data-bubble", "false", {
+      timeout: 1000,
+    });
+  }).toPass();
+
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAccessibleDescription(await reason(email));
+  await expect(plan).toHaveAccessibleDescription(await reason(team));
+  await expect(team).toHaveAccessibleDescription("");
+});
+
+test("checking a form from script leaves the focus alone", async ({ page }) => {
+  await page.goto("/components/field");
+  const email = page.getByRole("textbox", { name: "Work email" });
+  const terms = page.getByRole("checkbox", { name: "Accept the terms" });
+
+  await expect(async () => {
+    await email.fill("ada");
+    await terms.focus();
+    await expect(email).toHaveAccessibleDescription(/ada|email/i, {
+      timeout: 1000,
+    });
+  }).toPass();
+  await page
+    .locator("main form")
+    .evaluate((form: HTMLFormElement) => form.checkValidity());
+
+  await expect(terms).toBeFocused();
+});
+
 test("an image drops its loading background once it has loaded", async ({
   page,
 }) => {

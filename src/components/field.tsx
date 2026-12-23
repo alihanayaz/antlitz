@@ -46,7 +46,6 @@ export function Field({
   const describedBy = fieldDescribedBy(
     id,
     description,
-    error,
     control.props["aria-describedby"],
   );
 
