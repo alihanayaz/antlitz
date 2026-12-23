@@ -1,5 +1,6 @@
 import { Nav, Separator, Text } from "antlitz";
 import { Link } from "antlitz/next";
+import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLink } from "@/components/nav-link";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -95,12 +96,8 @@ export function SiteNav() {
 
 function Home() {
   return (
-    <Link
-      href="/"
-      variant="plain"
-      className="inline-block text-lg font-semibold tracking-tight lg:text-xl"
-    >
-      antlitz
+    <Link href="/" variant="plain" className="inline-block py-1.5">
+      <Logo />
     </Link>
   );
 }
