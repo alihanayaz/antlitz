@@ -1,9 +1,9 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { Button, Icon } from "antlitz";
+import { Button, Icon, type ButtonProps } from "antlitz";
 
-export function ThemeToggle() {
+export function ThemeToggle(props: ButtonProps) {
   const { setTheme, resolvedTheme } = useTheme();
 
   return (
@@ -11,6 +11,7 @@ export function ThemeToggle() {
       variant="outline"
       size="sm"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      {...props}
     >
       <Icon size={16} className="dark:hidden">
         <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />

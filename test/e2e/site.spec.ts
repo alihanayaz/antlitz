@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { expect, near, rect, test } from "./fixtures";
 
 const sidebar = "aside.md\\:block";
 const menu = "aside details";
@@ -55,6 +55,48 @@ test("marks the current page in the sidebar", async ({ page }) => {
   await expect(page.locator(`${sidebar} a[aria-current="page"]`)).toHaveText(
     "Pagination",
   );
+});
+
+test("the logo leads back to the top of the home page", async ({ page }) => {
+  await page.goto("/components/pagination", { waitUntil: "networkidle" });
+  await page.locator(sidebar).getByRole("link", { name: "antlitz" }).click();
+
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("h1")).toBeInViewport();
+});
+
+test("the eyes follow the pointer but never reach the menu", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const eyes = page.locator("header [aria-hidden] > div");
+  const room = eyes.locator("..");
+  const toggle = page.locator("header").getByRole("button", { name: "Dark" });
+
+  await expect(async () => {
+    await page.mouse.move(890, 400);
+    await page.mouse.move(900, 400);
+    await page.waitForTimeout(300);
+    const { left, right } = await rect(eyes);
+    near((left + right) / 2, 900);
+  }).toPass();
+
+  await page.mouse.move(0, 400);
+  await expect(async () => {
+    near((await rect(eyes)).left, (await rect(room)).left);
+  }).toPass();
+  expect((await rect(room)).left).toBeGreaterThan((await rect(toggle)).right);
+});
+
+test("the eyes stay still under reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const eyes = page.locator("header [aria-hidden] > div");
+  const { left } = await rect(eyes);
+
+  await page.mouse.move(0, 400);
+  await page.waitForTimeout(300);
+  near((await rect(eyes)).left, left);
 });
 
 test("prints a dark page in light colours", async ({ page }) => {
