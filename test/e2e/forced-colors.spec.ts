@@ -55,6 +55,7 @@ async function pixelBehindText(page: Page, selector: string) {
 }
 
 for (const [name, route, chosen, other] of [
+  ["a pressed button", "button", "[aria-pressed=true]", "[aria-pressed=false]"],
   [
     "the current link",
     "nav",

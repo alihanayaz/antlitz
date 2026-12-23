@@ -60,6 +60,16 @@ The spinner is hidden from assistive technology. `aria-busy` already reports
 the state, so the button keeps its own name rather than being announced as
 "Loading Saving".
 
+## Toggles
+
+<Preview file="button" name="Toggles" />
+
+`aria-pressed` turns a button into a toggle. While it is `true` the button stays
+filled, and a screen reader announces it as pressed. Start from a variant that
+isn't filled, such as `outline` or `ghost`, and keep the label the same in both
+states: "Mute, pressed" is clear, "Unmute, pressed" is not. For a setting, use
+[Switch](/components/switch).
+
 ## Commands
 
 <Preview file="button" name="Commands" />

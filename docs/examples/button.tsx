@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Button, Icon, Input, Link, Popover } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
@@ -93,6 +96,30 @@ export function States() {
       </Button>
       <Button disabled>Disabled</Button>
       <Button variant="outline" size="icon" aria-label="Loading" loading />
+    </>
+  );
+}
+
+export function Toggles() {
+  const [bold, setBold] = useState(true);
+  const [italic, setItalic] = useState(false);
+
+  return (
+    <>
+      <Button
+        variant="outline"
+        aria-pressed={bold}
+        onClick={() => setBold(!bold)}
+      >
+        Bold
+      </Button>
+      <Button
+        variant="outline"
+        aria-pressed={italic}
+        onClick={() => setItalic(!italic)}
+      >
+        Italic
+      </Button>
     </>
   );
 }

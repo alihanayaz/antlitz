@@ -11,6 +11,8 @@ const buttonVariants = cva(
     "transition-colors",
     "disabled:pointer-events-none disabled:opacity-50",
     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+    "aria-pressed:border-transparent aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:hover:bg-primary-hover",
+    "aria-pressed:forced-color-adjust-none forced-colors:aria-pressed:bg-[Highlight]! forced-colors:aria-pressed:text-[HighlightText]!",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
