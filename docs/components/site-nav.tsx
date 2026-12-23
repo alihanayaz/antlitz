@@ -11,6 +11,7 @@ const sections = [
     items: [
       { name: "Introduction", href: "/" },
       { name: "Finding a component", href: "/finding-a-component" },
+      { name: "Brand", href: "/brand" },
     ],
   },
   {
@@ -97,7 +98,7 @@ export function SiteNav() {
 function Home() {
   return (
     <Link href="/" variant="plain" className="inline-block py-1.5">
-      <Logo />
+      <Logo className="h-4" />
     </Link>
   );
 }

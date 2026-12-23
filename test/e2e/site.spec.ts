@@ -99,6 +99,19 @@ test("the eyes stay still under reduced motion", async ({ page }) => {
   near((await rect(eyes)).left, left);
 });
 
+test("the brand page offers every logo file", async ({ page, request }) => {
+  await page.goto("/brand");
+  const files = await page
+    .locator('main a[href$=".svg"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+
+  expect(files).toHaveLength(5);
+  for (const file of files) {
+    const { "content-type": type } = (await request.get(file)).headers();
+    expect(type).toBe("image/svg+xml");
+  }
+});
+
 test("every page has its own share image", async ({ page, request }) => {
   await page.goto("/");
   const routes = await page
