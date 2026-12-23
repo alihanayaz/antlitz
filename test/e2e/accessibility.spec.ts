@@ -7,6 +7,7 @@ const routes = readdirSync("docs/app", { recursive: true, encoding: "utf8" })
   .filter((file) => /(^|\/)page\.(mdx|tsx)$/.test(file))
   .map((file) => `/${file.replace(/(^|\/)page\.(mdx|tsx)$/, "")}`)
   .map((route) => route.replace("/(site)", "") || "/")
+  .concat("/404")
   .sort();
 
 for (const theme of ["light", "dark"]) {
