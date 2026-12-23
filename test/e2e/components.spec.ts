@@ -246,3 +246,16 @@ test("a colour input is as tall as a text field", async ({ page }) => {
 
   near(await height("color"), await height("email"));
 });
+
+test("a select keeps its chevron inside at any width", async ({ page }) => {
+  await page.goto("/components/select");
+  const select = page.locator("main select").first();
+  await select.evaluate((element) => {
+    element.style.width = "10rem";
+  });
+
+  near(
+    (await rect(select.locator("+ svg"))).right,
+    (await rect(select)).right - 12,
+  );
+});

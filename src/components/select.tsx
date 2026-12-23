@@ -26,13 +26,13 @@ const selectVariants = cva([...fieldBase, "appearance-none"], {
 });
 
 const chevronVariants = cva(
-  "text-foreground-subtle pointer-events-none absolute top-1/2 -translate-y-1/2",
+  "text-foreground-subtle pointer-events-none self-center",
   {
     variants: {
       size: {
-        sm: "end-2.5 size-3.5",
-        md: "end-3 size-4",
-        lg: "end-3.5 size-4",
+        sm: "-ms-6 me-2.5 size-3.5",
+        md: "-ms-7 me-3 size-4",
+        lg: "-ms-7.5 me-3.5 size-4",
       },
     },
     defaultVariants: { size: "md" },
@@ -56,7 +56,7 @@ export function Select({
   ...props
 }: SelectProps) {
   return (
-    <span className="relative inline-flex w-full has-disabled:opacity-50">
+    <span className="inline-flex w-full has-disabled:opacity-50">
       <select
         ref={ref}
         className={cn(selectVariants({ variant, size, radius }), className)}
