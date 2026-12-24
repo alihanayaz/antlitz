@@ -51,6 +51,13 @@ export const letters = {
   "Code Block": {
     eyes: line("M3.3 3.6l1.4 1.4-1.4 1.4") + box(7.8, 5.6, 2.4, 0.8),
   },
+  "Copy Button": {
+    eyes: both(
+      (x) =>
+        line(`M${x - 0.7} 5.575h-.475V3.825H${x + 0.575}v.475`, 0.45) +
+        box(x - 0.4, 4.6, 1.8, 1.8),
+    ),
+  },
   Dialog: {
     background: "#a1a1a1",
     unit: 22,

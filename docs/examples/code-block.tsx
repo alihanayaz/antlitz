@@ -1,4 +1,4 @@
-import { CodeBlock } from "antlitz";
+import { CodeBlock, CopyButton } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
 const VARIANTS = ["outline", "soft", "plain"] as const;
@@ -17,14 +17,7 @@ export function Title() {
 
 export function Action() {
   return (
-    <CodeBlock
-      title="save.tsx"
-      action={
-        <button type="button" className="link text-sm">
-          Copy
-        </button>
-      }
-    >
+    <CodeBlock title="save.tsx" action={<CopyButton text={SOURCE} />}>
       {SOURCE}
     </CodeBlock>
   );

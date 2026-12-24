@@ -1,6 +1,5 @@
-import { Button, Nav, Text } from "antlitz";
+import { Button, CopyButton, Nav, Text } from "antlitz";
 import { Link } from "antlitz/next";
-import { CopyButton } from "@/components/copy-button";
 import { Eyes } from "@/components/eyes";
 import { Frame } from "@/components/frame";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -60,9 +59,11 @@ export function Hero() {
                 Components
               </Link>
             </Button>
-            <div className="border-border bg-muted-subtle flex items-center gap-4 border px-3 py-2 text-sm">
-              <code className="font-mono">{command}</code>
-              <CopyButton text={command} />
+            <div className="flex">
+              <code className="border-border bg-muted-subtle border border-e-0 px-3 py-2 font-mono text-sm">
+                {command}
+              </code>
+              <CopyButton text={command} size="icon" />
             </div>
           </div>
         </div>

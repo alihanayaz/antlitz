@@ -1,6 +1,14 @@
-import { describe, expect, it } from "vitest";
-import { Alert, Button, Icon, Separator, Spinner } from "@/components";
-import { render } from "./helpers";
+import { act } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  Alert,
+  Button,
+  CopyButton,
+  Icon,
+  Separator,
+  Spinner,
+} from "@/components";
+import { mount, render } from "./helpers";
 
 describe("Button", () => {
   it("defaults to a non-submitting button", () => {
@@ -41,6 +49,58 @@ describe("Button", () => {
 
     expect(link.hasAttribute("disabled")).toBe(false);
     expect(link.getAttribute("aria-disabled")).toBe("true");
+  });
+});
+
+describe("CopyButton", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("says that it copied until two seconds after the last click", async () => {
+    vi.useFakeTimers();
+    const writeText = vi
+      .spyOn(navigator.clipboard, "writeText")
+      .mockResolvedValue();
+    const { container, unmount } = await mount(<CopyButton text="antlitz" />);
+    const button = container.querySelector("button")!;
+    const status = container.querySelector('[role="status"]')!;
+    const click = () => act(async () => button.click());
+    const wait = (ms: number) => act(async () => vi.advanceTimersByTime(ms));
+
+    await click();
+    expect(writeText).toHaveBeenCalledWith("antlitz");
+    expect(button.textContent).toBe("Copied");
+    expect(status.textContent).toBe("Copied");
+
+    await wait(1500);
+    await click();
+    await wait(1500);
+    expect(button.textContent).toBe("Copied");
+
+    await wait(500);
+    expect(button.textContent).toBe("Copy");
+    expect(status.textContent).toBe("");
+
+    await unmount();
+  });
+
+  it("says so when the browser refuses, in the name of an icon button too", async () => {
+    vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error());
+    const { container, unmount } = await mount(
+      <CopyButton text="antlitz" size="icon" />,
+    );
+    const button = container.querySelector("button")!;
+    expect(button.getAttribute("aria-label")).toBe("Copy");
+
+    await act(async () => button.click());
+    expect(button.getAttribute("aria-label")).toBe("Copy failed");
+    expect(container.querySelector('[role="status"]')?.textContent).toBe(
+      "Copy failed",
+    );
+
+    await unmount();
   });
 });
 

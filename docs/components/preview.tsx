@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { CodeBlock, cn } from "antlitz";
-import { CopyButton } from "./copy-button";
+import { CodeBlock, CopyButton, cn } from "antlitz";
 
 const examplesDir = path.join(process.cwd(), "examples");
 

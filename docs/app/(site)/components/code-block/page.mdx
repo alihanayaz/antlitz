@@ -38,14 +38,8 @@ The header appears only when there is a `title` or an `action`.
 
 <Preview file="code-block" name="Action" layout="stack" />
 
-`action` is a slot at the end of the header, which is where a copy button
-usually goes. Copying needs the clipboard and a piece of state, so the button
-belongs to the app rather than the design system — this way CodeBlock renders
-on the server and ships no JavaScript.
-
-These docs do exactly that: every code sample has a small client-side copy
-button in its `action` slot, while the block around it stays a server
-component.
+`action` is a slot at the end of the header, which is where a
+[CopyButton](/components/copy-button) usually goes.
 
 ## Variants
 

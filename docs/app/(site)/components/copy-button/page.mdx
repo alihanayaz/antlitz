@@ -1,0 +1,62 @@
+export const metadata = { title: "Copy Button" };
+
+# Copy Button
+
+A button that puts text on the clipboard and says whether that worked.
+
+```tsx
+import { CopyButton } from "antlitz";
+```
+
+## API
+
+<PropsTable component="CopyButton" />
+
+`text` is what the button copies. What it says changes after a click, so the
+words come from `label`, `copiedLabel` and `failedLabel` and not from
+`children`. The other props are those of [Button](/components/button), such as
+`variant`, `size` and `disabled`.
+
+## Usage
+
+<Preview file="copy-button" name="Basic" />
+
+For two seconds after a click the button reads "Copied", and a screen reader
+says so too. If the browser refuses, as it does on a page without HTTPS, the
+button reads "Copy failed".
+
+## Sizes
+
+<Preview file="copy-button" name="Sizes" />
+
+It is small and outlined by default, because it usually sits in a row with what
+it copies.
+
+<Preview file="copy-button" name="IconSizes" />
+
+The icon sizes show an icon in place of the words, which then become the name
+that a screen reader announces.
+
+## Code blocks
+
+<Preview file="copy-button" name="Code" layout="stack" />
+
+In a [CodeBlock](/components/code-block) the button belongs in `action`.
+
+## Fields
+
+<Preview file="copy-button" name="Fields" layout="col" />
+
+In an [Input](/components/input#icons-units-and-buttons) it belongs in `end`.
+
+## Your own button
+
+<Preview file="copy-button" name="Hook" />
+
+`useCopy` is the script behind the button, for when something else should do
+the copying. It returns `copy`, which takes the text, and `status`, which is
+`"idle"`, `"copied"` or `"failed"`. Show the result in an element with
+`role="status"`, so a screen reader announces it.
+
+A server component can render `CopyButton` as it is. `useCopy` is a hook, so it
+needs a client component.

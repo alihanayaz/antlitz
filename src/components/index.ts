@@ -7,6 +7,7 @@ export * from "./card";
 export * from "./checkbox";
 export * from "./code";
 export * from "./code-block";
+export * from "./copy-button";
 export * from "./dialog";
 export * from "./disclosure";
 export * from "./field";

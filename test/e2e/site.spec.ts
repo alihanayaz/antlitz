@@ -187,7 +187,7 @@ test("a code sample's copy button copies exactly its code", async ({
   await fence.getByRole("button", { name: "Copy" }).click();
   await expect.poll(copied).toBe('import { Button } from "antlitz";');
   await expect(fence.getByRole("button", { name: "Copied" })).toBeVisible();
-  await expect(fence.getByRole("status")).toHaveText("Copied to clipboard");
+  await expect(fence.getByRole("status")).toHaveText("Copied");
 
   const sample = page.locator("main .not-typeset div:has(> pre)").first();
   await sample.getByRole("button", { name: "Copy" }).click();

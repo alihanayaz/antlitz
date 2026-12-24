@@ -1,7 +1,6 @@
 import { isValidElement, type ComponentProps, type ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
-import { CodeBlock } from "antlitz";
-import { CopyButton } from "@/components/copy-button";
+import { CodeBlock, CopyButton } from "antlitz";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
 import { TokenTable } from "@/components/token-table";
