@@ -1,4 +1,4 @@
-import { expect, near, rect, test } from "./fixtures";
+import { expect, near, rect, test, withoutScripts } from "./fixtures";
 
 test("an avatar keeps a loaded image and drops a broken one", async ({
   page,
@@ -213,6 +213,7 @@ for (const [reducedMotion, title] of [
   test(title, async ({ page, browserName }) => {
     await page.emulateMedia({ reducedMotion });
     await page.goto("/components/disclosure");
+    await withoutScripts(page);
     await page.addStyleTag({
       content: "details::details-content { --tw-duration: 60s }",
     });

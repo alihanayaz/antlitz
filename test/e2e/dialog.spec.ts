@@ -1,4 +1,4 @@
-import { emulateOlderBrowser, expect, test } from "./fixtures";
+import { emulateOlderBrowser, expect, test, withoutScripts } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/dialog");
@@ -133,6 +133,7 @@ for (const [reducedMotion, title] of [
 ] as const) {
   test(title, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
+    await withoutScripts(page);
 
     const start = await page
       .locator("#dialog-basic")
@@ -154,6 +155,7 @@ for (const [reducedMotion, title] of [
 
 test("a side dialog fills its edge and slides in from it", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 700 });
+  await withoutScripts(page);
 
   const open = (side: string, dir: "ltr" | "rtl") =>
     page

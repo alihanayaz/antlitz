@@ -19,6 +19,7 @@ const openWithKeyboard = async (
 ) => {
   await expect(async () => {
     if (await menu.isVisible()) await page.keyboard.press("Escape");
+    await trigger.scrollIntoViewIfNeeded();
     await trigger.focus();
     await page.keyboard.press(key);
     await expect(menu).toBeVisible({ timeout: 1000 });

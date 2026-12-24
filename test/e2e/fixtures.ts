@@ -63,3 +63,10 @@ export async function emulateOlderBrowser(page: Page) {
   });
   await page.reload();
 }
+
+export async function withoutScripts(page: Page) {
+  await page.route("**/*.js", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  );
+  await page.reload();
+}

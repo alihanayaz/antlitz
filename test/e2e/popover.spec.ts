@@ -1,4 +1,4 @@
-import { expect, near, rect, test } from "./fixtures";
+import { expect, near, rect, test, withoutScripts } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/popover");
@@ -157,6 +157,7 @@ for (const [reducedMotion, title] of [
 ] as const) {
   test(title, async ({ page }) => {
     await page.emulateMedia({ reducedMotion });
+    await withoutScripts(page);
 
     const start = await page
       .locator("#popover-basic")
