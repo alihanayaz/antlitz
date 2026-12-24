@@ -4,29 +4,27 @@ import { cn } from "@/lib";
 
 const sliderVariants = cva(
   [
-    "w-full cursor-pointer appearance-none bg-transparent",
+    "slider-fill text-primary aria-invalid:text-danger w-full cursor-pointer appearance-none bg-transparent",
     "disabled:cursor-not-allowed disabled:opacity-50",
     "[&::-webkit-slider-runnable-track]:bg-muted [&::-moz-range-track]:bg-muted",
-    "[&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:appearance-none",
-    "[&::-moz-range-thumb]:bg-primary [&::-moz-range-thumb]:border-0",
-    "aria-invalid:[&::-webkit-slider-thumb]:bg-danger",
-    "aria-invalid:[&::-moz-range-thumb]:bg-danger",
+    "[&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:bg-current",
+    "[&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-current",
+    "forced-color-adjust-none forced-colors:text-[Highlight]!",
     "forced-colors:[&::-webkit-slider-runnable-track]:bg-[GrayText] forced-colors:[&::-moz-range-track]:bg-[GrayText]",
-    "forced-colors:[&::-webkit-slider-thumb]:bg-[Highlight]! forced-colors:[&::-moz-range-thumb]:bg-[Highlight]!",
   ],
   {
     variants: {
       size: {
-        sm: "h-3.5 [&::-webkit-slider-runnable-track]:h-1 [&::-moz-range-track]:h-1 [&::-webkit-slider-thumb]:size-3.5 [&::-moz-range-thumb]:size-3.5 [&::-webkit-slider-thumb]:-mt-[5px]",
-        md: "h-4 [&::-webkit-slider-runnable-track]:h-1.5 [&::-moz-range-track]:h-1.5 [&::-webkit-slider-thumb]:size-4 [&::-moz-range-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-[5px]",
-        lg: "h-5 [&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-track]:h-2 [&::-webkit-slider-thumb]:size-5 [&::-moz-range-thumb]:size-5 [&::-webkit-slider-thumb]:-mt-[6px]",
+        sm: "h-3.5 [&::-webkit-slider-runnable-track]:h-1 [&::-moz-range-track,&::-moz-range-progress]:h-1 [&::-webkit-slider-thumb]:size-3.5 [&::-moz-range-thumb]:size-3.5 [&::-webkit-slider-thumb]:-mt-[5px]",
+        md: "h-4 [&::-webkit-slider-runnable-track]:h-1.5 [&::-moz-range-track,&::-moz-range-progress]:h-1.5 [&::-webkit-slider-thumb]:size-4 [&::-moz-range-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-[5px]",
+        lg: "h-5 [&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-track,&::-moz-range-progress]:h-2 [&::-webkit-slider-thumb]:size-5 [&::-moz-range-thumb]:size-5 [&::-webkit-slider-thumb]:-mt-[6px]",
       },
       radius: {
-        none: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-none [&::-moz-range-track,&::-moz-range-thumb]:rounded-none",
-        sm: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-sm [&::-moz-range-track,&::-moz-range-thumb]:rounded-sm",
-        md: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-md [&::-moz-range-track,&::-moz-range-thumb]:rounded-md",
-        lg: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-lg [&::-moz-range-track,&::-moz-range-thumb]:rounded-lg",
-        full: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-full [&::-moz-range-track,&::-moz-range-thumb]:rounded-full",
+        none: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-none [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-none",
+        sm: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-sm [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-sm",
+        md: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-md [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-md",
+        lg: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-lg [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-lg",
+        full: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-full [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-full",
       },
     },
     defaultVariants: {

@@ -1,4 +1,4 @@
-import { expect, near, rect, test, withoutScripts } from "./fixtures";
+import { expect, near, pixel, rect, test, withoutScripts } from "./fixtures";
 
 test("an avatar keeps a loaded image and drops a broken one", async ({
   page,
@@ -131,7 +131,7 @@ test("a code block too wide for its box scrolls from the keyboard", async ({
   page,
   browserName,
 }) => {
-  await page.goto("/components/slider");
+  await page.goto("/components/dialog");
   await withoutScripts(page);
   const block = page.locator("pre");
   const wide = await block.evaluateAll((elements) =>
@@ -517,6 +517,30 @@ test("a skip link appears on focus and moves Tab into the main content", async (
   ).toBe(true);
 });
 
+test("a slider is filled up to its thumb, also after code moves it", async ({
+  page,
+}) => {
+  await page.goto("/components/slider");
+  const slider = page.locator("main input[type=range]").first();
+  await slider.scrollIntoViewIfNeeded();
+  const { left, top, right, bottom } = await rect(slider);
+  const colors = () =>
+    Promise.all(
+      [0.1, 0.4, 0.9].map((part) =>
+        pixel(page, left + (right - left) * part, (top + bottom) / 2),
+      ),
+    );
+
+  const [filled, middle, empty] = await colors();
+  expect(middle).toBe(filled);
+  expect(empty).not.toBe(filled);
+
+  await slider.evaluate((element: HTMLInputElement) => {
+    element.value = "20";
+  });
+  await expect.poll(colors).toEqual([filled, empty, empty]);
+});
+
 test("a slider is as tall as its thumb", async ({ page }) => {
   await page.goto("/components/slider");
 
@@ -553,6 +577,21 @@ test.describe("in a right-to-left page", () => {
     await expect.poll(side).toBe("right");
     await setDirection(page, "rtl");
     await expect.poll(side).toBe("left");
+  });
+
+  test("a slider is never filled past its thumb", async ({ page }) => {
+    await page.goto("/components/slider");
+    const slider = page.locator("main input[type=range]").first();
+    await slider.scrollIntoViewIfNeeded();
+    const edge = async (side: "left" | "right") => {
+      const box = await rect(slider);
+      const x = side === "left" ? box.left + 5 : box.right - 5;
+      return pixel(page, x, (box.top + box.bottom) / 2);
+    };
+    const empty = await edge("right");
+
+    await setDirection(page, "rtl");
+    await expect.poll(() => edge("left")).toBe(empty);
   });
 
   test("a switch thumb travels toward the inline end", async ({ page }) => {

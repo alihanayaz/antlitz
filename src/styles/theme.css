@@ -200,6 +200,40 @@
   @apply decoration-foreground-subtle hover:decoration-foreground-muted underline decoration-1 underline-offset-4 transition-colors;
 }
 
+@utility slider-fill {
+  overflow: hidden;
+  timeline-scope: --slider;
+
+  &::-moz-range-progress {
+    background-color: currentColor;
+  }
+
+  &::-webkit-slider-thumb {
+    view-timeline: --slider inline;
+  }
+
+  &::-webkit-slider-runnable-track {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    animation: slider-fill linear both;
+    animation-timeline: --slider;
+    animation-range: contain;
+  }
+
+  @variant rtl {
+    &::-webkit-slider-runnable-track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes slider-fill {
+  from {
+    background-size: 100% 100%;
+  }
+}
+
 @layer base {
   body {
     @apply bg-background text-foreground font-sans text-pretty antialiased;

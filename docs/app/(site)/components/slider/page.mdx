@@ -48,25 +48,17 @@ value it landed on without any of that being implemented here.
 
 <Preview file="slider" name="States" layout="col" />
 
+## Filled track
+
+The track is filled up to the thumb, also after a form reset or when code moves
+the slider. Both take the text colour, so `className="text-blue-600"` recolours
+them together.
+
+The track stays plain, and the thumb alone shows the value, in Safari before 26
+and Chrome before 116, and in right-to-left pages in Chrome and Safari.
+
 ## Styling a range input
 
 The track and the thumb are engine-specific pseudo-elements —
 `::-webkit-slider-runnable-track`, `::-moz-range-track`, and their thumbs — so
 every rule is written twice. The component carries both sets.
-
-## No filled track
-
-The portion before the thumb is not painted. Filling it means reading the
-value on every input event, which is state, and state belongs to whoever owns
-the value.
-
-When that is you, a gradient gets you there:
-
-```tsx
-<Slider
-  value={value}
-  onChange={(event) => setValue(Number(event.target.value))}
-  className="[&::-webkit-slider-runnable-track]:bg-[linear-gradient(to_right,var(--color-primary)_var(--fill),var(--color-muted)_var(--fill))]"
-  style={{ "--fill": `${value}%` }}
-/>
-```

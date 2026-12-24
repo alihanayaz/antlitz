@@ -51,6 +51,23 @@ export function near(actual: number, expected: number) {
   expect(Math.abs(actual - expected)).toBeLessThanOrEqual(1);
 }
 
+export async function pixel(page: Page, x: number, y: number) {
+  const picture = await page.screenshot({
+    clip: { x, y, width: 1, height: 1 },
+  });
+
+  return page.evaluate(
+    async (source) => {
+      const image = await createImageBitmap(await (await fetch(source)).blob());
+      const context = document.createElement("canvas").getContext("2d")!;
+      context.drawImage(image, 0, 0);
+      const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+      return `rgb(${red}, ${green}, ${blue})`;
+    },
+    `data:image/png;base64,${picture.toString("base64")}`,
+  );
+}
+
 export async function emulateOlderBrowser(page: Page) {
   await page.addInitScript(() => {
     Reflect.deleteProperty(HTMLButtonElement.prototype, "commandForElement");

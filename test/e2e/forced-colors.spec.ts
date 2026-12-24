@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, rect, test } from "./fixtures";
+import { expect, pixel, rect, test } from "./fixtures";
 
 test.use({ forcedColors: "active" });
 
@@ -23,23 +23,6 @@ function color(page: Page, selector: string) {
     .locator(selector)
     .first()
     .evaluate((element) => getComputedStyle(element).color);
-}
-
-async function pixel(page: Page, x: number, y: number) {
-  const picture = await page.screenshot({
-    clip: { x, y, width: 1, height: 1 },
-  });
-
-  return page.evaluate(
-    async (source) => {
-      const image = await createImageBitmap(await (await fetch(source)).blob());
-      const context = document.createElement("canvas").getContext("2d")!;
-      context.drawImage(image, 0, 0);
-      const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
-      return `rgb(${red}, ${green}, ${blue})`;
-    },
-    `data:image/png;base64,${picture.toString("base64")}`,
-  );
 }
 
 async function pixelBehindText(page: Page, selector: string) {
@@ -131,14 +114,16 @@ test("a slider keeps its thumb and its track visible", async ({ page }) => {
 
   for (const state of ["", "[aria-invalid]"]) {
     const slider = page.locator(`main input[type=range]${state}`).first();
-    await slider.fill("0");
+    await slider.fill("50");
     await slider.scrollIntoViewIfNeeded();
     const { left, top, right, bottom } = await rect(slider);
     const middle = (top + bottom) / 2;
-    const thumb = await pixel(page, left + 5, middle);
+    const filled = await pixel(page, left + 5, middle);
+    const thumb = await pixel(page, (left + right) / 2, middle);
     const track = await pixel(page, right - 5, middle);
 
     expect([canvas, track]).not.toContain(thumb);
+    expect(filled).toBe(thumb);
     expect(track).not.toBe(canvas);
   }
 });
