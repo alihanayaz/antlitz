@@ -5,3 +5,4 @@ export * from "@/hooks";
 export { cn } from "@/lib";
 export { Image, type NextImageProps } from "./image";
 export { Link, type NextLinkProps } from "./link";
+export { NavLink, type NavLinkProps } from "./nav-link";

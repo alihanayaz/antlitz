@@ -48,13 +48,17 @@ test.describe("on a phone", () => {
   });
 });
 
-test("marks the current page in the sidebar", async ({ page }) => {
-  await page.goto("/components/pagination");
+test("the sidebar marks the page, also after moving to another", async ({
+  page,
+}) => {
+  await page.goto("/components/alert");
+  const nav = page.getByRole("navigation", { name: "Components" });
+  const current = nav.locator('[aria-current="page"]');
+  await expect(current).toHaveText("Alert");
 
-  await expect(page.locator(sidebar)).toBeVisible();
-  await expect(page.locator(`${sidebar} a[aria-current="page"]`)).toHaveText(
-    "Pagination",
-  );
+  await nav.getByRole("link", { name: "Avatar" }).click();
+  await expect(page).toHaveURL("/components/avatar");
+  await expect(current).toHaveText("Avatar");
 });
 
 test("the logo leads back to the top of the home page", async ({ page }) => {

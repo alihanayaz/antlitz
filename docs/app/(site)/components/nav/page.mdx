@@ -9,11 +9,11 @@ Renders a `nav` around an unordered list and marks the current page.
 import { Nav } from "antlitz";
 ```
 
-In a Next.js app, take the links from `antlitz/next` so they navigate on the
-client.
+In a Next.js app, take the links from `antlitz/next`. They navigate on the
+client and [mark themselves](#the-current-page-in-next-js).
 
 ```tsx
-import { Link } from "antlitz/next";
+import { NavLink } from "antlitz/next";
 ```
 
 ## API
@@ -55,29 +55,27 @@ straight to one.
 
 ## The current page in Next.js
 
-A server component doesn't know the address, so the link that sets
-`aria-current` is a small client component of your own. The `Nav` around it
-stays on the server.
+`NavLink` from `antlitz/next` is a `Link` that sets `aria-current` itself.
 
 ```tsx
-"use client";
+import { Nav } from "antlitz";
+import { NavLink } from "antlitz/next";
 
-import { usePathname } from "next/navigation";
-import { Link, type NextLinkProps } from "antlitz/next";
-
-export function NavLink({ href, ...props }: NextLinkProps) {
-  const pathname = usePathname();
-
-  return (
-    <Link
-      href={href}
-      variant="plain"
-      aria-current={pathname === href ? "page" : undefined}
-      {...props}
-    />
-  );
-}
+<Nav aria-label="Main">
+  <NavLink href="/">Home</NavLink>
+  <NavLink href="/projects">Projects</NavLink>
+  <NavLink href="/reports">Reports</NavLink>
+</Nav>;
 ```
+
+On `/projects` the second link is the current page, and on `/projects/42` it is
+the current section. A link to `/` is marked on the home page only. Add `exact`
+to do the same for another link, such as an overview listed beside its own
+pages. Only paths count: a query or a hash makes no difference.
+
+The `Nav` around the links can stay in a server component. With Next's Cache
+Components, a route whose params are unknown at build time needs a `Suspense`
+boundary around the links.
 
 ## Related
 

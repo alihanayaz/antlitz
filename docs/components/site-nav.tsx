@@ -1,8 +1,7 @@
 import { Nav, Separator, Text } from "antlitz";
-import { Link } from "antlitz/next";
+import { Link, NavLink } from "antlitz/next";
 import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
-import { NavLink } from "@/components/nav-link";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const sections = [

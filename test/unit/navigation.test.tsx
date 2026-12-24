@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { usePathname } from "next/navigation";
+import { describe, expect, it, vi } from "vitest";
 import { Breadcrumb, Pagination, SkipLink } from "@/components";
+import { NavLink } from "@/next";
 import { render } from "./helpers";
+
+vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
 
 describe("Pagination", () => {
   it("wraps each child in a list item and skips empty ones", () => {
@@ -74,6 +78,45 @@ describe("Breadcrumb", () => {
     expect(container.querySelectorAll("li")).toHaveLength(3);
     expect(separators).toHaveLength(2);
     expect(separators[0].textContent).toBe("/");
+  });
+});
+
+describe("NavLink", () => {
+  const current = (pathname: string, href: string, exact?: boolean) => {
+    vi.mocked(usePathname).mockReturnValue(pathname);
+    return render(
+      <NavLink href={href} exact={exact}>
+        Link
+      </NavLink>,
+    )
+      .querySelector("a")!
+      .getAttribute("aria-current");
+  };
+
+  it.each([
+    ["/blog", "/blog"],
+    ["/blog", "/blog/"],
+    ["/blog", "/blog?sort=new#top"],
+    ["/", "/"],
+    ["/%C3%BCber", "/über"],
+  ])("on %s, marks a link to %s as the page", (pathname, href) => {
+    expect(current(pathname, href)).toBe("page");
+    expect(current(pathname, href, true)).toBe("page");
+  });
+
+  it.each([
+    ["/blog", "/"],
+    ["/blogging", "/blog"],
+    ["/", "#top"],
+    ["/", "?page=2"],
+    ["/blog", "https://example.com/blog"],
+  ])("on %s, leaves a link to %s unmarked", (pathname, href) => {
+    expect(current(pathname, href)).toBeNull();
+  });
+
+  it("marks the section of a page, unless it has to be exact", () => {
+    expect(current("/blog/first-post", "/blog")).toBe("true");
+    expect(current("/blog/first-post", "/blog", true)).toBeNull();
   });
 });
 
