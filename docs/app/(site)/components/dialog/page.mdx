@@ -18,6 +18,9 @@ and another inside it closes it.
 <Dialog id="rename" title="Rename project">…</Dialog>
 ```
 
+This also works in browsers without invoker commands, such as Safari before
+26.2.
+
 ## API
 
 <PropsTable component="Dialog" />
@@ -59,7 +62,25 @@ the native `form` attribute.
 
 Escape always closes a dialog. `closedby="any"` lets a click on the backdrop
 close it too, which suits dialogs that only show something. Leave it off where
-closing by accident would lose the reader's work.
+closing by accident would lose the reader's work. It works in browsers without
+`closedby` as well.
+
+## Opening from state
+
+<Preview file="dialog" name="State" />
+
+`open` and `onOpenChange` tie the dialog to your own state, for when something
+other than a button opens it, or when it should close only after some work is
+done. `onOpenChange` also hears of every other way in and out: a command,
+Escape, a click on the backdrop, a form, or `showModal()` and `close()` on a
+`ref`.
+
+By then the dialog has already closed. To keep it open, for example while
+there are unsaved changes, stop the request before it with
+`onCancel={(event) => event.preventDefault()}`.
+
+Leave the dialog in place and change `open`, rather than adding and removing
+it, so it can fade out.
 
 ## Sizes
 
@@ -84,15 +105,6 @@ the backdrop and `closedby`.
 
 <Preview file="dialog" name="Radius" />
 
-## Opening from script
-
-When something other than a button opens the dialog, call `showModal()` on it
-through a `ref`.
-
-```tsx
-dialogRef.current?.showModal();
-```
-
 ## Scrolling
 
 A modal dialog makes the page inert, but browsers still let the page scroll
@@ -104,9 +116,3 @@ there is nothing to add.
 A `Popover` floats beside its trigger and leaves the page usable. A dialog
 takes over until it is dealt with. Reach for a dialog when the reader has to
 answer before going on.
-
-## Why there is script
-
-`command` and `closedby` are native, but recent: Safari has had them since 26.2
-and 27.3. In a browser without them a small script does their work. In the
-others it does nothing.

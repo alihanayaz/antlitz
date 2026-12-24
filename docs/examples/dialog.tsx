@@ -1,4 +1,16 @@
-import { Button, Dialog, Field, Input } from "antlitz";
+"use client";
+
+import { useState } from "react";
+import {
+  Button,
+  Dialog,
+  Field,
+  Input,
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+} from "antlitz";
 import { RADII, SIZES } from "./shared";
 
 const SIDES = ["start", "end", "top", "bottom"] as const;
@@ -83,6 +95,28 @@ export function Dismiss() {
         closedby="any"
         title="Keyboard shortcuts"
         description="Click anywhere outside this dialog, or press Escape, to close it."
+      />
+    </>
+  );
+}
+
+export function State() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <>
+      <Menu>
+        <MenuTrigger variant="outline">Project</MenuTrigger>
+        <MenuContent>
+          <MenuItem onClick={() => setOpen(true)}>Archive</MenuItem>
+        </MenuContent>
+      </Menu>
+      <Dialog
+        open={open}
+        onOpenChange={setOpen}
+        title="Archive this project?"
+        description="It moves out of the list. You can bring it back later."
+        actions={<Button onClick={() => setOpen(false)}>Archive</Button>}
       />
     </>
   );

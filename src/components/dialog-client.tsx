@@ -50,17 +50,11 @@ function polyfillClosedBy(dialog: HTMLDialogElement, signal: AbortSignal) {
   dialog.addEventListener("click", onClick, { signal });
 }
 
-export function DialogElement({
-  ref,
-  ...props
-}: React.ComponentProps<"dialog">) {
-  const dialogRef = React.useRef<HTMLDialogElement>(null);
+type DialogRef = React.RefObject<HTMLDialogElement | null>;
 
-  React.useImperativeHandle(ref, () => dialogRef.current!, []);
-
+function usePolyfills(ref: DialogRef) {
   React.useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+    const dialog = ref.current!;
     const controller = new AbortController();
 
     if (!("commandForElement" in HTMLButtonElement.prototype)) {
@@ -70,7 +64,59 @@ export function DialogElement({
       polyfillClosedBy(dialog, controller.signal);
     }
     return () => controller.abort();
-  }, []);
+  }, [ref]);
+}
+
+function useOpenState(
+  ref: DialogRef,
+  open?: boolean,
+  onOpenChange?: (open: boolean) => void,
+) {
+  const latest = React.useRef({ open, onOpenChange });
+
+  React.useEffect(() => {
+    latest.current = { open, onOpenChange };
+  });
+
+  React.useEffect(() => {
+    const dialog = ref.current!;
+    if (open === undefined || open === dialog.open) return;
+    if (open) dialog.showModal();
+    else dialog.close();
+  }, [ref, open]);
+
+  React.useEffect(() => {
+    const dialog = ref.current!;
+    const observer = new MutationObserver(() => {
+      const { open, onOpenChange } = latest.current;
+      if (dialog.open !== open) onOpenChange?.(dialog.open);
+    });
+
+    observer.observe(dialog, { attributeFilter: ["open"] });
+    return () => observer.disconnect();
+  }, [ref]);
+
+  React.useLayoutEffect(() => {
+    const dialog = ref.current!;
+    return () => dialog.close();
+  }, [ref]);
+}
+
+type DialogElementProps = React.ComponentProps<"dialog"> & {
+  onOpenChange?: (open: boolean) => void;
+};
+
+export function DialogElement({
+  open,
+  onOpenChange,
+  ref,
+  ...props
+}: DialogElementProps) {
+  const dialogRef = React.useRef<HTMLDialogElement>(null);
+
+  React.useImperativeHandle(ref, () => dialogRef.current!, []);
+  usePolyfills(dialogRef);
+  useOpenState(dialogRef, open, onOpenChange);
 
   return <dialog ref={dialogRef} {...props} />;
 }

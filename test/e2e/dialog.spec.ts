@@ -76,6 +76,35 @@ test("closes with the close command's value", async ({ page }) => {
   ).toBe("delete");
 });
 
+test("follows state, and keeps it up to date when it closes by itself", async ({
+  page,
+}) => {
+  const dialog = page.getByRole("dialog", { name: "Archive this project?" });
+  const trigger = page.getByRole("button", {
+    name: "Project",
+    exact: true,
+  });
+  const open = async () => {
+    await trigger.press("Enter");
+    await page.getByRole("menuitem", { name: "Archive" }).press("Enter");
+  };
+
+  await open();
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(
+    true,
+  );
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await open();
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Archive" }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test("submits a method=dialog form only once it is valid", async ({ page }) => {
   const dialog = page.locator("#dialog-form");
   const name = dialog.locator('input[name="name"]');

@@ -69,6 +69,8 @@ export type DialogProps = Omit<
     title?: React.ReactNode;
     description?: React.ReactNode;
     actions?: React.ReactNode;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
     ref?: React.Ref<HTMLDialogElement>;
   };
 
