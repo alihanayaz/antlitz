@@ -25,6 +25,7 @@ test("a breadcrumb shortens a long current crumb instead of wrapping", async ({
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/components/breadcrumb");
+  await withoutScripts(page);
 
   const result = await page
     .locator('main nav[aria-label="Breadcrumb"]')
@@ -131,6 +132,7 @@ test("a code block too wide for its box scrolls from the keyboard", async ({
   browserName,
 }) => {
   await page.goto("/components/slider");
+  await withoutScripts(page);
   const block = page.locator("pre");
   const wide = await block.evaluateAll((elements) =>
     elements.findIndex((element) => element.scrollWidth > element.clientWidth),

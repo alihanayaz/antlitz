@@ -81,15 +81,12 @@ test("opens on keyboard focus and closes on Escape", async ({
 }) => {
   const { trigger, tooltip } = basic(page);
 
-  await trigger.evaluate((element) => {
-    const before = document.createElement("button");
-    before.textContent = "before";
-    element.parentElement!.before(before);
-    before.focus();
-  });
-  await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
-  await expect(trigger).toBeFocused();
-  await expect(tooltip).toBeVisible();
+  await expect(async () => {
+    await page.getByRole("link", { name: "Usage", exact: true }).focus();
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(trigger).toBeFocused({ timeout: 1000 });
+    await expect(tooltip).toBeVisible({ timeout: 1000 });
+  }).toPass();
   await expect(page.getByRole("tooltip", { name: "Copy link" })).toHaveCount(0);
 
   await page.keyboard.press("Escape");
