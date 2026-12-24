@@ -43,3 +43,25 @@ the Typeset stylesheet and wrap the output.
 
 Colours come from named tokens rather than a palette, so restyling the system
 is a matter of redefining them. See [Theme](/styles/theme).
+
+## Next.js
+
+In a Next.js app, import from `antlitz/next`. It has the same components, with
+`Link` and `Image` rendered through `next/link` and `next/image`, and adds
+[NavLink](/components/nav#the-current-page-in-next-js).
+
+```tsx
+import { Button, Link } from "antlitz/next";
+```
+
+Next.js 15 builds with webpack. There, a page with one component that has
+script gets the script of all of them, unless you name the package in
+`next.config.ts`. Turbopack, the default since Next.js 16, needs no setting.
+
+```ts
+const nextConfig: NextConfig = {
+  experimental: {
+    optimizePackageImports: ["antlitz", "antlitz/next"],
+  },
+};
+```
