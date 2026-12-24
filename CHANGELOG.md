@@ -2,6 +2,28 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.23.0 (2026-12-24)
+
+### Breaking changes
+
+- Field and Fieldset write the browser's reason under a field that fails validation, such as "Fill out this field", in place of the bubble that the browser shows. It appears after the field has been edited or the form submitted, and a failed submit moves focus to the first field that needs a change. `error` replaces the reason, and `noValidate` on the form leaves it out.
+- Slider fills its track up to the thumb. If you painted the track yourself, remove your gradient. Both parts take the text colour, so a `text-*` class recolours them together. Safari before 26 and Chrome before 116 keep the plain track, and so do both in right-to-left pages.
+- Radios with `required` no longer each get a mark. Put `required` on their Fieldset too, which marks the legend once.
+- `open` on Dialog opens it as a modal. Before, it set the HTML attribute, which shows the dialog without its backdrop and leaves the page behind it active.
+
+### New
+
+- CopyButton component: a button that puts text on the clipboard and says whether that worked. `useCopy` is the script behind it, for a button of your own.
+- `antlitz/next` has NavLink: a Link that sets `aria-current` when it points to the current page or to the section around it.
+- Dialog: `open` and `onOpenChange` props tie it to your own state, for when something other than a button opens or closes it.
+- Image, Avatar and Checkbox render on the server. On a page without other client components, each adds less than 1 kB of script instead of 16 kB. With webpack, as in Next.js 15, that takes [one setting](https://antlitz.vercel.app/#next-js).
+
+### Fixes
+
+- Slider is as tall as its thumb in every browser. In Chrome and Safari it was only as tall as its track, so the focus ring cut through the thumb.
+- When an open Dialog is removed from the page, focus goes back to where it was instead of getting lost.
+- `Image` and `Link` from `antlitz/next` still go through `next/image` and `next/link` when `optimizePackageImports` names the package. In webpack builds they turned into the plain ones.
+
 ## 0.22.0 (2026-12-24)
 
 ### New
