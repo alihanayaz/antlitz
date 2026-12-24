@@ -2,7 +2,7 @@ import NextLink, { type LinkProps } from "next/link";
 import {
   Link as BaseLink,
   type LinkProps as BaseLinkProps,
-} from "@/components";
+} from "@/components/link";
 
 export type NextLinkProps = Omit<BaseLinkProps, "as"> &
   Omit<LinkProps, keyof BaseLinkProps | "as">;

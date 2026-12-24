@@ -2,7 +2,7 @@ import NextImage, { type ImageProps, type StaticImageData } from "next/image";
 import {
   Image as BaseImage,
   type ImageProps as BaseImageProps,
-} from "@/components";
+} from "@/components/image";
 import { cn, isExternalLink } from "@/lib";
 
 export type NextImageProps = Omit<BaseImageProps, "as" | "src"> &

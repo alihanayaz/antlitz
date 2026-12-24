@@ -1,6 +1,6 @@
 import { act } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Avatar, Image } from "@/components";
+import { Avatar, Image } from "@/index";
 import { Image as NextImage } from "@/next";
 import { mount, render } from "./helpers";
 

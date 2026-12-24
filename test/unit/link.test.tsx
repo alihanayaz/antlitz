@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { describe, expect, it } from "vitest";
-import { Link } from "@/components";
+import { Link } from "@/index";
 import { render } from "./helpers";
 
 function Routed(props: ComponentProps<"a">) {

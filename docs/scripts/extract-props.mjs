@@ -1,9 +1,8 @@
 import ts from "typescript";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join, relative } from "node:path";
 
-const docsDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const docsDir = join(import.meta.dirname, "..");
 const pkgDir = join(docsDir, "..");
 const componentsDir = join(pkgDir, "src", "components");
 const probePath = join(componentsDir, "__props_probe.ts");
@@ -17,12 +16,14 @@ const parsed = ts.parseJsonConfigFileContent(
 
 const sharedVariants = readFileSync(join(componentsDir, "variants.ts"), "utf8");
 
+const barrels = ["components/index.ts", "index.ts"]
+  .map((file) => readFileSync(join(pkgDir, "src", file), "utf8"))
+  .join("\n");
+
 const publicModules = new Set(
-  [
-    ...readFileSync(join(componentsDir, "index.ts"), "utf8").matchAll(
-      /export \* from "\.\/([\w-]+)"/g,
-    ),
-  ].map((match) => match[1]),
+  [...barrels.matchAll(/export \* from "(?:\.|@\/components)\/([\w-]+)"/g)].map(
+    (match) => match[1],
+  ),
 );
 
 const exported = parsed.fileNames
