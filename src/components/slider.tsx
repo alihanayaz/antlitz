@@ -17,9 +17,9 @@ const sliderVariants = cva(
   {
     variants: {
       size: {
-        sm: "[&::-webkit-slider-runnable-track]:h-1 [&::-moz-range-track]:h-1 [&::-webkit-slider-thumb]:size-3.5 [&::-moz-range-thumb]:size-3.5 [&::-webkit-slider-thumb]:-mt-[5px]",
-        md: "[&::-webkit-slider-runnable-track]:h-1.5 [&::-moz-range-track]:h-1.5 [&::-webkit-slider-thumb]:size-4 [&::-moz-range-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-[5px]",
-        lg: "[&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-track]:h-2 [&::-webkit-slider-thumb]:size-5 [&::-moz-range-thumb]:size-5 [&::-webkit-slider-thumb]:-mt-[6px]",
+        sm: "h-3.5 [&::-webkit-slider-runnable-track]:h-1 [&::-moz-range-track]:h-1 [&::-webkit-slider-thumb]:size-3.5 [&::-moz-range-thumb]:size-3.5 [&::-webkit-slider-thumb]:-mt-[5px]",
+        md: "h-4 [&::-webkit-slider-runnable-track]:h-1.5 [&::-moz-range-track]:h-1.5 [&::-webkit-slider-thumb]:size-4 [&::-moz-range-thumb]:size-4 [&::-webkit-slider-thumb]:-mt-[5px]",
+        lg: "h-5 [&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-track]:h-2 [&::-webkit-slider-thumb]:size-5 [&::-moz-range-thumb]:size-5 [&::-webkit-slider-thumb]:-mt-[6px]",
       },
       radius: {
         none: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-none [&::-moz-range-track,&::-moz-range-thumb]:rounded-none",

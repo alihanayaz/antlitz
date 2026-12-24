@@ -448,6 +448,18 @@ test("a skip link appears on focus and moves Tab into the main content", async (
   ).toBe(true);
 });
 
+test("a slider is as tall as its thumb", async ({ page }) => {
+  await page.goto("/components/slider");
+
+  const heights = await page
+    .locator(".not-typeset")
+    .filter({ hasText: "export function Sizes()" })
+    .locator("input")
+    .evaluateAll((sliders) => sliders.map((slider) => slider.clientHeight));
+
+  expect(heights).toEqual([14, 16, 20]);
+});
+
 test.describe("in a right-to-left page", () => {
   const setDirection = (page: import("@playwright/test").Page, dir: string) =>
     page.evaluate((value) => {
