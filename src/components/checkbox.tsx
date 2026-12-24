@@ -1,8 +1,7 @@
-"use client";
-
-import * as React from "react";
+import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn, setRef } from "@/lib";
+import { cn } from "@/lib";
+import { CheckboxElement } from "./checkbox-client";
 import { Icon } from "./icon";
 import { toggleBase, toggleWrapper, type ToggleInputProps } from "./toggle";
 import { radius } from "./variants";
@@ -56,23 +55,13 @@ export function Checkbox({
   size,
   radius,
   indeterminate = false,
-  ref,
   className,
   ...props
 }: CheckboxProps) {
-  const assignRef = React.useCallback(
-    (node: HTMLInputElement | null) => {
-      if (node) node.indeterminate = indeterminate;
-      setRef(ref, node);
-    },
-    [ref, indeterminate],
-  );
-
   return (
     <span className={toggleWrapper}>
-      <input
-        ref={assignRef}
-        type="checkbox"
+      <CheckboxElement
+        indeterminate={indeterminate}
         className={cn(checkboxVariants({ size, radius }), className)}
         {...props}
       />

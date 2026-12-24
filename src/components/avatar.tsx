@@ -1,8 +1,7 @@
-"use client";
-
-import * as React from "react";
+import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
+import { AvatarImage } from "./avatar-client";
 import { Icon } from "./icon";
 import { radius } from "./variants";
 
@@ -51,16 +50,6 @@ export function Avatar({
   className,
   ...props
 }: AvatarProps) {
-  const [failedSrc, setFailedSrc] = React.useState<string>();
-  const showImage = Boolean(src?.trim()) && src !== failedSrc;
-
-  const checkImage = React.useCallback(
-    (node: HTMLImageElement | null) => {
-      if (node?.complete) node.decode().catch(() => setFailedSrc(src));
-    },
-    [src],
-  );
-
   return (
     <span
       ref={ref}
@@ -78,17 +67,7 @@ export function Avatar({
           </Icon>
         )}
       </span>
-      {showImage && (
-        <img
-          ref={checkImage}
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          className="absolute inset-0 size-full object-cover"
-          onError={() => setFailedSrc(src)}
-        />
-      )}
+      {src?.trim() ? <AvatarImage src={src} /> : null}
     </span>
   );
 }
