@@ -42,14 +42,6 @@ export function Sizes() {
   ));
 }
 
-export function Radius() {
-  return RADII.map((radius) => (
-    <Avatar key={radius} radius={radius} src={PHOTO} alt={radius}>
-      AL
-    </Avatar>
-  ));
-}
-
 export function Toolbar() {
   return (
     <div className="flex items-center gap-2">
@@ -64,6 +56,14 @@ export function Toolbar() {
       </Avatar>
     </div>
   );
+}
+
+export function Radius() {
+  return RADII.map((radius) => (
+    <Avatar key={radius} radius={radius} src={PHOTO} alt={radius}>
+      AL
+    </Avatar>
+  ));
 }
 
 export function Group() {

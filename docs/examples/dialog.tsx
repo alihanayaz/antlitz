@@ -143,27 +143,6 @@ export function Sizes() {
   ));
 }
 
-export function Radius() {
-  return RADII.map((radius) => (
-    <div key={radius}>
-      <Button
-        variant="outline"
-        radius={radius}
-        command="show-modal"
-        commandFor={`dialog-radius-${radius}`}
-      >
-        {radius}
-      </Button>
-      <Dialog
-        id={`dialog-radius-${radius}`}
-        radius={radius}
-        closedby="any"
-        title={`Radius ${radius}`}
-      />
-    </div>
-  ));
-}
-
 export function Sides() {
   return SIDES.map((side) => (
     <div key={side}>
@@ -185,6 +164,27 @@ export function Sides() {
             Done
           </Button>
         }
+      />
+    </div>
+  ));
+}
+
+export function Radius() {
+  return RADII.map((radius) => (
+    <div key={radius}>
+      <Button
+        variant="outline"
+        radius={radius}
+        command="show-modal"
+        commandFor={`dialog-radius-${radius}`}
+      >
+        {radius}
+      </Button>
+      <Dialog
+        id={`dialog-radius-${radius}`}
+        radius={radius}
+        closedby="any"
+        title={`Radius ${radius}`}
       />
     </div>
   ));

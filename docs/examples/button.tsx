@@ -163,6 +163,21 @@ export function Groups() {
   );
 }
 
+export function Commands() {
+  return (
+    <>
+      <Button
+        variant="outline"
+        command="toggle-popover"
+        commandFor="button-command"
+      >
+        Toggle
+      </Button>
+      <Popover id="button-command">Opened by an invoker command.</Popover>
+    </>
+  );
+}
+
 export function Composition() {
   return (
     <>
@@ -176,21 +191,6 @@ export function Composition() {
           External
         </Link>
       </Button>
-    </>
-  );
-}
-
-export function Commands() {
-  return (
-    <>
-      <Button
-        variant="outline"
-        command="toggle-popover"
-        commandFor="button-command"
-      >
-        Toggle
-      </Button>
-      <Popover id="button-command">Opened by an invoker command.</Popover>
     </>
   );
 }

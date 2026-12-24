@@ -23,6 +23,15 @@ export function Sizes() {
   ));
 }
 
+export function InText() {
+  return (
+    <Text size="lg">
+      Run <Code>pnpm add antlitz</Code> and it picks up the surrounding type
+      scale.
+    </Text>
+  );
+}
+
 export function Radius() {
   return RADII.map((radius) => (
     <Code key={radius} radius={radius}>
@@ -37,13 +46,4 @@ export function Tones() {
       {tone}
     </Code>
   ));
-}
-
-export function InText() {
-  return (
-    <Text size="lg">
-      Run <Code>pnpm add antlitz</Code> and it picks up the surrounding type
-      scale.
-    </Text>
-  );
 }
