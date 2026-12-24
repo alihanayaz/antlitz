@@ -4,7 +4,7 @@ export const metadata = { title: "Disclosure" };
 
 A section that expands and collapses. Renders a native `details` and `summary`,
 so the toggle, the keyboard handling and the open state all come from the
-platform — there is no JavaScript in this component at all.
+platform.
 
 ```tsx
 import { Disclosure } from "antlitz";
@@ -22,11 +22,9 @@ attribute.
 
 <Preview file="disclosure" name="Basic" layout="col" />
 
-The content grows and fades in as it opens and shrinks as it closes, with CSS
-alone: `::details-content` transitions its height, which `interpolate-size`
-lets reach `auto`. Browsers without `interpolate-size`, such as Firefox today,
-only fade it. Nothing moves, the chevron included, when the reader asks for
-reduced motion.
+The content grows and fades in as it opens and shrinks as it closes. Browsers
+without `interpolate-size`, such as Firefox today, only fade it. Nothing moves,
+the chevron included, when the reader asks for reduced motion.
 
 The opening is animated only when the reader opens the disclosure with the
 pointer or the keyboard. A link to something inside, a find-in-page match or

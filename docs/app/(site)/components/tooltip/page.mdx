@@ -73,13 +73,3 @@ positioning; a browser without it opens the tooltip centred in the viewport.
 ## Radius
 
 <Preview file="tooltip" name="Radius" />
-
-## Why there is script
-
-HTML can already open a popover on hover and focus with no script at all: an
-`interestfor` attribute on the trigger. In December 2026 only Chromium
-supports it, and stable Safari does not support `popover="hint"` either, so
-Tooltip opens and closes the popover itself, in a few lines that run the same
-way in every engine. Where `hint` is missing, the browser treats the popover
-as `manual`, and Tooltip's own Escape handling keeps it dismissible. When
-`interestfor` reaches every engine, the script can go.

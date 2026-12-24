@@ -41,6 +41,8 @@ is in the HTML from the server, and switching tabs never remounts it.
 Tabs that don't fit on one line continue on the next, so none of them is
 hidden on a phone.
 
+For a row of links to separate pages, use [Nav](/components/nav).
+
 ## Soft
 
 <Preview file="tabs" name="Soft" />
@@ -72,10 +74,3 @@ A disabled trigger cannot be clicked, and the arrow keys pass over it.
 
 `radius` rounds the soft track and its tabs; the underline variant stays
 square.
-
-## Why there is script
-
-There is no native element for tabs. Choosing a tab, moving between them with
-the arrow keys, and keeping one in the Tab order all need state, so Tabs is a
-client component. A row of links to separate pages needs none of it; use
-[Nav](/components/nav) instead.

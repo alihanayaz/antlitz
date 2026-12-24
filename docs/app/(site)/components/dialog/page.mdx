@@ -42,10 +42,9 @@ tabbed into while it is open.
 dialog's `returnValue`, so a script listening for `close` can tell Delete from
 Cancel.
 
-The dialog and its backdrop fade in when it opens and out when it closes.
-That is CSS alone (`@starting-style` and discrete transitions), and it is off
-when the reader asks for reduced motion. Browsers that cannot keep a closing
-dialog in the top layer skip the fade out.
+The dialog and its backdrop fade in and out, unless the reader asks for reduced
+motion. Browsers that cannot keep a closing dialog in the top layer skip the
+fade out.
 
 ## Forms
 

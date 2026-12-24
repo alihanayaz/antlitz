@@ -4,7 +4,7 @@ export const metadata = { title: "Popover" };
 
 Content that floats over the page, anchored to the button that opens it.
 Renders a native `popover`, so opening, closing, Escape and clicking away all
-come from the platform — there is no JavaScript in this component.
+come from the platform.
 
 ```tsx
 import { Popover } from "antlitz";
@@ -37,9 +37,8 @@ written by hand, and Tab moves from the trigger into the open popover, so it
 can be reached from the keyboard however far apart the two sit in the
 markup.
 
-It fades in and out like `Dialog`, with CSS alone and only when the reader
-has not asked for reduced motion. `Menu` and `Tooltip` are built on it, so they
-fade the same way.
+It fades in and out like `Dialog`, unless the reader asks for reduced motion.
+`Menu` and `Tooltip` are built on it, so they fade the same way.
 
 ## Placement
 
@@ -87,9 +86,9 @@ A button inside the popover with `popoverTargetAction="hide"` closes it, so a
 panel can carry its own Done or Cancel without any state.
 
 Popover is not a menu. `role="menu"` promises arrow-key navigation between
-items, which takes script; a popover of plain buttons and links is reached
-with Tab and needs no role. For a list of commands, use `Menu`, which adds
-the role and the arrow keys on top of a popover.
+items; a popover of plain buttons and links is reached with Tab and needs no
+role. For a list of commands, use `Menu`, which adds the role and the arrow
+keys on top of a popover.
 
 ## Manual
 
