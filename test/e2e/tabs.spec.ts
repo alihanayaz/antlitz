@@ -1,10 +1,17 @@
-import { expect, near, rect, test, withoutScripts } from "./fixtures";
+import {
+  expect,
+  near,
+  rect,
+  test,
+  withoutScripts,
+  type Page,
+} from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/tabs");
 });
 
-const settings = (page: import("@playwright/test").Page) =>
+const settings = (page: Page) =>
   page.getByRole("tablist", { name: "Settings" });
 
 test("links each tab to the panel it shows", async ({ page }) => {

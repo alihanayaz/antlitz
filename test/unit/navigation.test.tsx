@@ -30,36 +30,6 @@ describe.each([
   });
 });
 
-describe("Pagination", () => {
-  it("wraps each child in a list item and skips empty ones", () => {
-    const page: number = 1;
-    const container = render(
-      <Pagination>
-        {page > 1 && <a href="?page=0">Previous</a>}
-        <a href="?page=1" aria-current="page">
-          1
-        </a>
-        {null}
-        <a href="?page=2">2</a>
-      </Pagination>,
-    );
-
-    const items = container.querySelectorAll("li");
-    expect(items).toHaveLength(2);
-    expect([...items].every((item) => item.children.length === 1)).toBe(true);
-  });
-
-  it("labels the navigation landmark", () => {
-    const nav = render(
-      <Pagination label="Results pages">
-        <a href="?page=1">1</a>
-      </Pagination>,
-    ).querySelector("nav");
-
-    expect(nav?.getAttribute("aria-label")).toBe("Results pages");
-  });
-});
-
 describe("Breadcrumb", () => {
   it("marks the last crumb as the current page", () => {
     const container = render(
@@ -141,6 +111,36 @@ describe("NavLink", () => {
   it("marks the section of a page, unless it has to be exact", () => {
     expect(current("/blog/first-post", "/blog")).toBe("true");
     expect(current("/blog/first-post", "/blog", true)).toBeNull();
+  });
+});
+
+describe("Pagination", () => {
+  it("wraps each child in a list item and skips empty ones", () => {
+    const page: number = 1;
+    const container = render(
+      <Pagination>
+        {page > 1 && <a href="?page=0">Previous</a>}
+        <a href="?page=1" aria-current="page">
+          1
+        </a>
+        {null}
+        <a href="?page=2">2</a>
+      </Pagination>,
+    );
+
+    const items = container.querySelectorAll("li");
+    expect(items).toHaveLength(2);
+    expect([...items].every((item) => item.children.length === 1)).toBe(true);
+  });
+
+  it("labels the navigation landmark", () => {
+    const nav = render(
+      <Pagination label="Results pages">
+        <a href="?page=1">1</a>
+      </Pagination>,
+    ).querySelector("nav");
+
+    expect(nav?.getAttribute("aria-label")).toBe("Results pages");
   });
 });
 

@@ -1,16 +1,16 @@
-import { expect, near, rect, test } from "./fixtures";
+import { expect, near, rect, test, type Locator, type Page } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/tooltip");
 });
 
-const basic = (page: import("@playwright/test").Page) => {
+const basic = (page: Page) => {
   const trigger = page.getByRole("button", { name: "Copy link" }).first();
   const tooltip = page.locator('[popover="hint"]', { hasText: "Copy link" });
   return { trigger, tooltip };
 };
 
-const deliversMouseMoves = async (page: import("@playwright/test").Page) => {
+const deliversMouseMoves = async (page: Page) => {
   await page.evaluate(() => {
     const state = window as unknown as { moved?: boolean };
     state.moved = false;
@@ -23,11 +23,7 @@ const deliversMouseMoves = async (page: import("@playwright/test").Page) => {
   );
 };
 
-const hoverOpen = async (
-  page: import("@playwright/test").Page,
-  trigger: import("@playwright/test").Locator,
-  tooltip: import("@playwright/test").Locator,
-) => {
+const hoverOpen = async (page: Page, trigger: Locator, tooltip: Locator) => {
   await expect(async () => {
     await page.mouse.move(5, 5);
     await trigger.hover();

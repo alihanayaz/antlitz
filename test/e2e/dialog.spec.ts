@@ -1,22 +1,37 @@
-import { emulateOlderBrowser, expect, test, withoutScripts } from "./fixtures";
+import {
+  emulateOlderBrowser,
+  expect,
+  test,
+  withoutScripts,
+  type Locator,
+  type Page,
+} from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/dialog");
 });
 
-const opener = '[commandfor="dialog-basic"][command="show-modal"]';
+const opener = (page: Page, id = "dialog-basic") =>
+  page.locator(`[commandfor="${id}"][command="show-modal"]`);
+
+const isModal = (dialog: Locator) =>
+  dialog.evaluate((element) => element.matches(":modal"));
+
+const returnValue = (dialog: Locator) =>
+  dialog.evaluate((element: HTMLDialogElement) => element.returnValue);
+
+const pageOverflow = (page: Page) =>
+  page.evaluate(() => getComputedStyle(document.documentElement).overflow);
 
 test("opens as a named, described modal and moves focus in", async ({
   page,
 }) => {
   const dialog = page.locator("#dialog-basic");
 
-  await page.locator(opener).click();
+  await opener(page).click();
 
   await expect(dialog).toBeVisible();
-  expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(
-    true,
-  );
+  expect(await isModal(dialog)).toBe(true);
   await expect(dialog).toHaveRole("dialog");
   await expect(dialog).toHaveAccessibleName("Delete this project?");
   await expect(dialog).toHaveAccessibleDescription(/cannot be undone/);
@@ -30,28 +45,20 @@ test("opens as a named, described modal and moves focus in", async ({
 test("draws the overlay token behind it and holds the page still", async ({
   page,
 }) => {
-  await page.locator(opener).click();
+  await opener(page).click();
 
   const backdrop = await page
     .locator("#dialog-basic")
     .evaluate((element) => getComputedStyle(element, "::backdrop").background);
   expect(backdrop).toMatch(/0\.4\)/);
-  expect(
-    await page.evaluate(
-      () => getComputedStyle(document.documentElement).overflow,
-    ),
-  ).toBe("hidden");
+  expect(await pageOverflow(page)).toBe("hidden");
 
   await page.keyboard.press("Escape");
-  expect(
-    await page.evaluate(
-      () => getComputedStyle(document.documentElement).overflow,
-    ),
-  ).not.toBe("hidden");
+  expect(await pageOverflow(page)).not.toBe("hidden");
 });
 
 test("closes on Escape and returns focus to its trigger", async ({ page }) => {
-  const trigger = page.locator(opener);
+  const trigger = opener(page);
 
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -65,15 +72,11 @@ test("closes on Escape and returns focus to its trigger", async ({ page }) => {
 test("closes with the close command's value", async ({ page }) => {
   const dialog = page.locator("#dialog-basic");
 
-  await page.locator(opener).click();
+  await opener(page).click();
   await dialog.locator('[value="delete"]').click();
 
   await expect(dialog).toBeHidden();
-  expect(
-    await dialog.evaluate(
-      (element) => (element as HTMLDialogElement).returnValue,
-    ),
-  ).toBe("delete");
+  expect(await returnValue(dialog)).toBe("delete");
 });
 
 test("follows state, and keeps it up to date when it closes by itself", async ({
@@ -91,9 +94,7 @@ test("follows state, and keeps it up to date when it closes by itself", async ({
 
   await open();
   await expect(dialog).toBeVisible();
-  expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(
-    true,
-  );
+  expect(await isModal(dialog)).toBe(true);
 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
@@ -110,9 +111,7 @@ test("submits a method=dialog form only once it is valid", async ({ page }) => {
   const name = dialog.locator('input[name="name"]');
   const save = page.locator('[form="dialog-form-fields"]');
 
-  await page
-    .locator('[commandfor="dialog-form"][command="show-modal"]')
-    .click();
+  await opener(page, "dialog-form").click();
   await name.fill("");
   await save.click();
   await expect(dialog).toBeVisible();
@@ -120,11 +119,7 @@ test("submits a method=dialog form only once it is valid", async ({ page }) => {
   await name.fill("Renamed");
   await save.click();
   await expect(dialog).toBeHidden();
-  expect(
-    await dialog.evaluate(
-      (element) => (element as HTMLDialogElement).returnValue,
-    ),
-  ).toBe("save");
+  expect(await returnValue(dialog)).toBe("save");
 });
 
 test("closes on a backdrop click only when closedby is any", async ({
@@ -133,23 +128,19 @@ test("closes on a backdrop click only when closedby is any", async ({
   const dismissible = page.locator("#dialog-dismiss");
   const strict = page.locator("#dialog-basic");
 
-  await page
-    .locator('[commandfor="dialog-dismiss"][command="show-modal"]')
-    .click();
+  await opener(page, "dialog-dismiss").click();
   await expect(dismissible).toBeVisible();
   await page.mouse.click(5, 5);
   await expect(dismissible).toBeHidden();
 
-  await page.locator(opener).click();
+  await opener(page).click();
   await page.mouse.click(5, 5);
   await expect(strict).toBeVisible();
 });
 
 test("keeps a 16px margin on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page
-    .locator('[commandfor="dialog-form"][command="show-modal"]')
-    .click();
+  await opener(page, "dialog-form").click();
 
   const box = await page.locator("#dialog-form").boundingBox();
   expect(Math.round(box!.x)).toBe(16);
@@ -164,21 +155,15 @@ for (const [reducedMotion, title] of [
     await page.emulateMedia({ reducedMotion });
     await withoutScripts(page);
 
-    const start = await page
-      .locator("#dialog-basic")
-      .evaluate((dialog: HTMLDialogElement) => {
-        dialog.showModal();
-        return getComputedStyle(dialog).opacity;
-      });
+    const dialog = page.locator("#dialog-basic");
+
+    const start = await dialog.evaluate((element: HTMLDialogElement) => {
+      element.showModal();
+      return getComputedStyle(element).opacity;
+    });
 
     expect(start).toBe(reducedMotion === "reduce" ? "1" : "0");
-    await expect
-      .poll(() =>
-        page
-          .locator("#dialog-basic")
-          .evaluate((dialog) => getComputedStyle(dialog).opacity),
-      )
-      .toBe("1");
+    await expect(dialog).toHaveCSS("opacity", "1");
   });
 }
 
@@ -227,20 +212,14 @@ test.describe("without invoker commands and closedby", () => {
     const dialog = page.locator("#dialog-basic");
 
     await expect(async () => {
-      await page.locator(opener).click();
+      await opener(page).click();
       await expect(dialog).toBeVisible({ timeout: 1000 });
     }).toPass();
-    expect(await dialog.evaluate((element) => element.matches(":modal"))).toBe(
-      true,
-    );
+    expect(await isModal(dialog)).toBe(true);
 
     await dialog.locator('[value="delete"]').click();
     await expect(dialog).toBeHidden();
-    expect(
-      await dialog.evaluate(
-        (element) => (element as HTMLDialogElement).returnValue,
-      ),
-    ).toBe("delete");
+    expect(await returnValue(dialog)).toBe("delete");
   });
 
   test("closes on a click that starts and ends on the backdrop", async ({
@@ -254,9 +233,7 @@ test.describe("without invoker commands and closedby", () => {
     }));
 
     await expect(async () => {
-      await page
-        .locator('[commandfor="dialog-dismiss"][command="show-modal"]')
-        .click();
+      await opener(page, "dialog-dismiss").click();
       await expect(dismissible).toBeVisible({ timeout: 1000 });
     }).toPass();
     await page.mouse.move(x, y);
@@ -267,7 +244,7 @@ test.describe("without invoker commands and closedby", () => {
     await page.mouse.click(5, 5);
     await expect(dismissible).toBeHidden();
 
-    await page.locator(opener).click();
+    await opener(page).click();
     await page.mouse.click(5, 5);
     await expect(strict).toBeVisible();
   });

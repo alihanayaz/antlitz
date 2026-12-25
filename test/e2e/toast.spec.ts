@@ -1,17 +1,13 @@
-import { expect, test } from "./fixtures";
+import { expect, test, type Page } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/toast");
 });
 
-const region = (page: import("@playwright/test").Page) =>
+const region = (page: Page) =>
   page.getByRole("region", { name: "Notifications" });
 
-const showToast = async (
-  page: import("@playwright/test").Page,
-  button: string,
-  text: string,
-) => {
+const showToast = async (page: Page, button: string, text: string) => {
   await expect(async () => {
     await page.getByRole("button", { name: button, exact: true }).click();
     await expect(region(page).getByText(text)).toBeVisible({ timeout: 1000 });

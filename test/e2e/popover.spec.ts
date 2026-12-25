@@ -1,13 +1,23 @@
-import { expect, near, rect, test, withoutScripts } from "./fixtures";
+import {
+  expect,
+  near,
+  rect,
+  test,
+  withoutScripts,
+  type Page,
+} from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/popover");
 });
 
+const triggerOf = (page: Page, id: string) =>
+  page.locator(`[popovertarget="${id}"]:not([popovertargetaction])`);
+
 test("opens below its trigger and closes on Escape or a click away", async ({
   page,
 }) => {
-  const trigger = page.locator('[popovertarget="popover-basic"]');
+  const trigger = triggerOf(page, "popover-basic");
   const popover = page.locator("#popover-basic");
 
   await expect(popover).toBeHidden();
@@ -34,7 +44,7 @@ test("reports the trigger as expanded while open", async ({
 }) => {
   test.skip(browserName !== "chromium", "Reads Chromium's accessibility tree");
 
-  const trigger = page.locator('[popovertarget="popover-basic"]');
+  const trigger = triggerOf(page, "popover-basic");
   const session = await page.context().newCDPSession(page);
 
   const expanded = async () => {
@@ -59,7 +69,7 @@ test("reports the trigger as expanded while open", async ({
 
 for (const side of ["start", "end", "top", "bottom"] as const) {
   test(`opens on the ${side} side`, async ({ page }) => {
-    const trigger = page.locator(`[popovertarget="popover-side-${side}"]`);
+    const trigger = triggerOf(page, `popover-side-${side}`);
     const popover = page.locator(`#popover-side-${side}`);
 
     await trigger.click();
@@ -76,7 +86,7 @@ for (const side of ["start", "end", "top", "bottom"] as const) {
 
 for (const align of ["start", "center", "end"] as const) {
   test(`aligns to the ${align} of its trigger`, async ({ page }) => {
-    const trigger = page.locator(`[popovertarget="popover-align-${align}"]`);
+    const trigger = triggerOf(page, `popover-align-${align}`);
     const popover = page.locator(`#popover-align-${align}`);
 
     await trigger.click();
@@ -93,7 +103,7 @@ for (const align of ["start", "center", "end"] as const) {
 
 test("flips to the other side when there is no room", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  const trigger = page.locator('[popovertarget="popover-basic"]');
+  const trigger = triggerOf(page, "popover-basic");
 
   await trigger.evaluate((element) => {
     element.style.position = "fixed";
@@ -111,9 +121,7 @@ test("lets Tab move from the trigger into the open popover", async ({
   page,
   browserName,
 }) => {
-  const trigger = page.locator(
-    '[popovertarget="popover-filters"]:not([popovertargetaction])',
-  );
+  const trigger = triggerOf(page, "popover-filters");
 
   await trigger.click();
   await trigger.focus();
@@ -125,9 +133,7 @@ test("lets Tab move from the trigger into the open popover", async ({
 test("closes from a hide button inside it", async ({ page }) => {
   const popover = page.locator("#popover-filters");
 
-  await page
-    .locator('[popovertarget="popover-filters"]:not([popovertargetaction])')
-    .click();
+  await triggerOf(page, "popover-filters").click();
   await popover.locator('[popovertargetaction="hide"]').click();
 
   await expect(popover).toBeHidden();
@@ -159,20 +165,14 @@ for (const [reducedMotion, title] of [
     await page.emulateMedia({ reducedMotion });
     await withoutScripts(page);
 
-    const start = await page
-      .locator("#popover-basic")
-      .evaluate((popover: HTMLElement) => {
-        popover.showPopover();
-        return getComputedStyle(popover).opacity;
-      });
+    const popover = page.locator("#popover-basic");
+
+    const start = await popover.evaluate((element: HTMLElement) => {
+      element.showPopover();
+      return getComputedStyle(element).opacity;
+    });
 
     expect(start).toBe(reducedMotion === "reduce" ? "1" : "0");
-    await expect
-      .poll(() =>
-        page
-          .locator("#popover-basic")
-          .evaluate((popover) => getComputedStyle(popover).opacity),
-      )
-      .toBe("1");
+    await expect(popover).toHaveCSS("opacity", "1");
   });
 }

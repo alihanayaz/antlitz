@@ -5,12 +5,22 @@ import {
   Field,
   Fieldset,
   Input,
-  Progress,
   SegmentedControl,
   SegmentedControlItem,
   Select,
 } from "@/components";
 import { mount, render } from "./helpers";
+
+describe("Checkbox", () => {
+  it("sets the indeterminate DOM property", async () => {
+    const { container, unmount } = await mount(
+      <Checkbox indeterminate aria-label="All" />,
+    );
+
+    expect(container.querySelector("input")?.indeterminate).toBe(true);
+    await unmount();
+  });
+});
 
 describe("Field", () => {
   it("lets the control's own id win over controlId", () => {
@@ -127,64 +137,6 @@ describe("Input", () => {
   });
 });
 
-describe("Select", () => {
-  it("draws a chevron only for a single select", () => {
-    const single = render(
-      <Select>
-        <option>One</option>
-      </Select>,
-    );
-    const multiple = render(
-      <Select multiple>
-        <option>One</option>
-      </Select>,
-    );
-
-    expect(single.querySelector("svg")?.getAttribute("aria-hidden")).toBe(
-      "true",
-    );
-    expect(multiple.querySelector("svg")).toBeNull();
-  });
-});
-
-describe("Checkbox", () => {
-  it("sets the indeterminate DOM property", async () => {
-    const { container, unmount } = await mount(
-      <Checkbox indeterminate aria-label="All" />,
-    );
-
-    expect(container.querySelector("input")?.indeterminate).toBe(true);
-    await unmount();
-  });
-});
-
-describe("Progress", () => {
-  const read = (value: number, max?: number) => {
-    const bar = render(<Progress value={value} max={max} />).querySelector(
-      '[role="progressbar"]',
-    ) as HTMLElement;
-    return {
-      now: bar.getAttribute("aria-valuenow"),
-      max: bar.getAttribute("aria-valuemax"),
-      width: (bar.firstElementChild as HTMLElement).style.inlineSize,
-    };
-  };
-
-  it("fills in proportion to max", () => {
-    expect(read(3, 8)).toEqual({ now: "3", max: "8", width: "37.5%" });
-  });
-  it("clamps values outside the range", () => {
-    expect(read(150)).toEqual({ now: "100", max: "100", width: "100%" });
-    expect(read(-5)).toEqual({ now: "0", max: "100", width: "0%" });
-  });
-
-  it("renders an empty bar for NaN or a range with no room", () => {
-    expect(read(Number.NaN).width).toBe("0%");
-    expect(read(5, 0)).toEqual({ now: "0", max: "0", width: "0%" });
-    expect(read(5, -10)).toEqual({ now: "0", max: "0", width: "0%" });
-  });
-});
-
 describe("SegmentedControlItem", () => {
   it("gives its props and ref to the radio and its class to the label", async () => {
     let radio: HTMLInputElement | null = null;
@@ -215,5 +167,25 @@ describe("SegmentedControlItem", () => {
     expect(input?.closest("label")?.classList.contains("custom")).toBe(true);
     expect(input?.classList.contains("custom")).toBe(false);
     await unmount();
+  });
+});
+
+describe("Select", () => {
+  it("draws a chevron only for a single select", () => {
+    const single = render(
+      <Select>
+        <option>One</option>
+      </Select>,
+    );
+    const multiple = render(
+      <Select multiple>
+        <option>One</option>
+      </Select>,
+    );
+
+    expect(single.querySelector("svg")?.getAttribute("aria-hidden")).toBe(
+      "true",
+    );
+    expect(multiple.querySelector("svg")).toBeNull();
   });
 });

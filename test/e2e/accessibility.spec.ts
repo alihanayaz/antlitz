@@ -1,6 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { readdirSync } from "node:fs";
-
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "./fixtures";
 
 const routes = readdirSync("docs/app", { recursive: true, encoding: "utf8" })

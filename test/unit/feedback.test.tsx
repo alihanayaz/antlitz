@@ -5,10 +5,37 @@ import {
   Button,
   CopyButton,
   Icon,
+  Progress,
   Separator,
   Spinner,
 } from "@/components";
 import { mount, render } from "./helpers";
+
+describe("Alert", () => {
+  it("has no role until it is asked to be a live region", () => {
+    const quiet = render(<Alert>Saved</Alert>).firstElementChild!;
+    const polite = render(
+      <Alert live="polite">Saved</Alert>,
+    ).firstElementChild!;
+    const assertive = render(
+      <Alert live="assertive">Failed</Alert>,
+    ).firstElementChild!;
+
+    expect(quiet.hasAttribute("role")).toBe(false);
+    expect(polite.getAttribute("role")).toBe("status");
+    expect(assertive.getAttribute("role")).toBe("alert");
+  });
+
+  it("lets an explicit role win over live", () => {
+    const alert = render(
+      <Alert live="assertive" role="note">
+        Note
+      </Alert>,
+    ).firstElementChild!;
+
+    expect(alert.getAttribute("role")).toBe("note");
+  });
+});
 
 describe("Button", () => {
   it("defaults to a non-submitting button", () => {
@@ -104,32 +131,6 @@ describe("CopyButton", () => {
   });
 });
 
-describe("Alert", () => {
-  it("has no role until it is asked to be a live region", () => {
-    const quiet = render(<Alert>Saved</Alert>).firstElementChild!;
-    const polite = render(
-      <Alert live="polite">Saved</Alert>,
-    ).firstElementChild!;
-    const assertive = render(
-      <Alert live="assertive">Failed</Alert>,
-    ).firstElementChild!;
-
-    expect(quiet.hasAttribute("role")).toBe(false);
-    expect(polite.getAttribute("role")).toBe("status");
-    expect(assertive.getAttribute("role")).toBe("alert");
-  });
-
-  it("lets an explicit role win over live", () => {
-    const alert = render(
-      <Alert live="assertive" role="note">
-        Note
-      </Alert>,
-    ).firstElementChild!;
-
-    expect(alert.getAttribute("role")).toBe("note");
-  });
-});
-
 describe("Icon", () => {
   it("is hidden from assistive technology unless labelled", () => {
     const decorative = render(<Icon />).querySelector("svg")!;
@@ -139,12 +140,33 @@ describe("Icon", () => {
     expect(labelled.getAttribute("role")).toBe("img");
     expect(labelled.hasAttribute("aria-hidden")).toBe(false);
   });
+});
 
-  it("names a spinner as a status", () => {
-    const spinner = render(<Spinner />).querySelector("svg")!;
+describe("Progress", () => {
+  const read = (value: number, max?: number) => {
+    const bar = render(<Progress value={value} max={max} />).querySelector(
+      '[role="progressbar"]',
+    ) as HTMLElement;
+    return {
+      now: bar.getAttribute("aria-valuenow"),
+      max: bar.getAttribute("aria-valuemax"),
+      width: (bar.firstElementChild as HTMLElement).style.inlineSize,
+    };
+  };
 
-    expect(spinner.getAttribute("role")).toBe("status");
-    expect(spinner.getAttribute("aria-label")).toBe("Loading");
+  it("fills in proportion to max", () => {
+    expect(read(3, 8)).toEqual({ now: "3", max: "8", width: "37.5%" });
+  });
+
+  it("clamps values outside the range", () => {
+    expect(read(150)).toEqual({ now: "100", max: "100", width: "100%" });
+    expect(read(-5)).toEqual({ now: "0", max: "100", width: "0%" });
+  });
+
+  it("renders an empty bar for NaN or a range with no room", () => {
+    expect(read(Number.NaN).width).toBe("0%");
+    expect(read(5, 0)).toEqual({ now: "0", max: "0", width: "0%" });
+    expect(read(5, -10)).toEqual({ now: "0", max: "0", width: "0%" });
   });
 });
 
@@ -158,5 +180,14 @@ describe("Separator", () => {
     expect(rule.getAttribute("role")).toBe("none");
     expect(rule.getAttribute("aria-hidden")).toBe("true");
     expect(vertical.getAttribute("aria-orientation")).toBe("vertical");
+  });
+});
+
+describe("Spinner", () => {
+  it("is a status named Loading", () => {
+    const spinner = render(<Spinner />).querySelector("svg")!;
+
+    expect(spinner.getAttribute("role")).toBe("status");
+    expect(spinner.getAttribute("aria-label")).toBe("Loading");
   });
 });

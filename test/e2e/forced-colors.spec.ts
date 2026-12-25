@@ -1,5 +1,4 @@
-import type { Page } from "@playwright/test";
-import { expect, pixel, rect, test } from "./fixtures";
+import { expect, pixel, rect, test, type Page } from "./fixtures";
 
 test.use({ forcedColors: "active" });
 

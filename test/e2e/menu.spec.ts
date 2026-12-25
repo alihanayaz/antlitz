@@ -1,10 +1,18 @@
-import { emulateOlderBrowser, expect, near, rect, test } from "./fixtures";
+import {
+  emulateOlderBrowser,
+  expect,
+  near,
+  rect,
+  test,
+  type Locator,
+  type Page,
+} from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/menu");
 });
 
-const options = (page: import("@playwright/test").Page) => {
+const options = (page: Page) => {
   const trigger = page.getByRole("button", { name: "Options" });
   const menu = page.getByRole("menu", { name: "Options" });
   const item = (name: string) => menu.getByRole("menuitem", { name });
@@ -12,9 +20,9 @@ const options = (page: import("@playwright/test").Page) => {
 };
 
 const openWithKeyboard = async (
-  page: import("@playwright/test").Page,
-  trigger: import("@playwright/test").Locator,
-  menu: import("@playwright/test").Locator,
+  page: Page,
+  trigger: Locator,
+  menu: Locator,
   key = "Enter",
 ) => {
   await expect(async () => {

@@ -33,7 +33,7 @@ export const test = base.extend<{ pageErrors: string[] }>({
   ],
 });
 
-export { expect };
+export { expect, type Locator, type Page };
 
 export async function rect(locator: Locator) {
   const box = await locator.boundingBox();
