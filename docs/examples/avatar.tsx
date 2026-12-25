@@ -73,14 +73,14 @@ export function Group() {
         radius="full"
         src={PHOTO}
         alt="Ada Lovelace"
-        className="ring-background ring-2"
+        className="ring-2 ring-background"
       >
         AL
       </Avatar>
       <Avatar
         radius="full"
         alt="Grace Hopper"
-        className="ring-background ring-2"
+        className="ring-2 ring-background"
       >
         GH
       </Avatar>
@@ -88,7 +88,7 @@ export function Group() {
         radius="full"
         variant="solid"
         alt="Three more"
-        className="ring-background ring-2"
+        className="ring-2 ring-background"
       >
         +3
       </Avatar>

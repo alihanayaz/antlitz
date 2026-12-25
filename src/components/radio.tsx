@@ -20,11 +20,11 @@ const radioVariants = cva(toggleBase, {
   },
 });
 
-const indicator = [
-  "text-primary peer-aria-invalid:text-danger peer-user-invalid:text-danger",
+const indicator = cn(
+  "text-primary peer-user-invalid:text-danger peer-aria-invalid:text-danger",
   "pointer-events-none absolute inset-0 m-auto size-[45%]",
-  "transition-opacity opacity-0 peer-checked:opacity-100",
-].join(" ");
+  "opacity-0 transition-opacity peer-checked:opacity-100",
+);
 
 export type RadioProps = ToggleInputProps &
   VariantProps<typeof radioVariants> & {

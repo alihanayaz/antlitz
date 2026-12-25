@@ -11,7 +11,7 @@ const cardVariants = cva(
       variant: {
         solid: "bg-primary text-primary-foreground",
         soft: "bg-muted",
-        outline: "border-border border",
+        outline: "border border-border",
         plain: "bg-transparent",
       },
       size: {

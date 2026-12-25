@@ -14,7 +14,7 @@ const avatarVariants = cva(
     variants: {
       variant: {
         soft: "bg-muted text-foreground-muted",
-        outline: "border-border text-foreground-muted border",
+        outline: "border border-border text-foreground-muted",
         solid: "bg-primary text-primary-foreground",
       },
       size: {

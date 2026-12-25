@@ -5,7 +5,7 @@ import { radius } from "./variants";
 
 const progressVariants = cva(
   [
-    "bg-muted w-full overflow-hidden",
+    "w-full overflow-hidden bg-muted",
     "forced-colors:outline forced-colors:-outline-offset-1",
   ],
   {

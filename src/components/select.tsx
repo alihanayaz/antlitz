@@ -4,7 +4,7 @@ import { cn } from "@/lib";
 import { Icon } from "./icon";
 import { fieldBase, radius } from "./variants";
 
-const selectVariants = cva([...fieldBase, "appearance-none"], {
+const selectVariants = cva([fieldBase, "appearance-none"], {
   variants: {
     variant: {
       outline: "border-input",
@@ -26,7 +26,7 @@ const selectVariants = cva([...fieldBase, "appearance-none"], {
 });
 
 const chevronVariants = cva(
-  "text-foreground-subtle pointer-events-none self-center",
+  "pointer-events-none self-center text-foreground-subtle",
   {
     variants: {
       size: {

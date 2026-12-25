@@ -19,7 +19,7 @@ const listVariants = cva("flex max-w-full sm:shrink-0", {
   variants: {
     variant: {
       underline: "border-border",
-      soft: "bg-muted w-fit gap-0.75 p-0.75",
+      soft: "w-fit gap-0.75 bg-muted p-0.75",
     },
     orientation: {
       horizontal: "flex-wrap",
@@ -41,7 +41,7 @@ const listVariants = cva("flex max-w-full sm:shrink-0", {
 
 const triggerVariants = cva(
   [
-    "text-foreground-muted inline-flex items-center gap-2 border-transparent text-sm font-medium whitespace-nowrap select-none",
+    "inline-flex items-center gap-2 border-transparent text-sm font-medium whitespace-nowrap text-foreground-muted select-none",
     "transition-colors",
     "hover:text-foreground aria-selected:text-foreground",
     "aria-selected:forced-color-adjust-none forced-colors:aria-selected:bg-[Highlight]! forced-colors:aria-selected:text-[HighlightText]!",
@@ -52,7 +52,7 @@ const triggerVariants = cva(
     variants: {
       variant: {
         underline: "aria-selected:border-primary",
-        soft: "aria-selected:bg-background justify-center",
+        soft: "justify-center aria-selected:bg-background",
       },
       orientation: {
         horizontal: "",

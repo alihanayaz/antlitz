@@ -7,7 +7,7 @@
     font-size: var(--typeset-size);
     line-height: var(--typeset-leading);
 
-    @apply text-foreground text-pretty;
+    @apply text-pretty text-foreground;
 
     & > :where(* + *),
     & :where(blockquote, td, th) > :where(* + *) {
@@ -63,7 +63,7 @@
     }
 
     & :where(mark) {
-      @apply bg-warning-soft text-warning-soft-foreground px-1;
+      @apply bg-warning-soft px-1 text-warning-soft-foreground;
     }
 
     & :where(ul, ol) {
@@ -96,7 +96,7 @@
     }
 
     & :where(li input[type="checkbox"]) {
-      @apply border-border relative me-2 size-4 shrink-0 appearance-none border align-middle;
+      @apply relative me-2 size-4 shrink-0 appearance-none border border-border align-middle;
 
       border-radius: min(var(--radius), 25%);
     }
@@ -106,7 +106,7 @@
     }
 
     & :where(li input[type="checkbox"]:checked)::before {
-      @apply bg-primary-foreground absolute -inset-px;
+      @apply absolute -inset-px bg-primary-foreground;
 
       content: "";
       mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")
@@ -124,7 +124,7 @@
     }
 
     & :where(blockquote) {
-      @apply border-border border-s-2;
+      @apply border-s-2 border-border;
 
       padding-inline-start: 1em;
     }
@@ -142,11 +142,11 @@
     }
 
     & :where(kbd) {
-      @apply border-border bg-muted-subtle border px-1.5 py-0.5 font-mono;
+      @apply border border-border bg-muted-subtle px-1.5 py-0.5 font-mono;
     }
 
     & :where(pre) {
-      @apply border-border bg-muted-subtle overflow-x-auto border p-4 font-mono;
+      @apply overflow-x-auto border border-border bg-muted-subtle p-4 font-mono;
     }
 
     & :where(pre code) {
@@ -180,13 +180,13 @@
     }
 
     & :where(caption) {
-      @apply text-foreground-subtle text-start;
+      @apply text-start text-foreground-subtle;
 
       padding-block-end: calc(var(--typeset-flow) / 3);
     }
 
     & :where(th, td) {
-      @apply border-border border-b px-3 py-2 text-start;
+      @apply border-b border-border px-3 py-2 text-start;
     }
 
     & :where(th) {

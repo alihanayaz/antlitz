@@ -6,7 +6,7 @@ import { radius } from "./variants";
 const codeBlockVariants = cva("overflow-hidden", {
   variants: {
     variant: {
-      outline: "border-border bg-muted-subtle border",
+      outline: "border border-border bg-muted-subtle",
       soft: "bg-muted",
       plain: "bg-transparent",
     },
@@ -19,7 +19,7 @@ const codeBlockVariants = cva("overflow-hidden", {
 });
 
 const headerVariants = cva(
-  "border-border flex items-center gap-2 border-b font-medium",
+  "flex items-center gap-2 border-b border-border font-medium",
   {
     variants: {
       size: {
@@ -37,7 +37,7 @@ const preVariants = cva(
     "overflow-x-auto border-0 bg-transparent font-mono",
     "print:overflow-visible print:wrap-anywhere print:whitespace-pre-wrap",
     "focus-visible:-outline-offset-2",
-    "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:text-inherit [&_code]:[font-size:inherit]",
+    "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:[font-size:inherit] [&_code]:text-inherit",
   ],
   {
     variants: {

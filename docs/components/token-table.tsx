@@ -36,10 +36,10 @@ function Swatch({ value }: { value: string }) {
     <td>
       <span className="flex items-center gap-2">
         <span
-          className="border-border size-4 shrink-0 border"
+          className="size-4 shrink-0 border border-border"
           style={{ background: value }}
         />
-        <span className="text-foreground-subtle whitespace-nowrap">
+        <span className="whitespace-nowrap text-foreground-subtle">
           {value}
         </span>
       </span>

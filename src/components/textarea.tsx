@@ -5,7 +5,7 @@ import { fieldBase, radius } from "./variants";
 
 const textareaVariants = cva(
   [
-    ...fieldBase,
+    fieldBase,
     "field-sizing-content",
     "placeholder:text-foreground-subtle",
     "disabled:opacity-50",

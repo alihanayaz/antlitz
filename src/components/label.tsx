@@ -48,7 +48,7 @@ export function Label({
       {required && (
         <span
           aria-hidden="true"
-          className="text-foreground-danger -ms-1 group-has-[[type=radio]:not([role=radiogroup]_*)]/field:hidden"
+          className="-ms-1 text-foreground-danger group-has-[[type=radio]:not([role=radiogroup]_*)]/field:hidden"
         >
           *
         </span>

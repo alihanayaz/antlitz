@@ -11,7 +11,7 @@ export function Skeleton({ ref, className, ...props }: SkeletonProps) {
       ref={ref}
       aria-hidden="true"
       className={cn(
-        "bg-muted w-full animate-pulse rounded-(--radius) forced-colors:bg-[GrayText]",
+        "w-full animate-pulse rounded-(--radius) bg-muted forced-colors:bg-[GrayText]",
         className,
       )}
       {...props}

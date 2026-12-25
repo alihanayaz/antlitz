@@ -6,13 +6,13 @@ import { radius } from "./variants";
 const accordionVariants = cva(
   [
     "overflow-hidden",
-    "[&>details]:border-border [&>details]:rounded-none [&>details]:border-0",
+    "[&>details]:rounded-none [&>details]:border-0 [&>details]:border-border",
     "[&>details:not(:last-child)]:border-b",
   ],
   {
     variants: {
       variant: {
-        outline: "border-border border",
+        outline: "border border-border",
         plain: "",
       },
       radius,

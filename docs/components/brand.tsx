@@ -24,7 +24,7 @@ export function Downloads({
         <figure key={file} className="flex flex-col gap-2">
           <div
             className={cn(
-              "border-border flex h-48 items-center justify-center border",
+              "flex h-48 items-center justify-center border border-border",
               ground,
             )}
           >
@@ -49,7 +49,7 @@ export function Grid() {
       <div
         role="img"
         aria-label="The letter on a grid of 16 by 16 units. Its rows are 3, 4, 3, 2 and 4 units high, its columns 4, 8 and 4 units wide."
-        className="border-border grid grid-cols-[minmax(0,18rem)_auto] justify-center gap-4 border p-4 font-mono text-xs"
+        className="grid grid-cols-[minmax(0,18rem)_auto] justify-center gap-4 border border-border p-4 font-mono text-xs"
       >
         <svg viewBox="0 0 16 16" shapeRendering="crispEdges" className="w-full">
           <Letter width={16} height={16} />
@@ -78,15 +78,15 @@ export function Grid() {
           ))}
         </div>
       </div>
-      <div className="border-border flex min-h-48 items-center justify-center border">
+      <div className="flex min-h-48 items-center justify-center border border-border">
         <div
           role="img"
           aria-label="The logo with 4 units free on every side."
-          className="bg-muted grid grid-cols-[1rem_minmax(0,17rem)_1rem] grid-rows-[1rem_auto_1rem] place-items-center font-mono text-xs"
+          className="grid grid-cols-[1rem_minmax(0,17rem)_1rem] grid-rows-[1rem_auto_1rem] place-items-center bg-muted font-mono text-xs"
         >
           <span className="col-start-2">4</span>
           <span className="row-start-2">4</span>
-          <Logo className="bg-background row-start-2 w-full" />
+          <Logo className="row-start-2 w-full bg-background" />
         </div>
       </div>
     </div>
@@ -107,7 +107,7 @@ export function Formats() {
           <svg viewBox={`0 0 ${width} ${height}`} aria-hidden>
             <Letter width={width} height={height} />
           </svg>
-          <figcaption className="text-foreground-subtle text-sm">
+          <figcaption className="text-sm text-foreground-subtle">
             {name}
           </figcaption>
         </figure>

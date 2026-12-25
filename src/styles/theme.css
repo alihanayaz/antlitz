@@ -199,7 +199,7 @@
 }
 
 @utility link {
-  @apply decoration-foreground-subtle hover:decoration-foreground-muted underline decoration-1 underline-offset-4 transition-colors;
+  @apply underline decoration-foreground-subtle decoration-1 underline-offset-4 transition-colors hover:decoration-foreground-muted;
 }
 
 @utility slider-fill {
@@ -238,7 +238,7 @@
 
 @layer base {
   body {
-    @apply bg-background text-foreground font-sans text-pretty antialiased;
+    @apply bg-background font-sans text-pretty text-foreground antialiased;
   }
 
   a,
@@ -259,6 +259,6 @@
   }
 
   :focus-visible {
-    @apply outline-ring outline-2 outline-offset-2;
+    @apply outline-2 outline-offset-2 outline-ring;
   }
 }

@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 
 const separatorVariants = cva(
-  "bg-border shrink-0 border-0 forced-colors:bg-[CanvasText]",
+  "shrink-0 border-0 bg-border forced-colors:bg-[CanvasText]",
   {
     variants: {
       orientation: {

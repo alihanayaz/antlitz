@@ -29,7 +29,7 @@ export async function Preview({
 
   return (
     <div className={cn("my-6", isolate && "not-typeset")}>
-      <div className="border-border border border-b-0 p-4 md:p-8">
+      <div className="border border-b-0 border-border p-4 md:p-8">
         <div className={layouts[layout]}>
           <Demo />
         </div>

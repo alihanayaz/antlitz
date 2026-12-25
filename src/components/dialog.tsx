@@ -8,9 +8,9 @@ import { radius } from "./variants";
 
 const dialogVariants = cva(
   [
-    "border-border bg-background text-foreground m-auto w-full border",
+    "m-auto w-full border border-border bg-background text-foreground",
     "backdrop:bg-overlay",
-    "opacity-0 open:opacity-100 backdrop:opacity-0 open:backdrop:opacity-100",
+    "opacity-0 backdrop:opacity-0 open:opacity-100 open:backdrop:opacity-100",
     "motion-safe:transition-[opacity,display,overlay,translate] motion-safe:transition-discrete motion-safe:starting:open:opacity-0",
     "motion-safe:backdrop:transition-opacity motion-safe:starting:open:backdrop:opacity-0",
   ],

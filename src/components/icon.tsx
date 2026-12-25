@@ -2,7 +2,7 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 
-const iconVariants = cva("inline-block align-middle shrink-0 select-none", {
+const iconVariants = cva("inline-block shrink-0 align-middle select-none", {
   variants: {
     variant: {
       stroke: "fill-none stroke-current forced-color-adjust-auto",

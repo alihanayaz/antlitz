@@ -5,10 +5,10 @@ import { fieldBase, radius } from "./variants";
 
 const inputVariants = cva(
   [
-    ...fieldBase,
+    fieldBase,
     "placeholder:text-foreground-subtle",
     "disabled:opacity-50",
-    "file:text-foreground file:me-3 file:border-0 file:bg-transparent file:text-sm file:font-medium",
+    "file:me-3 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-color-swatch-wrapper]:p-0",
   ],
@@ -36,7 +36,7 @@ const inputVariants = cva(
 
 const slotVariants = cva(
   [
-    "text-foreground-subtle pointer-events-none absolute inset-y-0 flex items-center text-base md:text-sm",
+    "pointer-events-none absolute inset-y-0 flex items-center text-base text-foreground-subtle md:text-sm",
     "has-[button]:px-1 [&_:is(a,button)]:pointer-events-auto",
     "group-has-[input:disabled]/input:opacity-50",
   ],

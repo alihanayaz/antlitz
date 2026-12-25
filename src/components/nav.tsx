@@ -19,10 +19,10 @@ export function Nav({
     <nav
       ref={ref}
       className={cn(
-        "text-foreground-muted text-sm",
+        "text-sm text-foreground-muted",
         "[&_li>a]:flex [&_li>a]:items-center [&_li>a]:gap-2 [&_li>a]:py-0.75 [&_li>a]:transition-colors",
         "[&_li>a:hover]:text-foreground",
-        "[&_[aria-current]]:text-foreground [&_[aria-current]]:font-medium",
+        "[&_[aria-current]]:font-medium [&_[aria-current]]:text-foreground",
         "[&_[aria-current]]:forced-color-adjust-none forced-colors:[&_[aria-current]]:bg-[Highlight]! forced-colors:[&_[aria-current]]:text-[HighlightText]!",
         className,
       )}

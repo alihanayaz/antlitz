@@ -15,7 +15,7 @@ const disclosureVariants = cva(
   {
     variants: {
       variant: {
-        outline: "border-border border",
+        outline: "border border-border",
         soft: "bg-muted",
         plain: "bg-transparent",
       },
