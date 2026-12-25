@@ -27,7 +27,6 @@ export function ThemeToggle(props: ButtonProps) {
         <path d="m6.34 17.66-1.41 1.41" />
         <path d="m19.07 4.93-1.41 1.41" />
       </Icon>
-
       <span className="dark:hidden">Dark</span>
       <span className="hidden dark:inline">Light</span>
     </Button>

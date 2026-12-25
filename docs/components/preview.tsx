@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import type { ComponentType } from "react";
 import { CodeBlock, CopyButton, cn } from "antlitz";
 
 const examplesDir = path.join(process.cwd(), "examples");
@@ -23,7 +24,7 @@ export async function Preview({
   isolate?: boolean;
 }) {
   const demos = await import(`../examples/${file}`);
-  const Demo = demos[name] as React.ComponentType;
+  const Demo: ComponentType = demos[name];
   const source = await readFile(path.join(examplesDir, `${file}.tsx`), "utf8");
   const code = extract(source, name, file);
 

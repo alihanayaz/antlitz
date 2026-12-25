@@ -1,36 +1,33 @@
 import { Table, Text } from "antlitz";
 import generated from "@/generated/props.json";
 
-type Entry = {
-  file: string;
-  props: {
-    name: string;
-    type: string;
-    required: boolean;
-    default: string | null;
-  }[];
+type Prop = {
+  name: string;
+  type: string;
+  required: boolean;
+  default?: string;
 };
 
-const catalog = generated as Record<string, Entry>;
+const components: Record<string, Prop[]> = generated;
 
 export function PropsTable({ component }: { component: string }) {
-  const entry = catalog[component];
+  const props = components[component];
 
-  if (!entry) {
+  if (!props) {
     throw new Error(`No generated props for ${component}. Run \`pnpm props\`.`);
   }
 
-  if (entry.props.length === 0) {
+  if (props.length === 0) {
     return (
       <Text size="sm" tone="subtle">
-        <code>{component}</code> adds no props of its own — every prop is
-        forwarded to the underlying element.
+        <code>{component}</code> has no props of its own.
       </Text>
     );
   }
 
   return (
     <Table className="my-6 [&_td]:align-top [&_td]:font-mono">
+      <caption>{component}</caption>
       <thead>
         <tr>
           <th>Prop</th>
@@ -39,7 +36,7 @@ export function PropsTable({ component }: { component: string }) {
         </tr>
       </thead>
       <tbody>
-        {entry.props.map((prop) => (
+        {props.map((prop) => (
           <tr key={prop.name}>
             <td>
               {prop.name}

@@ -4,6 +4,53 @@ import { Logo } from "@/components/logo";
 import { MobileMenu } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
+const components = [
+  "Accordion",
+  "Alert",
+  "Avatar",
+  "Badge",
+  "Breadcrumb",
+  "Button",
+  "Button Group",
+  "Card",
+  "Checkbox",
+  "Code",
+  "Code Block",
+  "Copy Button",
+  "Dialog",
+  "Disclosure",
+  "Field",
+  "Fieldset",
+  "Heading",
+  "Icon",
+  "Image",
+  "Input",
+  "Kbd",
+  "Label",
+  "Link",
+  "List",
+  "Menu",
+  "Nav",
+  "Pagination",
+  "Popover",
+  "Progress",
+  "Radio",
+  "Segmented Control",
+  "Select",
+  "Separator",
+  "Skeleton",
+  "Skip Link",
+  "Slider",
+  "Spinner",
+  "Switch",
+  "Table",
+  "Tabs",
+  "Text",
+  "Textarea",
+  "Toast",
+  "Tooltip",
+];
+
 const sections = [
   {
     title: "Overview",
@@ -22,55 +69,10 @@ const sections = [
   },
   {
     title: "Components",
-    items: [
-      { name: "Accordion", href: "/components/accordion" },
-      { name: "Alert", href: "/components/alert" },
-      { name: "Avatar", href: "/components/avatar" },
-      { name: "Badge", href: "/components/badge" },
-      { name: "Breadcrumb", href: "/components/breadcrumb" },
-      { name: "Button", href: "/components/button" },
-      { name: "Button Group", href: "/components/button-group" },
-      { name: "Card", href: "/components/card" },
-      { name: "Checkbox", href: "/components/checkbox" },
-      { name: "Code", href: "/components/code" },
-      { name: "Code Block", href: "/components/code-block" },
-      { name: "Copy Button", href: "/components/copy-button" },
-      { name: "Dialog", href: "/components/dialog" },
-      { name: "Disclosure", href: "/components/disclosure" },
-      { name: "Field", href: "/components/field" },
-      { name: "Fieldset", href: "/components/fieldset" },
-      { name: "Heading", href: "/components/heading" },
-      { name: "Icon", href: "/components/icon" },
-      { name: "Image", href: "/components/image" },
-      { name: "Input", href: "/components/input" },
-      { name: "Kbd", href: "/components/kbd" },
-      { name: "Label", href: "/components/label" },
-      { name: "Link", href: "/components/link" },
-      { name: "List", href: "/components/list" },
-      { name: "Menu", href: "/components/menu" },
-      { name: "Nav", href: "/components/nav" },
-      { name: "Pagination", href: "/components/pagination" },
-      { name: "Popover", href: "/components/popover" },
-      { name: "Progress", href: "/components/progress" },
-      { name: "Radio", href: "/components/radio" },
-      {
-        name: "Segmented Control",
-        href: "/components/segmented-control",
-      },
-      { name: "Select", href: "/components/select" },
-      { name: "Separator", href: "/components/separator" },
-      { name: "Skeleton", href: "/components/skeleton" },
-      { name: "Skip Link", href: "/components/skip-link" },
-      { name: "Slider", href: "/components/slider" },
-      { name: "Spinner", href: "/components/spinner" },
-      { name: "Switch", href: "/components/switch" },
-      { name: "Table", href: "/components/table" },
-      { name: "Tabs", href: "/components/tabs" },
-      { name: "Text", href: "/components/text" },
-      { name: "Textarea", href: "/components/textarea" },
-      { name: "Toast", href: "/components/toast" },
-      { name: "Tooltip", href: "/components/tooltip" },
-    ],
+    items: components.map((name) => ({
+      name,
+      href: `/components/${name.toLowerCase().replace(" ", "-")}`,
+    })),
   },
 ];
 
@@ -109,25 +111,25 @@ function Home() {
 function Sections({ idPrefix }: { idPrefix: string }) {
   return (
     <div className="flex flex-col gap-6">
-      {sections.map((section) => {
-        const titleId = `${idPrefix}-${section.title}-nav`;
+      {sections.map(({ title, items }) => {
+        const titleId = `${idPrefix}-${title}-nav`;
 
         return (
-          <div key={section.title} className="flex flex-col gap-2">
+          <div key={title} className="flex flex-col gap-2">
             <Text
               id={titleId}
               size="xs"
               tone="subtle"
               className="font-mono tracking-wide uppercase"
             >
-              {section.title}
+              {title}
             </Text>
             <Nav
               aria-labelledby={titleId}
               orientation="vertical"
               className="[&>ul]:grid [&>ul]:grid-cols-2 [&>ul]:gap-x-6 md:[&>ul]:block"
             >
-              {section.items.map(({ name, href }) => (
+              {items.map(({ name, href }) => (
                 <NavLink key={href} href={href}>
                   {name}
                 </NavLink>

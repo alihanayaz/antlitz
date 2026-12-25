@@ -51,9 +51,9 @@ function parse(css: string, selector: string) {
   const start = css.indexOf(selector);
   const block = css.slice(start, css.indexOf("}", start));
   return Object.fromEntries(
-    [...block.matchAll(/--([a-z-]+):\s*(oklch\([^)]*\));/g)].map((match) => [
-      match[1],
-      match[2],
-    ]),
+    Array.from(
+      block.matchAll(/--([a-z-]+):\s*(oklch\([^)]*\));/g),
+      ([, name, value]) => [name, value],
+    ),
   );
 }

@@ -1,6 +1,6 @@
-import { ImageResponse } from "next/og.js";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { ImageResponse } from "next/og.js";
 import { createElement } from "react";
 import { ink, letters, paper, squares } from "./letters.mjs";
 

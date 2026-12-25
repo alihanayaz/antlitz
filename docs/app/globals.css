@@ -2,8 +2,6 @@
 @import "antlitz/theme.css";
 @import "antlitz/typeset.css";
 
-@source "../../dist";
-
 @theme {
   --spacing-stem: round(clamp(2rem, 4vw, 5rem), 4px);
   --spacing-bar: calc(var(--spacing-stem) * 3 / 4);
