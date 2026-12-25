@@ -24,7 +24,7 @@ const kbdVariants = cva(
     defaultVariants: {
       variant: "outline",
       size: "md",
-      radius: "none",
+      radius: "base",
       tone: "base",
     },
   },

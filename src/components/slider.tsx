@@ -20,6 +20,7 @@ const sliderVariants = cva(
         lg: "h-5 [&::-webkit-slider-runnable-track]:h-2 [&::-moz-range-track,&::-moz-range-progress]:h-2 [&::-webkit-slider-thumb]:size-5 [&::-moz-range-thumb]:size-5 [&::-webkit-slider-thumb]:-mt-[6px]",
       },
       radius: {
+        base: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-(--radius) [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-(--radius)",
         none: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-none [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-none",
         sm: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-sm [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-sm",
         md: "[&::-webkit-slider-runnable-track,&::-webkit-slider-thumb]:rounded-md [&::-moz-range-track,&::-moz-range-progress,&::-moz-range-thumb]:rounded-md",
@@ -29,7 +30,7 @@ const sliderVariants = cva(
     },
     defaultVariants: {
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

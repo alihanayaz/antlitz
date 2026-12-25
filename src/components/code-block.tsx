@@ -14,7 +14,7 @@ const codeBlockVariants = cva("overflow-hidden", {
   },
   defaultVariants: {
     variant: "outline",
-    radius: "none",
+    radius: "base",
   },
 });
 

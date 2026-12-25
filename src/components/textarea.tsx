@@ -27,7 +27,7 @@ const textareaVariants = cva(
     defaultVariants: {
       variant: "outline",
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

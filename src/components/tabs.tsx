@@ -35,7 +35,7 @@ const listVariants = cva("flex", {
   defaultVariants: {
     variant: "underline",
     orientation: "horizontal",
-    radius: "none",
+    radius: "base",
   },
 });
 
@@ -82,7 +82,7 @@ const triggerVariants = cva(
       variant: "underline",
       orientation: "horizontal",
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );
@@ -134,7 +134,7 @@ export function Tabs({
   orientation = "horizontal",
   variant = "underline",
   size = "md",
-  radius = "none",
+  radius = "base",
   ref,
   className,
   children,

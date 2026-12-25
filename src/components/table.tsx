@@ -28,7 +28,7 @@ const tableVariants = cva(
     defaultVariants: {
       variant: "outline",
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

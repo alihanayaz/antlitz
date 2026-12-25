@@ -10,7 +10,7 @@ const skipLinkVariants = cva(
   ],
   {
     variants: { radius },
-    defaultVariants: { radius: "none" },
+    defaultVariants: { radius: "base" },
   },
 );
 

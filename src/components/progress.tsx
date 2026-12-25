@@ -19,7 +19,7 @@ const progressVariants = cva(
     },
     defaultVariants: {
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

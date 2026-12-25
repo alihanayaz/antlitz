@@ -24,7 +24,7 @@ const codeVariants = cva(
     defaultVariants: {
       variant: "soft",
       size: "md",
-      radius: "none",
+      radius: "base",
       tone: "base",
     },
   },

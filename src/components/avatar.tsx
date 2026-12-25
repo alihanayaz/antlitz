@@ -27,7 +27,7 @@ const avatarVariants = cva(
     defaultVariants: {
       variant: "soft",
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

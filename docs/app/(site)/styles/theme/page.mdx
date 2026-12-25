@@ -2,16 +2,15 @@ export const metadata = { title: "Theme" };
 
 # Theme
 
-Every colour in the system comes from a named token. Components never reach for
-a palette value, so restyling the system means redefining tokens rather than
-overriding components.
+Every colour and corner in the system comes from a named token, so restyling
+the system means redefining tokens rather than overriding components.
 
 ```css
 @import "tailwindcss";
 @import "antlitz/theme.css";
 ```
 
-## Tokens
+## Colours
 
 <TokenTable />
 
@@ -48,6 +47,24 @@ Redefine a token after the import and every component that uses it follows.
 
 Values are `oklch`, which keeps lightness perceptually even across hues — a
 `-hover` step darkens by the same amount whether the base is red or blue.
+
+## Corners
+
+Corners are square. `--radius` rounds them everywhere at once.
+
+```css
+:root {
+  --radius: 0.5rem;
+}
+```
+
+Set it on an element to round only what is inside.
+
+<Preview file="theme" name="Corners" />
+
+A `radius` prop sets one component apart: `radius="none"` keeps it square and
+`radius="full"` makes it a pill. Radio and Switch are round in every theme, and
+a Checkbox never rounds far enough to look like a Radio.
 
 ## Dark mode
 

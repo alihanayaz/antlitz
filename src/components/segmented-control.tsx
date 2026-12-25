@@ -17,7 +17,7 @@ const segmentedControlVariants = cva(
     },
     defaultVariants: {
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

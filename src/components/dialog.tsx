@@ -24,28 +24,28 @@ const dialogVariants = cva(
       radius,
       side: {
         start: [
-          "my-0 ms-0 me-auto h-dvh max-h-none border-y-0 border-s-0",
+          "my-0 ms-0 me-auto h-dvh max-h-none rounded-s-none border-y-0 border-s-0",
           "motion-safe:not-open:[translate:-100%] motion-safe:starting:open:[translate:-100%]",
           "rtl:motion-safe:not-open:[translate:100%] rtl:motion-safe:starting:open:[translate:100%]",
         ],
         end: [
-          "my-0 ms-auto me-0 h-dvh max-h-none border-y-0 border-e-0",
+          "my-0 ms-auto me-0 h-dvh max-h-none rounded-e-none border-y-0 border-e-0",
           "motion-safe:not-open:[translate:100%] motion-safe:starting:open:[translate:100%]",
           "rtl:motion-safe:not-open:[translate:-100%] rtl:motion-safe:starting:open:[translate:-100%]",
         ],
         top: [
-          "mx-0 mt-0 mb-auto max-w-none border-x-0 border-t-0",
+          "mx-0 mt-0 mb-auto max-w-none rounded-t-none border-x-0 border-t-0",
           "motion-safe:not-open:[translate:0_-100%] motion-safe:starting:open:[translate:0_-100%]",
         ],
         bottom: [
-          "mx-0 mt-auto mb-0 max-w-none border-x-0 border-b-0",
+          "mx-0 mt-auto mb-0 max-w-none rounded-b-none border-x-0 border-b-0",
           "motion-safe:not-open:[translate:0_100%] motion-safe:starting:open:[translate:0_100%]",
         ],
       },
     },
     defaultVariants: {
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

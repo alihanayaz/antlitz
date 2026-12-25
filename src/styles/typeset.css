@@ -97,6 +97,8 @@
 
     & :where(li input[type="checkbox"]) {
       @apply border-border relative me-2 size-4 shrink-0 appearance-none border align-middle;
+
+      border-radius: min(var(--radius), 25%);
     }
 
     & :where(li input[type="checkbox"]:checked) {
@@ -129,6 +131,10 @@
 
     & :where(code, kbd, pre, table, figcaption) {
       font-size: 0.875em;
+    }
+
+    & :where(code, kbd, pre) {
+      border-radius: var(--radius);
     }
 
     & :where(code) {

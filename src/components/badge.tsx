@@ -37,7 +37,7 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: "solid",
       size: "md",
-      radius: "none",
+      radius: "base",
       tone: "base",
     },
     compoundVariants: [

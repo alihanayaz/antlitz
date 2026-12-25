@@ -97,7 +97,7 @@ const toastVariants = cva(
       },
       radius,
     },
-    defaultVariants: { variant: "default", edge: "bottom", radius: "none" },
+    defaultVariants: { variant: "default", edge: "bottom", radius: "base" },
   },
 );
 
@@ -126,7 +126,7 @@ export type ToasterProps = Omit<
 export function Toaster({
   position = "bottom-end",
   duration = 5000,
-  radius = "none",
+  radius = "base",
   label = "Notifications",
   dismissLabel = "Dismiss notification",
   ref,

@@ -21,7 +21,7 @@ const selectVariants = cva([...fieldBase, "appearance-none"], {
   defaultVariants: {
     variant: "outline",
     size: "md",
-    radius: "none",
+    radius: "base",
   },
 });
 

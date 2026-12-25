@@ -50,6 +50,8 @@
   --input: oklch(64% 0 0); /* between neutral-400 and neutral-500 */
   --ring: oklch(26.9% 0 0); /* neutral-800 */
   --overlay: oklch(14.5% 0 0 / 40%); /* neutral-950 / 40% */
+
+  --radius: 0rem;
 }
 
 @media screen {

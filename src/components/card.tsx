@@ -30,7 +30,7 @@ const cardVariants = cva(
     defaultVariants: {
       variant: "outline",
       size: "md",
-      radius: "none",
+      radius: "base",
       tone: "base",
       interactive: false,
     },

@@ -112,7 +112,7 @@ const popoverVariants = cva(
       size: "md",
       side: "bottom",
       align: "start",
-      radius: "none",
+      radius: "base",
     },
   },
 );

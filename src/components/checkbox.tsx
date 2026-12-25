@@ -21,11 +21,11 @@ const checkboxVariants = cva(
         md: "size-4",
         lg: "size-5",
       },
-      radius,
+      radius: { ...radius, base: "rounded-[min(var(--radius),25%)]" },
     },
     defaultVariants: {
       size: "md",
-      radius: "none",
+      radius: "base",
     },
   },
 );

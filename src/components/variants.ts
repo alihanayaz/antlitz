@@ -1,4 +1,5 @@
 export const radius = {
+  base: "rounded-(--radius)",
   none: "rounded-none",
   sm: "rounded-sm",
   md: "rounded-md",

@@ -23,7 +23,7 @@ const disclosureVariants = cva(
     },
     defaultVariants: {
       variant: "outline",
-      radius: "none",
+      radius: "base",
     },
   },
 );

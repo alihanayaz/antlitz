@@ -186,7 +186,7 @@ export function MenuContent({
 
 const itemVariants = cva(
   [
-    "flex w-full cursor-default items-center gap-2 px-2 py-1.5 text-start text-sm select-none",
+    "flex w-full cursor-default items-center gap-2 rounded-[calc(var(--radius)-var(--spacing))] px-2 py-1.5 text-start text-sm select-none",
     "transition-colors",
     "focus-visible:-outline-offset-2",
     "aria-disabled:pointer-events-none aria-disabled:opacity-50",
