@@ -6,13 +6,11 @@ import { cn } from "@/lib";
 const textVariants = cva("", {
   variants: {
     size: {
-      xs: "text-xs",
-      sm: "text-sm",
-      base: "text-base",
-      lg: "text-lg",
-      xl: "text-xl",
-      xxl: "text-2xl",
-      xxxl: "text-3xl",
+      xs: "text-xs/relaxed",
+      sm: "text-sm/relaxed",
+      md: "text-base/relaxed",
+      lg: "text-lg/normal",
+      xl: "text-xl/normal",
     },
     weight: {
       normal: "font-normal",
@@ -27,7 +25,7 @@ const textVariants = cva("", {
     },
   },
   defaultVariants: {
-    size: "base",
+    size: "md",
     weight: "normal",
     tone: "base",
   },
@@ -52,11 +50,7 @@ export function Text<T extends React.ElementType = "p">({
 
   return (
     <Comp
-      className={cn(
-        textVariants({ size, weight, tone }),
-        "leading-relaxed",
-        className,
-      )}
+      className={cn(textVariants({ size, weight, tone }), className)}
       {...props}
     />
   );

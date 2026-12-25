@@ -5,11 +5,9 @@ export function Sizes() {
     <>
       <Text size="xs">Extra small</Text>
       <Text size="sm">Small</Text>
-      <Text size="base">Base</Text>
+      <Text size="md">Medium</Text>
       <Text size="lg">Large</Text>
       <Text size="xl">Extra large</Text>
-      <Text size="xxl">2xl</Text>
-      <Text size="xxxl">3xl</Text>
     </>
   );
 }
