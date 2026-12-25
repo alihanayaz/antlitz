@@ -15,11 +15,11 @@ const tabsVariants = cva("flex gap-4", {
   defaultVariants: { orientation: "horizontal" },
 });
 
-const listVariants = cva("flex", {
+const listVariants = cva("flex max-w-full sm:shrink-0", {
   variants: {
     variant: {
       underline: "border-border",
-      soft: "bg-muted w-fit gap-1 p-1",
+      soft: "bg-muted w-fit gap-0.75 p-0.75",
     },
     orientation: {
       horizontal: "flex-wrap",
@@ -41,7 +41,7 @@ const listVariants = cva("flex", {
 
 const triggerVariants = cva(
   [
-    "text-foreground-muted inline-flex items-center gap-2 border-transparent font-medium whitespace-nowrap select-none",
+    "text-foreground-muted inline-flex items-center gap-2 border-transparent text-sm font-medium whitespace-nowrap select-none",
     "transition-colors",
     "hover:text-foreground aria-selected:text-foreground",
     "aria-selected:forced-color-adjust-none forced-colors:aria-selected:bg-[Highlight]! forced-colors:aria-selected:text-[HighlightText]!",
@@ -59,9 +59,9 @@ const triggerVariants = cva(
         vertical: "justify-start",
       },
       size: {
-        sm: "px-2.5 py-1 text-xs",
-        md: "px-3 py-1.5 text-sm",
-        lg: "px-4 py-2 text-base",
+        sm: "px-2.5 py-0.5",
+        md: "px-3 py-1.5",
+        lg: "px-4 py-2.5",
       },
       radius,
     },

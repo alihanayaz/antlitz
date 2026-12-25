@@ -1,4 +1,4 @@
-import { expect, near, rect, test } from "./fixtures";
+import { expect, near, rect, test, withoutScripts } from "./fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/components/tabs");
@@ -104,4 +104,20 @@ test("continues on the next line when the tabs don't fit", async ({ page }) => {
 
   expect(last.top).toBeGreaterThan(first.top);
   near(last.left, list.left);
+});
+
+test("keeps the tabs on one line beside a field", async ({ page }) => {
+  await withoutScripts(page);
+  await settings(page).evaluate((list) => {
+    const row = document.createElement("div");
+    row.className = "flex";
+    const field = document.createElement("input");
+    field.className = "w-full min-w-0";
+    list.before(row);
+    row.append(list, field);
+  });
+
+  const first = await rect(settings(page).getByRole("tab").first());
+  const last = await rect(settings(page).getByRole("tab").last());
+  near(last.top, first.top);
 });

@@ -482,6 +482,27 @@ test("a segmented control picks with a click and moves with the arrow keys", asy
   await expect(plan.getByRole("radio", { name: "Team" })).not.toBeFocused();
 });
 
+test("a segmented control lines up with an input and a button", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/components/segmented-control");
+  const layout = page.getByRole("radiogroup", { name: "Layout" });
+  const toolbar = page.locator(".not-typeset", { has: layout });
+
+  const heights = await Promise.all(
+    [
+      layout,
+      toolbar.getByRole("searchbox"),
+      toolbar.getByRole("button", { name: "Upload" }),
+    ].map(async (control) => {
+      const { top, bottom } = await rect(control);
+      return Math.round(bottom - top);
+    }),
+  );
+  expect(new Set(heights).size).toBe(1);
+});
+
 test("a select keeps its chevron inside at any width", async ({ page }) => {
   await page.goto("/components/select");
   const select = page.locator("main select").first();

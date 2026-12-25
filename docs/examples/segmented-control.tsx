@@ -1,4 +1,10 @@
-import { Icon, SegmentedControl, SegmentedControlItem } from "antlitz";
+import {
+  Button,
+  Icon,
+  Input,
+  SegmentedControl,
+  SegmentedControlItem,
+} from "antlitz";
 import { RADII, SIZES } from "./shared";
 
 export function Basic() {
@@ -31,6 +37,23 @@ export function Sizes() {
       </SegmentedControlItem>
     </SegmentedControl>
   ));
+}
+
+export function Toolbar() {
+  return (
+    <div className="flex items-center gap-2">
+      <Input type="search" aria-label="Search files" placeholder="Search" />
+      <SegmentedControl aria-label="Layout">
+        <SegmentedControlItem name="layout" value="rows" defaultChecked>
+          Rows
+        </SegmentedControlItem>
+        <SegmentedControlItem name="layout" value="tiles">
+          Tiles
+        </SegmentedControlItem>
+      </SegmentedControl>
+      <Button>Upload</Button>
+    </div>
+  );
 }
 
 export function Radius() {

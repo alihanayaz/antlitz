@@ -5,13 +5,13 @@ import type { ToggleInputProps } from "./toggle";
 import { radius } from "./variants";
 
 const segmentedControlVariants = cva(
-  "bg-muted inline-flex w-fit flex-wrap gap-1 p-1",
+  "bg-muted inline-flex w-fit shrink-0 flex-wrap gap-0.75 p-0.75 text-sm",
   {
     variants: {
       size: {
-        sm: "[&>label]:px-2.5 [&>label]:py-1 [&>label]:text-xs",
-        md: "[&>label]:px-3 [&>label]:py-1.5 [&>label]:text-sm",
-        lg: "[&>label]:px-4 [&>label]:py-2 [&>label]:text-base",
+        sm: "[&>label]:px-2.5 [&>label]:py-0.5",
+        md: "[&>label]:px-3 [&>label]:py-1.5",
+        lg: "[&>label]:px-4 [&>label]:py-2.5",
       },
       radius,
     },
