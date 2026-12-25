@@ -1,6 +1,6 @@
 {
   "name": "antlitz",
-  "version": "0.23.0",
+  "version": "0.24.0",
   "description": "A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.",
   "keywords": [
     "design-system",
