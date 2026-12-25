@@ -59,9 +59,9 @@ export type SegmentedControlItemProps = ToggleInputProps & {
 };
 
 export function SegmentedControlItem({
-  children,
-  className,
   ref,
+  className,
+  children,
   ...props
 }: SegmentedControlItemProps) {
   return (

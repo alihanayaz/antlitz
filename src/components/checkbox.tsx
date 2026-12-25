@@ -43,9 +43,9 @@ export type CheckboxProps = ToggleInputProps &
   };
 
 export function Checkbox({
+  indeterminate = false,
   size,
   radius,
-  indeterminate = false,
   className,
   ...props
 }: CheckboxProps) {

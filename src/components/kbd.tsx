@@ -8,9 +8,10 @@ const kbdVariants = cva(
   "border border-transparent font-mono text-[0.875em] whitespace-nowrap",
   {
     variants: {
+      tone,
       variant: {
-        outline: "border-border bg-muted-subtle",
         soft: "bg-muted",
+        outline: "border-border bg-muted-subtle",
         plain: "bg-transparent",
       },
       size: {
@@ -19,13 +20,12 @@ const kbdVariants = cva(
         lg: "px-2 py-1",
       },
       radius,
-      tone,
     },
     defaultVariants: {
+      tone: "base",
       variant: "outline",
       size: "md",
       radius: "base",
-      tone: "base",
     },
   },
 );

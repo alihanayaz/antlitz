@@ -79,11 +79,11 @@ export function Dialog({
   description,
   actions,
   size,
-  radius,
   side,
-  children,
+  radius,
   ref,
   className,
+  children,
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": ariaDescribedBy,
   ...props
@@ -102,7 +102,7 @@ export function Dialog({
       ref={ref}
       aria-labelledby={ariaLabelledBy ?? (title ? titleId : undefined)}
       aria-describedby={describedBy}
-      className={cn(dialogVariants({ size, radius, side }), className)}
+      className={cn(dialogVariants({ size, side, radius }), className)}
       {...props}
     >
       <div className={bodyVariants({ size })}>

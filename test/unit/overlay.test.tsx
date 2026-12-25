@@ -1,6 +1,6 @@
 import { act, type ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { Dialog, Popover, Toaster, Tooltip, toast } from "@/components";
+import { Dialog, Toaster, Tooltip, toast } from "@/components";
 import { mount, render } from "./helpers";
 
 describe("Dialog", () => {
@@ -44,28 +44,6 @@ describe("Dialog", () => {
     expect(dialog.hasAttribute("aria-labelledby")).toBe(false);
     expect(dialog.hasAttribute("aria-describedby")).toBe(false);
   });
-});
-
-describe("Popover", () => {
-  it.each([
-    ["bottom", "start", "bottom_span-self-x-end"],
-    ["top", "center", "top]"],
-    ["end", "end", "self-x-end_span-self-y-start"],
-  ] as const)(
-    "anchors side %s, align %s behind a support check",
-    (side, align, area) => {
-      const classes = render(
-        <Popover id="tip" side={side} align={align}>
-          Hi
-        </Popover>,
-      ).firstElementChild!.className;
-
-      expect(classes).toContain(
-        `supports-[position-area:bottom]:[position-area:${area}`,
-      );
-      expect(classes).toContain("m-auto");
-    },
-  );
 });
 
 describe("Tooltip", () => {

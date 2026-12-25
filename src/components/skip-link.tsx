@@ -21,10 +21,10 @@ export type SkipLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
 
 export function SkipLink({
   href = "#main",
-  children = "Skip to content",
   radius,
   ref,
   className,
+  children = "Skip to content",
   ...props
 }: SkipLinkProps) {
   return (

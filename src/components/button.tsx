@@ -17,14 +17,21 @@ const buttonVariants = cva(
   ],
   {
     variants: {
+      tone: {
+        base: "text-foreground",
+        muted: "text-foreground-muted hover:text-foreground",
+        subtle: "text-foreground-subtle hover:text-foreground",
+      },
       variant: {
-        solid: "bg-primary text-primary-foreground hover:bg-primary-hover",
+        solid:
+          "bg-primary text-primary-foreground hover:bg-primary-hover hover:text-primary-foreground",
         soft: "bg-muted hover:bg-muted-hover",
         outline: "border-border hover:bg-muted",
         ghost: "bg-transparent hover:bg-muted",
-        danger: "bg-danger text-danger-foreground hover:bg-danger-hover",
+        danger:
+          "bg-danger text-danger-foreground hover:bg-danger-hover hover:text-danger-foreground",
         "danger-soft":
-          "bg-danger-soft text-danger-soft-foreground hover:bg-danger-soft-hover",
+          "bg-danger-soft text-danger-soft-foreground hover:bg-danger-soft-hover hover:text-danger-soft-foreground",
         link: "link",
         plain: "bg-transparent",
       },
@@ -38,33 +45,13 @@ const buttonVariants = cva(
         "icon-lg": "size-11.5 shrink-0",
       },
       radius,
-      tone: {
-        base: "text-foreground",
-        muted: "text-foreground-muted hover:text-foreground",
-        subtle: "text-foreground-subtle hover:text-foreground",
-      },
     },
     defaultVariants: {
+      tone: "base",
       variant: "solid",
       size: "md",
       radius: "base",
-      tone: "base",
     },
-    compoundVariants: [
-      {
-        variant: "solid",
-        className: "text-primary-foreground hover:text-primary-foreground",
-      },
-      {
-        variant: "danger",
-        className: "text-danger-foreground hover:text-danger-foreground",
-      },
-      {
-        variant: "danger-soft",
-        className:
-          "text-danger-soft-foreground hover:text-danger-soft-foreground",
-      },
-    ],
   },
 );
 
@@ -97,14 +84,14 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
 export function Button({
   asChild = false,
   loading = false,
-  variant,
-  size,
-  tone,
-  radius,
-  type,
-  disabled,
   command,
   commandFor,
+  variant,
+  size,
+  radius,
+  tone,
+  type,
+  disabled,
   ref,
   className,
   children,

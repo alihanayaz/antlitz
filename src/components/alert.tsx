@@ -12,6 +12,7 @@ const alertVariants = cva(
   ],
   {
     variants: {
+      tone,
       variant: {
         solid: "bg-primary text-primary-foreground",
         soft: "bg-muted",
@@ -28,21 +29,13 @@ const alertVariants = cva(
         lg: "gap-4 p-5",
       },
       radius,
-      tone,
     },
     defaultVariants: {
+      tone: "base",
       variant: "soft",
       size: "md",
       radius: "base",
-      tone: "base",
     },
-    compoundVariants: [
-      { variant: "solid", className: "text-primary-foreground" },
-      { variant: "danger", className: "text-danger-soft-foreground" },
-      { variant: "success", className: "text-success-soft-foreground" },
-      { variant: "warning", className: "text-warning-soft-foreground" },
-      { variant: "info", className: "text-info-soft-foreground" },
-    ],
   },
 );
 
@@ -50,7 +43,7 @@ const liveRoles = {
   off: undefined,
   polite: "status",
   assertive: "alert",
-} as const;
+};
 
 type AlertTone = VariantProps<typeof alertVariants>["tone"];
 
@@ -65,7 +58,7 @@ export type AlertProps = React.HTMLAttributes<HTMLDivElement> &
   Omit<VariantProps<typeof alertVariants>, "variant" | "tone"> &
   AlertToneProps & {
     asChild?: boolean;
-    live?: keyof typeof liveRoles;
+    live?: "off" | "polite" | "assertive";
     ref?: React.Ref<HTMLDivElement>;
   };
 

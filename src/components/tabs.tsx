@@ -1,19 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import { cn } from "@/lib";
 import { radius } from "./variants";
-
-const tabsVariants = cva("flex gap-4", {
-  variants: {
-    orientation: {
-      horizontal: "flex-col",
-      vertical: "flex-row",
-    },
-  },
-  defaultVariants: { orientation: "horizontal" },
-});
 
 const listVariants = cva("flex max-w-full sm:shrink-0", {
   variants: {
@@ -54,14 +44,14 @@ const triggerVariants = cva(
         underline: "aria-selected:border-primary",
         soft: "justify-center aria-selected:bg-background",
       },
-      orientation: {
-        horizontal: "",
-        vertical: "justify-start",
-      },
       size: {
         sm: "px-2.5 py-0.5",
         md: "px-3 py-1.5",
         lg: "px-4 py-2.5",
+      },
+      orientation: {
+        horizontal: "",
+        vertical: "justify-start",
       },
       radius,
     },
@@ -80,26 +70,24 @@ const triggerVariants = cva(
     ],
     defaultVariants: {
       variant: "underline",
-      orientation: "horizontal",
       size: "md",
+      orientation: "horizontal",
       radius: "base",
     },
   },
 );
 
-type TabsVariant = "underline" | "soft";
-type TabsSize = "sm" | "md" | "lg";
-type TabsRadius = VariantProps<typeof listVariants>["radius"];
-type TabsOrientation = "horizontal" | "vertical";
+type TabsStyle = {
+  variant: "underline" | "soft";
+  size: "sm" | "md" | "lg";
+  orientation: "horizontal" | "vertical";
+  radius: keyof typeof radius;
+};
 
-type TabsContextValue = {
+type TabsContextValue = TabsStyle & {
   value: string | undefined;
-  select: (value: string) => void;
   baseId: string;
-  orientation: TabsOrientation;
-  variant: TabsVariant;
-  size: TabsSize;
-  radius: TabsRadius;
+  select: (value: string) => void;
 };
 
 const TabsContext = React.createContext<TabsContextValue | null>(null);
@@ -110,30 +98,28 @@ function useTabs(component: string) {
   return context;
 }
 
-const idFor = (baseId: string, part: string, value: string) =>
-  `${baseId}-${part}-${value.replace(/\s+/g, "-")}`;
+function idFor(baseId: string, part: "tab" | "panel", value: string) {
+  return `${baseId}-${part}-${value.replace(/\s+/g, "-")}`;
+}
 
 export type TabsProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "defaultValue" | "onChange"
-> & {
-  value?: string;
-  defaultValue?: string;
-  onValueChange?: (value: string) => void;
-  orientation?: TabsOrientation;
-  variant?: TabsVariant;
-  size?: TabsSize;
-  radius?: TabsRadius;
-  ref?: React.Ref<HTMLDivElement>;
-};
+> &
+  Partial<TabsStyle> & {
+    value?: string;
+    defaultValue?: string;
+    onValueChange?: (value: string) => void;
+    ref?: React.Ref<HTMLDivElement>;
+  };
 
 export function Tabs({
-  value: valueProp,
+  value: controlledValue,
   defaultValue,
   onValueChange,
-  orientation = "horizontal",
   variant = "underline",
   size = "md",
+  orientation = "horizontal",
   radius = "base",
   ref,
   className,
@@ -141,40 +127,44 @@ export function Tabs({
   ...props
 }: TabsProps) {
   const baseId = React.useId();
-  const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
-  const value = valueProp ?? uncontrolled;
+  const [ownValue, setOwnValue] = React.useState(defaultValue);
+  const value = controlledValue ?? ownValue;
 
   const select = React.useCallback(
     (next: string) => {
-      if (valueProp === undefined) setUncontrolled(next);
+      if (controlledValue === undefined) setOwnValue(next);
       onValueChange?.(next);
     },
-    [valueProp, onValueChange],
+    [controlledValue, onValueChange],
   );
 
   const context = React.useMemo(
-    () => ({ value, select, baseId, orientation, variant, size, radius }),
-    [value, select, baseId, orientation, variant, size, radius],
+    () => ({ value, baseId, select, variant, size, orientation, radius }),
+    [value, baseId, select, variant, size, orientation, radius],
   );
 
   return (
-    <TabsContext.Provider value={context}>
+    <TabsContext value={context}>
       <div
         ref={ref}
         data-orientation={orientation}
-        className={cn(tabsVariants({ orientation }), className)}
+        className={cn(
+          "flex gap-4",
+          orientation === "horizontal" && "flex-col",
+          className,
+        )}
         {...props}
       >
         {children}
       </div>
-    </TabsContext.Provider>
+    </TabsContext>
   );
 }
 
 const KEYS = {
   horizontal: { next: "ArrowRight", previous: "ArrowLeft" },
   vertical: { next: "ArrowDown", previous: "ArrowUp" },
-} as const;
+};
 
 export type TabsListProps = React.HTMLAttributes<HTMLDivElement> & {
   ref?: React.Ref<HTMLDivElement>;
@@ -186,38 +176,35 @@ export function TabsList({
   onKeyDown,
   ...props
 }: TabsListProps) {
-  const { orientation, variant, radius } = useTabs("TabsList");
+  const { variant, orientation, radius } = useTabs("TabsList");
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event);
     if (event.defaultPrevented) return;
 
+    const list = event.currentTarget;
     const tabs = Array.from(
-      event.currentTarget.querySelectorAll<HTMLButtonElement>(
-        '[role="tab"]:not(:disabled)',
-      ),
+      list.querySelectorAll<HTMLElement>('[role="tab"]:not(:disabled)'),
     );
-    const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    const current = tabs.indexOf(document.activeElement as HTMLElement);
     if (current === -1) return;
 
-    const rtl =
-      orientation === "horizontal" &&
-      getComputedStyle(event.currentTarget).direction === "rtl";
-    const keys = KEYS[orientation];
-    const next: string = rtl ? keys.previous : keys.next;
-    const previous: string = rtl ? keys.next : keys.previous;
+    let { next, previous } = KEYS[orientation];
+    const isRtl = getComputedStyle(list).direction === "rtl";
+    if (orientation === "horizontal" && isRtl) {
+      [next, previous] = [previous, next];
+    }
 
-    let target: number | undefined;
-    if (event.key === next) target = (current + 1) % tabs.length;
-    else if (event.key === previous)
-      target = (current - 1 + tabs.length) % tabs.length;
-    else if (event.key === "Home") target = 0;
-    else if (event.key === "End") target = tabs.length - 1;
-    if (target === undefined) return;
+    let target: HTMLElement | undefined;
+    if (event.key === next) target = tabs[(current + 1) % tabs.length];
+    else if (event.key === previous) target = tabs.at(current - 1);
+    else if (event.key === "Home") target = tabs[0];
+    else if (event.key === "End") target = tabs.at(-1);
+    if (!target) return;
 
     event.preventDefault();
-    tabs[target].focus();
-    tabs[target].click();
+    target.focus();
+    target.click();
   };
 
   return (
@@ -248,25 +235,21 @@ export function TabsTrigger({
   ...props
 }: TabsTriggerProps) {
   const tabs = useTabs("TabsTrigger");
-  const selected = tabs.value === value;
+  const { variant, size, orientation, radius } = tabs;
+  const isSelected = tabs.value === value;
 
   return (
     <button
       ref={ref}
+      id={idFor(tabs.baseId, "tab", value)}
       type="button"
       role="tab"
-      id={idFor(tabs.baseId, "tab", value)}
-      aria-selected={selected}
+      aria-selected={isSelected}
       aria-controls={idFor(tabs.baseId, "panel", value)}
-      tabIndex={selected || tabs.value === undefined ? 0 : -1}
-      data-state={selected ? "active" : "inactive"}
+      tabIndex={isSelected || tabs.value === undefined ? 0 : -1}
+      data-state={isSelected ? "active" : "inactive"}
       className={cn(
-        triggerVariants({
-          variant: tabs.variant,
-          orientation: tabs.orientation,
-          size: tabs.size,
-          radius: tabs.radius,
-        }),
+        triggerVariants({ variant, size, orientation, radius }),
         className,
       )}
       onClick={(event) => {
@@ -285,17 +268,17 @@ export type TabsContentProps = React.HTMLAttributes<HTMLDivElement> & {
 
 export function TabsContent({ value, ref, ...props }: TabsContentProps) {
   const tabs = useTabs("TabsContent");
-  const selected = tabs.value === value;
+  const isSelected = tabs.value === value;
 
   return (
     <div
       ref={ref}
-      role="tabpanel"
       id={idFor(tabs.baseId, "panel", value)}
+      role="tabpanel"
       aria-labelledby={idFor(tabs.baseId, "tab", value)}
       tabIndex={0}
-      hidden={!selected}
-      data-state={selected ? "active" : "inactive"}
+      hidden={!isSelected}
+      data-state={isSelected ? "active" : "inactive"}
       {...props}
     />
   );

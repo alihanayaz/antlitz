@@ -6,8 +6,8 @@ import { radius } from "./variants";
 const codeBlockVariants = cva("overflow-hidden", {
   variants: {
     variant: {
-      outline: "border border-border bg-muted-subtle",
       soft: "bg-muted",
+      outline: "border border-border bg-muted-subtle",
       plain: "bg-transparent",
     },
     radius,

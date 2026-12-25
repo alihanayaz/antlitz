@@ -4,17 +4,17 @@ import path from "node:path";
 import * as p from "@clack/prompts";
 import { greet } from "./greet.js";
 
-export interface InitOptions {
-  yes?: boolean;
+export type InitOptions = {
   cwd: string;
-}
+  yes?: boolean;
+};
 
 type PackageManager = "pnpm" | "yarn" | "bun" | "npm";
 
-interface ConsumerPackageJson {
+type ConsumerPackageJson = {
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
-}
+};
 
 const LOCKFILES: [file: string, manager: PackageManager][] = [
   ["pnpm-lock.yaml", "pnpm"],

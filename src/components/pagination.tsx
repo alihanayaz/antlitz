@@ -2,20 +2,17 @@ import type * as React from "react";
 import { cn } from "@/lib";
 import { ListItems } from "./list-items";
 
-export type PaginationProps = Omit<
-  React.HTMLAttributes<HTMLElement>,
-  "children"
-> & {
-  children: React.ReactNode;
+export type PaginationProps = React.HTMLAttributes<HTMLElement> & {
   label?: string;
   ref?: React.Ref<HTMLElement>;
+  children: React.ReactNode;
 };
 
 export function Pagination({
-  children,
   label = "Pagination",
   ref,
   className,
+  children,
   ...props
 }: PaginationProps) {
   return (

@@ -8,39 +8,37 @@ export type FieldsetProps =
     legend?: React.ReactNode;
     description?: React.ReactNode;
     error?: React.ReactNode;
-    orientation?: "vertical" | "horizontal";
     required?: boolean;
+    orientation?: "vertical" | "horizontal";
     ref?: React.Ref<HTMLFieldSetElement>;
   };
 
 export function Fieldset({
-  children,
   legend,
   description,
   error,
-  orientation = "vertical",
   required = false,
+  orientation = "vertical",
   id,
   ref,
   className,
+  children,
   "aria-describedby": ariaDescribedBy,
   ...props
 }: FieldsetProps) {
   const generatedId = React.useId();
   const fieldsetId = id ?? generatedId;
 
-  const describedBy = fieldDescribedBy(
-    fieldsetId,
-    description,
-    ariaDescribedBy,
-  );
-
   return (
     <fieldset
       ref={ref}
       id={fieldsetId}
+      aria-describedby={fieldDescribedBy(
+        fieldsetId,
+        description,
+        ariaDescribedBy,
+      )}
       className={cn("group/fieldset min-w-0", className)}
-      aria-describedby={describedBy}
       {...props}
     >
       {legend && (
@@ -50,7 +48,6 @@ export function Fieldset({
           </legend>
         </Label>
       )}
-
       <div
         className={
           orientation === "horizontal"
@@ -60,7 +57,6 @@ export function Fieldset({
       >
         {children}
       </div>
-
       <FieldMessages
         id={fieldsetId}
         description={description}

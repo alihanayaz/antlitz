@@ -15,8 +15,8 @@ const disclosureVariants = cva(
   {
     variants: {
       variant: {
-        outline: "border border-border",
         soft: "bg-muted",
+        outline: "border border-border",
         plain: "bg-transparent",
       },
       radius,
@@ -69,9 +69,9 @@ export function Disclosure({
   variant,
   size,
   radius,
-  children,
   ref,
   className,
+  children,
   ...props
 }: DisclosureProps) {
   return (

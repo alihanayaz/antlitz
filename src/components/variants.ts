@@ -15,6 +15,12 @@ export const tone = {
   subtle: "text-foreground-subtle",
 };
 
+export const fieldVariant = {
+  soft: "bg-muted",
+  outline: "border-input",
+  plain: "bg-transparent",
+};
+
 export const fieldBase = cn(
   "w-full min-w-0 border border-transparent text-base md:text-sm",
   "transition-colors",

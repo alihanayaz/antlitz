@@ -8,6 +8,7 @@ const codeVariants = cva(
   "border border-transparent font-mono text-[0.875em] wrap-break-word",
   {
     variants: {
+      tone,
       variant: {
         soft: "bg-muted",
         outline: "border-border",
@@ -19,13 +20,12 @@ const codeVariants = cva(
         lg: "px-2 py-1",
       },
       radius,
-      tone,
     },
     defaultVariants: {
+      tone: "base",
       variant: "soft",
       size: "md",
       radius: "base",
-      tone: "base",
     },
   },
 );

@@ -8,6 +8,7 @@ const cardVariants = cva(
   ["group relative flex flex-col overflow-hidden", "transition-colors"],
   {
     variants: {
+      tone,
       variant: {
         solid: "bg-primary text-primary-foreground",
         soft: "bg-muted",
@@ -21,38 +22,35 @@ const cardVariants = cva(
         lg: "p-8",
       },
       radius,
-      tone,
       interactive: {
         true: "cursor-pointer",
         false: "",
       },
     },
-    defaultVariants: {
-      variant: "outline",
-      size: "md",
-      radius: "base",
-      tone: "base",
-      interactive: false,
-    },
     compoundVariants: [
-      { variant: "solid", className: "text-primary-foreground" },
       {
         variant: "solid",
         interactive: true,
         className: "hover:bg-primary-hover",
       },
-      { variant: "soft", interactive: true, className: "hover:bg-muted-hover" },
       {
-        variant: "outline",
+        variant: "soft",
         interactive: true,
-        className: "hover:bg-muted",
+        className: "hover:bg-muted-hover",
       },
       {
-        variant: "plain",
+        variant: ["outline", "plain"],
         interactive: true,
         className: "hover:bg-muted",
       },
     ],
+    defaultVariants: {
+      tone: "base",
+      variant: "outline",
+      size: "md",
+      radius: "base",
+      interactive: false,
+    },
   },
 );
 

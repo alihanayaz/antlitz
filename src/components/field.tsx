@@ -11,64 +11,49 @@ type ControlProps = {
   "aria-required"?: React.AriaAttributes["aria-required"];
 };
 
-type FieldOrientationProps =
-  | { orientation?: "vertical"; label?: React.ReactNode }
-  | { orientation: "horizontal"; label: React.ReactNode };
+type FieldLabelProps =
+  | { label?: React.ReactNode; orientation?: "vertical" }
+  | { label: React.ReactNode; orientation: "horizontal" };
 
 export type FieldProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
   "children"
 > &
-  FieldOrientationProps & {
-    children: React.ReactElement<ControlProps>;
+  FieldLabelProps & {
     description?: React.ReactNode;
     error?: React.ReactNode;
     controlId?: string;
     ref?: React.Ref<HTMLDivElement>;
+    children: React.ReactElement<ControlProps>;
   };
 
 export function Field({
-  children,
   label,
   description,
   error,
-  orientation = "vertical",
   controlId,
+  orientation = "vertical",
   ref,
   className,
+  children,
   ...props
 }: FieldProps) {
   const generatedId = React.useId();
   const control = React.Children.only(children);
-
   const id = control.props.id ?? controlId ?? generatedId;
-
-  const describedBy = fieldDescribedBy(
-    id,
-    description,
-    control.props["aria-describedby"],
-  );
-
-  const ariaRequired = control.props["aria-required"];
+  const isHorizontal = orientation === "horizontal";
   const isRequired =
-    control.props.required === true ||
-    ariaRequired === true ||
-    ariaRequired === "true";
-
-  const labelElement = label ? (
-    <Label htmlFor={id} required={isRequired}>
-      {label}
-    </Label>
-  ) : null;
+    control.props.required || String(control.props["aria-required"]) === "true";
 
   const controlElement = React.cloneElement(control, {
     id,
-    "aria-describedby": describedBy,
+    "aria-describedby": fieldDescribedBy(
+      id,
+      description,
+      control.props["aria-describedby"],
+    ),
     "aria-invalid": error ? true : control.props["aria-invalid"],
   });
-
-  const isHorizontal = orientation === "horizontal";
-  const asideColumn = isHorizontal ? "col-start-2" : undefined;
 
   return (
     <div
@@ -82,22 +67,18 @@ export function Field({
       )}
       {...props}
     >
-      {isHorizontal ? (
-        <>
-          {controlElement}
-          {labelElement}
-        </>
-      ) : (
-        <>
-          {labelElement}
-          {controlElement}
-        </>
+      {isHorizontal && controlElement}
+      {label && (
+        <Label htmlFor={id} required={isRequired}>
+          {label}
+        </Label>
       )}
+      {!isHorizontal && controlElement}
       <FieldMessages
         id={id}
         description={description}
         error={error}
-        className={asideColumn}
+        className={isHorizontal ? "col-start-2" : undefined}
       />
     </div>
   );

@@ -2,15 +2,11 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { Icon } from "./icon";
-import { fieldBase, radius } from "./variants";
+import { fieldBase, fieldVariant, radius } from "./variants";
 
 const selectVariants = cva([fieldBase, "appearance-none"], {
   variants: {
-    variant: {
-      outline: "border-input",
-      soft: "bg-muted",
-      plain: "bg-transparent",
-    },
+    variant: fieldVariant,
     size: {
       sm: "py-0.5 ps-2.5 pe-7 md:py-1",
       md: "py-1.5 ps-3 pe-8 md:py-2",

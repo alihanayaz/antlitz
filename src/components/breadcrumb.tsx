@@ -2,22 +2,19 @@ import * as React from "react";
 import { cn } from "@/lib";
 import { Icon } from "./icon";
 
-export type BreadcrumbProps = Omit<
-  React.HTMLAttributes<HTMLElement>,
-  "children"
-> & {
-  children: React.ReactNode;
+export type BreadcrumbProps = React.HTMLAttributes<HTMLElement> & {
   separator?: React.ReactNode;
   label?: string;
   ref?: React.Ref<HTMLElement>;
+  children: React.ReactNode;
 };
 
 export function Breadcrumb({
-  children,
   separator,
   label = "Breadcrumb",
   ref,
   className,
+  children,
   ...props
 }: BreadcrumbProps) {
   const items = React.Children.toArray(children);

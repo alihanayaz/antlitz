@@ -5,17 +5,17 @@ import { radius } from "./variants";
 
 const popoverVariants = cva(
   [
-    "m-auto border border-transparent text-sm text-foreground",
-    "supports-[position-area:bottom]:m-0",
+    "border border-transparent text-sm text-foreground",
+    "not-supports-[position-area:bottom]:m-auto",
     "opacity-0 open:opacity-100",
     "motion-safe:transition-[opacity,display,overlay] motion-safe:transition-discrete motion-safe:starting:open:opacity-0",
   ],
   {
     variants: {
       variant: {
-        outline: "border-border bg-background",
-        soft: "bg-muted",
         solid: "bg-primary text-primary-foreground",
+        soft: "bg-muted",
+        outline: "border-border bg-background",
       },
       size: {
         sm: "p-3",
@@ -23,100 +23,45 @@ const popoverVariants = cva(
         lg: "p-5",
       },
       side: {
-        top: "supports-[position-area:bottom]:mb-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-        bottom:
-          "supports-[position-area:bottom]:mt-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
         start:
-          "supports-[position-area:bottom]:me-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
-        end: "supports-[position-area:bottom]:ms-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
-      },
-      align: {
-        start: "",
-        center: "",
-        end: "",
+          "me-1 [position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
+        end: "ms-1 [position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
+        top: "mb-1 [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
+        bottom:
+          "mt-1 [position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
       },
       radius,
     },
-    compoundVariants: [
-      {
-        side: "top",
-        align: "start",
-        className:
-          "supports-[position-area:bottom]:[position-area:top_span-self-x-end]",
-      },
-      {
-        side: "top",
-        align: "center",
-        className: "supports-[position-area:bottom]:[position-area:top]",
-      },
-      {
-        side: "top",
-        align: "end",
-        className:
-          "supports-[position-area:bottom]:[position-area:top_span-self-x-start]",
-      },
-      {
-        side: "bottom",
-        align: "start",
-        className:
-          "supports-[position-area:bottom]:[position-area:bottom_span-self-x-end]",
-      },
-      {
-        side: "bottom",
-        align: "center",
-        className: "supports-[position-area:bottom]:[position-area:bottom]",
-      },
-      {
-        side: "bottom",
-        align: "end",
-        className:
-          "supports-[position-area:bottom]:[position-area:bottom_span-self-x-start]",
-      },
-      {
-        side: "start",
-        align: "start",
-        className:
-          "supports-[position-area:bottom]:[position-area:self-x-start_span-self-y-end]",
-      },
-      {
-        side: "start",
-        align: "center",
-        className:
-          "supports-[position-area:bottom]:[position-area:self-x-start]",
-      },
-      {
-        side: "start",
-        align: "end",
-        className:
-          "supports-[position-area:bottom]:[position-area:self-x-start_span-self-y-start]",
-      },
-      {
-        side: "end",
-        align: "start",
-        className:
-          "supports-[position-area:bottom]:[position-area:self-x-end_span-self-y-end]",
-      },
-      {
-        side: "end",
-        align: "center",
-        className: "supports-[position-area:bottom]:[position-area:self-x-end]",
-      },
-      {
-        side: "end",
-        align: "end",
-        className:
-          "supports-[position-area:bottom]:[position-area:self-x-end_span-self-y-start]",
-      },
-    ],
     defaultVariants: {
       variant: "outline",
       size: "md",
-      side: "bottom",
-      align: "start",
       radius: "base",
     },
   },
 );
+
+const areas = {
+  start: {
+    start: "[position-area:self-x-start_span-self-y-end]",
+    center: "[position-area:self-x-start]",
+    end: "[position-area:self-x-start_span-self-y-start]",
+  },
+  end: {
+    start: "[position-area:self-x-end_span-self-y-end]",
+    center: "[position-area:self-x-end]",
+    end: "[position-area:self-x-end_span-self-y-start]",
+  },
+  top: {
+    start: "[position-area:top_span-self-x-end]",
+    center: "[position-area:top]",
+    end: "[position-area:top_span-self-x-start]",
+  },
+  bottom: {
+    start: "[position-area:bottom_span-self-x-end]",
+    center: "[position-area:bottom]",
+    end: "[position-area:bottom_span-self-x-start]",
+  },
+};
 
 export type PopoverProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -125,6 +70,8 @@ export type PopoverProps = Omit<
   VariantProps<typeof popoverVariants> & {
     id: string;
     popover?: "auto" | "manual" | "hint";
+    side?: "start" | "end" | "top" | "bottom";
+    align?: "start" | "center" | "end";
     ref?: React.Ref<HTMLDivElement>;
   };
 
@@ -133,8 +80,8 @@ export function Popover({
   popover = "auto",
   variant,
   size,
-  side,
-  align,
+  side = "bottom",
+  align = "start",
   radius,
   ref,
   className,
@@ -146,7 +93,8 @@ export function Popover({
       id={id}
       popover={popover}
       className={cn(
-        popoverVariants({ variant, size, side, align, radius }),
+        popoverVariants({ variant, size, side, radius }),
+        areas[side][align],
         className,
       )}
       {...props}

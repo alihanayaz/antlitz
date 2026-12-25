@@ -11,9 +11,7 @@ const separatorVariants = cva(
         vertical: "h-full w-px",
       },
     },
-    defaultVariants: {
-      orientation: "horizontal",
-    },
+    defaultVariants: { orientation: "horizontal" },
   },
 );
 
@@ -24,8 +22,8 @@ export type SeparatorProps = Omit<React.HTMLAttributes<HTMLHRElement>, "role"> &
   };
 
 export function Separator({
-  orientation,
   decorative = false,
+  orientation,
   ref,
   className,
   ...props

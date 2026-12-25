@@ -2,6 +2,7 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@/lib";
+import { tone } from "./variants";
 
 const textVariants = cva("", {
   variants: {
@@ -17,12 +18,7 @@ const textVariants = cva("", {
       medium: "font-medium",
       semibold: "font-semibold",
     },
-    tone: {
-      base: "text-foreground",
-      muted: "text-foreground-muted",
-      subtle: "text-foreground-subtle",
-      danger: "text-foreground-danger",
-    },
+    tone: { ...tone, danger: "text-foreground-danger" },
   },
   defaultVariants: {
     size: "md",

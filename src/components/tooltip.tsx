@@ -6,7 +6,7 @@ import { Slot } from "@radix-ui/react-slot";
 import { cn } from "@/lib";
 import { Popover, type PopoverProps } from "./popover";
 
-const CLOSE_GRACE_MS = 100;
+const CLOSE_DELAY = 100;
 
 const tooltipVariants = cva("max-w-xs", {
   variants: {
@@ -15,9 +15,7 @@ const tooltipVariants = cva("max-w-xs", {
       md: "px-2.5 py-1.5 text-sm",
     },
   },
-  defaultVariants: {
-    size: "sm",
-  },
+  defaultVariants: { size: "sm" },
 });
 
 export type TooltipProps = Omit<
@@ -26,15 +24,14 @@ export type TooltipProps = Omit<
 > &
   VariantProps<typeof tooltipVariants> & {
     content: React.ReactNode;
-    children: React.ReactElement;
     type?: "description" | "label";
     delay?: number;
     id?: string;
+    children: React.ReactElement;
   };
 
 export function Tooltip({
   content,
-  children,
   type = "description",
   delay = 300,
   id,
@@ -42,8 +39,10 @@ export function Tooltip({
   size,
   side = "top",
   align = "center",
-  radius,
+  ref,
   className,
+  children,
+  onToggle,
   onPointerEnter,
   onPointerLeave,
   ...props
@@ -54,17 +53,13 @@ export function Tooltip({
   const tooltipRef = React.useRef<HTMLDivElement>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   const [open, setOpen] = React.useState(false);
-  const labels = type === "label";
+  const isLabel = type === "label";
 
-  const clear = () => clearTimeout(timer.current);
-
-  const show = React.useCallback(() => {
+  const show = () => {
     clearTimeout(timer.current);
-    const tooltip = tooltipRef.current;
-    const trigger = triggerRef.current;
-    if (!tooltip || !trigger) return;
-    tooltip.showPopover({ source: trigger });
-  }, []);
+    if (!triggerRef.current) return;
+    tooltipRef.current?.showPopover({ source: triggerRef.current });
+  };
 
   const hide = React.useCallback(() => {
     clearTimeout(timer.current);
@@ -72,21 +67,13 @@ export function Tooltip({
   }, []);
 
   const hideSoon = () => {
-    clear();
-    timer.current = setTimeout(hide, CLOSE_GRACE_MS);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(hide, CLOSE_DELAY);
   };
 
-  React.useEffect(() => {
-    const tooltip = tooltipRef.current;
-    if (!tooltip) return;
-    const sync = (event: Event) =>
-      setOpen((event as ToggleEvent).newState === "open");
-    tooltip.addEventListener("toggle", sync);
-    return () => {
-      tooltip.removeEventListener("toggle", sync);
-      clearTimeout(timer.current);
-    };
-  }, []);
+  React.useImperativeHandle(ref, () => tooltipRef.current!, []);
+
+  React.useEffect(() => () => clearTimeout(timer.current), []);
 
   React.useEffect(() => {
     if (!open) return;
@@ -101,18 +88,17 @@ export function Tooltip({
     <>
       <Slot
         ref={triggerRef}
-        aria-describedby={labels ? undefined : tooltipId}
-        aria-labelledby={labels ? tooltipId : undefined}
+        aria-labelledby={isLabel ? tooltipId : undefined}
+        aria-describedby={isLabel ? undefined : tooltipId}
         onPointerEnter={(event: React.PointerEvent) => {
           if (event.pointerType === "touch") return;
-          clear();
+          clearTimeout(timer.current);
           timer.current = setTimeout(show, delay);
         }}
         onPointerLeave={(event: React.PointerEvent) => {
-          if (event.pointerType === "touch") return;
-          hideSoon();
+          if (event.pointerType !== "touch") hideSoon();
         }}
-        onFocus={(event: React.FocusEvent<HTMLElement>) => {
+        onFocus={(event: React.FocusEvent) => {
           if (event.currentTarget.matches(":focus-visible")) show();
         }}
         onBlur={hide}
@@ -123,15 +109,18 @@ export function Tooltip({
         ref={tooltipRef}
         id={tooltipId}
         popover="hint"
-        role={labels ? undefined : "tooltip"}
-        aria-hidden={labels || undefined}
         variant={variant}
         side={side}
         align={align}
-        radius={radius}
+        role={isLabel ? undefined : "tooltip"}
+        aria-hidden={isLabel || undefined}
         className={cn(tooltipVariants({ size }), className)}
+        onToggle={(event) => {
+          setOpen(event.newState === "open");
+          onToggle?.(event);
+        }}
         onPointerEnter={(event) => {
-          clear();
+          clearTimeout(timer.current);
           onPointerEnter?.(event);
         }}
         onPointerLeave={(event) => {

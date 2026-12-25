@@ -12,6 +12,7 @@ const badgeVariants = cva(
   ],
   {
     variants: {
+      tone,
       variant: {
         solid:
           "bg-primary text-primary-foreground anchor:hover:bg-primary-hover",
@@ -32,21 +33,13 @@ const badgeVariants = cva(
         lg: "px-2.5 py-1",
       },
       radius,
-      tone,
     },
     defaultVariants: {
+      tone: "base",
       variant: "solid",
       size: "md",
       radius: "base",
-      tone: "base",
     },
-    compoundVariants: [
-      { variant: "solid", className: "text-primary-foreground" },
-      { variant: "danger", className: "text-danger-soft-foreground" },
-      { variant: "success", className: "text-success-soft-foreground" },
-      { variant: "warning", className: "text-warning-soft-foreground" },
-      { variant: "info", className: "text-info-soft-foreground" },
-    ],
   },
 );
 

@@ -22,15 +22,15 @@ export type IconProps = React.SVGProps<SVGSVGElement> &
 
 export function Icon({
   as: Comp = "svg",
-  children,
   variant = "stroke",
   size = 24,
   viewBox = "0 0 24 24",
   role,
-  "aria-label": ariaLabel,
-  "aria-labelledby": ariaLabelledBy,
   ref,
   className,
+  children,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
   ...props
 }: IconProps) {
   const isDecorative = !ariaLabel && !ariaLabelledBy && role !== "img";
@@ -39,6 +39,11 @@ export function Icon({
   return (
     <Comp
       ref={ref}
+      role={isDecorative ? role : (role ?? "img")}
+      aria-hidden={isDecorative || undefined}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      focusable="false"
       width={size}
       height={size}
       viewBox={viewBox}
@@ -46,11 +51,6 @@ export function Icon({
       strokeLinejoin={isStroke ? "round" : undefined}
       strokeWidth={isStroke ? 2 : undefined}
       className={cn(iconVariants({ variant }), className)}
-      aria-hidden={isDecorative ? "true" : undefined}
-      aria-label={ariaLabel}
-      aria-labelledby={ariaLabelledBy}
-      role={isDecorative ? role : (role ?? "img")}
-      focusable="false"
       {...props}
     >
       {children}

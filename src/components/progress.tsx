@@ -33,9 +33,7 @@ const indicatorVariants = cva(
         danger: "bg-danger",
       },
     },
-    defaultVariants: {
-      variant: "solid",
-    },
+    defaultVariants: { variant: "solid" },
   },
 );
 

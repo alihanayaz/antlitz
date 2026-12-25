@@ -1,67 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { Icon } from "./icon";
 import { radius } from "./variants";
 
-type ToastVariant = "default" | "success" | "warning" | "danger" | "info";
-
-export type ToastOptions = {
-  id?: string;
-  title?: React.ReactNode;
-  description?: React.ReactNode;
-  action?: React.ReactNode;
-  variant?: ToastVariant;
-  duration?: number;
-};
-
-type ToastRecord = ToastOptions & { id: string };
-
-const EMPTY: ToastRecord[] = [];
-let toasts: ToastRecord[] = EMPTY;
-let count = 0;
-const listeners = new Set<() => void>();
-
-const emit = () => listeners.forEach((listener) => listener());
-
-const subscribe = (listener: () => void) => {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-};
-
-const isOptions = (input: unknown): input is ToastOptions =>
-  typeof input === "object" &&
-  input !== null &&
-  !Array.isArray(input) &&
-  !React.isValidElement(input);
-
-function dismiss(id?: string) {
-  toasts = id === undefined ? EMPTY : toasts.filter((item) => item.id !== id);
-  emit();
-}
-
-export const toast = Object.assign(
-  (input: React.ReactNode | ToastOptions): string => {
-    const options = isOptions(input) ? input : { title: input };
-    const id = options.id ?? `toast-${++count}`;
-    const record = { ...options, id };
-    toasts = toasts.some((item) => item.id === id)
-      ? toasts.map((item) => (item.id === id ? record : item))
-      : [...toasts, record];
-    emit();
-    return id;
-  },
-  { dismiss },
-);
-
 const toasterVariants = cva(
-  [
-    "pointer-events-none fixed inset-auto m-0 w-[min(24rem,calc(100%-2rem))] overflow-visible border-0 bg-transparent p-0",
-  ],
+  "pointer-events-none fixed inset-auto m-0 w-[min(24rem,calc(100%-2rem))] overflow-visible border-0 bg-transparent p-0",
   {
     variants: {
       position: {
@@ -86,9 +32,9 @@ const toastVariants = cva(
     variants: {
       variant: {
         default: "border-border bg-background text-foreground",
+        danger: "bg-danger-soft text-danger-soft-foreground",
         success: "bg-success-soft text-success-soft-foreground",
         warning: "bg-warning-soft text-warning-soft-foreground",
-        danger: "bg-danger-soft text-danger-soft-foreground",
         info: "bg-info-soft text-info-soft-foreground",
       },
       edge: {
@@ -101,34 +47,83 @@ const toastVariants = cva(
   },
 );
 
-type ToasterPosition =
-  | "top-start"
-  | "top-center"
-  | "top-end"
-  | "bottom-start"
-  | "bottom-center"
-  | "bottom-end";
+export type ToastOptions = {
+  id?: string;
+  title?: React.ReactNode;
+  description?: React.ReactNode;
+  action?: React.ReactNode;
+  duration?: number;
+  variant?: VariantProps<typeof toastVariants>["variant"];
+};
 
-type ToasterRadius = keyof typeof radius;
+type ToastRecord = ToastOptions & { id: string };
+
+const EMPTY: ToastRecord[] = [];
+let toasts = EMPTY;
+let count = 0;
+const listeners = new Set<() => void>();
+
+function update(next: ToastRecord[]) {
+  toasts = next;
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function isOptions(input: unknown): input is ToastOptions {
+  return (
+    typeof input === "object" &&
+    input !== null &&
+    !Array.isArray(input) &&
+    !React.isValidElement(input)
+  );
+}
+
+export function toast(input: React.ReactNode | ToastOptions): string {
+  const options = isOptions(input) ? input : { title: input };
+  const id = options.id ?? `toast-${++count}`;
+  const record = { ...options, id };
+  const isShown = toasts.some((item) => item.id === id);
+
+  update(
+    isShown
+      ? toasts.map((item) => (item.id === id ? record : item))
+      : [...toasts, record],
+  );
+  return id;
+}
+
+toast.dismiss = (id?: string) => {
+  update(id === undefined ? EMPTY : toasts.filter((item) => item.id !== id));
+};
+
+type ToasterPosition = NonNullable<
+  VariantProps<typeof toasterVariants>["position"]
+>;
 
 export type ToasterProps = Omit<
   React.HTMLAttributes<HTMLElement>,
   "children" | "popover"
-> & {
-  position?: ToasterPosition;
-  duration?: number;
-  radius?: ToasterRadius;
-  label?: string;
-  dismissLabel?: string;
-  ref?: React.Ref<HTMLElement>;
-};
+> &
+  Pick<VariantProps<typeof toastVariants>, "radius"> & {
+    position?: ToasterPosition;
+    duration?: number;
+    label?: string;
+    dismissLabel?: string;
+    ref?: React.Ref<HTMLElement>;
+  };
 
 export function Toaster({
   position = "bottom-end",
   duration = 5000,
-  radius = "base",
   label = "Notifications",
   dismissLabel = "Dismiss notification",
+  radius,
   ref,
   className,
   onPointerEnter,
@@ -143,21 +138,21 @@ export function Toaster({
     () => EMPTY,
   );
   const sectionRef = React.useRef<HTMLElement>(null);
-  const shown = React.useRef(0);
-  const returnFocus = React.useRef<HTMLElement | null>(null);
+  const shownCount = React.useRef(0);
+  const returnFocus = React.useRef<HTMLElement>(null);
   const focusOrigin = React.useCallback(() => returnFocus.current, []);
-  const [hovered, setHovered] = React.useState(false);
-  const [focused, setFocused] = React.useState(false);
+  const [isHovered, setIsHovered] = React.useState(false);
+  const [isFocused, setIsFocused] = React.useState(false);
   const edge = position.startsWith("top") ? "top" : "bottom";
 
-  React.useImperativeHandle(ref, () => sectionRef.current as HTMLElement);
+  React.useImperativeHandle(ref, () => sectionRef.current!, []);
 
   React.useEffect(() => {
     const section = sectionRef.current;
-    if (!section || typeof section.showPopover !== "function") return;
-    const raise = items.length > shown.current;
-    shown.current = items.length;
-    if (section.matches(":popover-open") && !raise) return;
+    if (!section?.showPopover) return;
+    const hasNew = items.length > shownCount.current;
+    shownCount.current = items.length;
+    if (section.matches(":popover-open") && !hasNew) return;
     section.hidePopover();
     section.showPopover();
   }, [items.length]);
@@ -165,27 +160,27 @@ export function Toaster({
   return (
     <section
       ref={sectionRef}
-      aria-label={label}
       popover="manual"
+      aria-label={label}
       className={cn(toasterVariants({ position }), className)}
       onPointerEnter={(event) => {
-        setHovered(true);
+        setIsHovered(true);
         onPointerEnter?.(event);
       }}
       onPointerLeave={(event) => {
-        setHovered(false);
+        setIsHovered(false);
         onPointerLeave?.(event);
       }}
       onFocus={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
           returnFocus.current = event.relatedTarget as HTMLElement | null;
         }
-        setFocused(true);
+        setIsFocused(true);
         onFocus?.(event);
       }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node)) {
-          setFocused(false);
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsFocused(false);
         }
         onBlur?.(event);
       }}
@@ -203,7 +198,7 @@ export function Toaster({
             key={item.id}
             item={item}
             duration={item.duration ?? duration}
-            paused={hovered || focused}
+            isPaused={isHovered || isFocused}
             focusOrigin={focusOrigin}
             dismissLabel={dismissLabel}
             className={cn(
@@ -216,28 +211,30 @@ export function Toaster({
   );
 }
 
-function ToastItem({
-  item,
-  duration,
-  paused,
-  focusOrigin,
-  dismissLabel,
-  className,
-}: {
+type ToastItemProps = {
   item: ToastRecord;
   duration: number;
-  paused: boolean;
+  isPaused: boolean;
   focusOrigin: () => HTMLElement | null;
   dismissLabel: string;
   className: string;
-}) {
+};
+
+function ToastItem({
+  item,
+  duration,
+  isPaused,
+  focusOrigin,
+  dismissLabel,
+  className,
+}: ToastItemProps) {
   const itemRef = React.useRef<HTMLLIElement>(null);
   const timer = React.useRef({ item, remaining: duration });
 
   React.useLayoutEffect(() => {
-    const element = itemRef.current;
+    const element = itemRef.current!;
     return () => {
-      if (!element?.contains(document.activeElement)) return;
+      if (!element.contains(document.activeElement)) return;
       const sibling =
         element.nextElementSibling ?? element.previousElementSibling;
       const target = sibling?.lastElementChild ?? focusOrigin();
@@ -253,14 +250,14 @@ function ToastItem({
       timer.current = { item, remaining: duration };
     }
     const current = timer.current;
-    if (paused || !Number.isFinite(current.remaining)) return;
+    if (isPaused || !Number.isFinite(current.remaining)) return;
     const started = Date.now();
-    const timeout = setTimeout(() => dismiss(item.id), current.remaining);
+    const timeout = setTimeout(() => toast.dismiss(item.id), current.remaining);
     return () => {
       clearTimeout(timeout);
       current.remaining -= Date.now() - started;
     };
-  }, [item, duration, paused]);
+  }, [item, duration, isPaused]);
 
   return (
     <li
@@ -279,7 +276,7 @@ function ToastItem({
         type="button"
         aria-label={dismissLabel}
         className="absolute end-2 top-2 inline-flex size-6 items-center justify-center opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
-        onClick={() => dismiss(item.id)}
+        onClick={() => toast.dismiss(item.id)}
       >
         <Icon size={14}>
           <path d="M18 6 6 18" />

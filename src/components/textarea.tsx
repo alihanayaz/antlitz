@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
-import { fieldBase, radius } from "./variants";
+import { fieldBase, fieldVariant, radius } from "./variants";
 
 const textareaVariants = cva(
   [
@@ -12,11 +12,7 @@ const textareaVariants = cva(
   ],
   {
     variants: {
-      variant: {
-        outline: "border-input",
-        soft: "bg-muted",
-        plain: "bg-transparent",
-      },
+      variant: fieldVariant,
       size: {
         sm: "min-h-14 px-2.5 py-0.5 md:py-1",
         md: "min-h-16 px-3 py-1.5 md:py-2",

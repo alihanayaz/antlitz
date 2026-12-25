@@ -11,12 +11,8 @@ const labelVariants = cva(
     "group-has-disabled/field:cursor-not-allowed group-has-disabled/field:opacity-50",
   ],
   {
-    variants: {
-      tone,
-    },
-    defaultVariants: {
-      tone: "base",
-    },
+    variants: { tone },
+    defaultVariants: { tone: "base" },
   },
 );
 
@@ -29,8 +25,8 @@ export type LabelProps = React.LabelHTMLAttributes<HTMLLabelElement> &
 
 export function Label({
   asChild = false,
-  tone,
   required = false,
+  tone,
   ref,
   className,
   children,

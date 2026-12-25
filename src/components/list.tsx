@@ -31,21 +31,21 @@ const listVariants = cva(
   },
 );
 
-export type ListProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> &
+export type ListProps = React.HTMLAttributes<HTMLElement> &
   VariantProps<typeof listVariants> & {
-    children: React.ReactNode;
     as?: "ul" | "ol";
     ref?: React.Ref<HTMLElement>;
+    children: React.ReactNode;
   };
 
 export function List({
-  children,
   as = "ul",
   variant,
   size,
   radius,
   ref,
   className,
+  children,
   ...props
 }: ListProps) {
   const Comp = as as React.ElementType;

@@ -1,6 +1,6 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { appendRefParam, cn, isExternalLink, isInternalLink } from "@/lib";
 
 const linkVariants = cva("wrap-break-word", {
@@ -10,15 +10,13 @@ const linkVariants = cva("wrap-break-word", {
       plain: "",
     },
   },
-  defaultVariants: {
-    variant: "default",
-  },
+  defaultVariants: { variant: "default" },
 });
 
 export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
   VariantProps<typeof linkVariants> & {
-    asChild?: boolean;
     as?: React.ElementType;
+    asChild?: boolean;
     href?: string;
     refValue?: string;
     newTabLabel?: string;
@@ -26,64 +24,43 @@ export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
   };
 
 export function Link({
+  as = "a",
   asChild = false,
-  as,
   href = "#",
   refValue,
   newTabLabel = "(opens in new tab)",
-  children,
   variant,
   target,
   rel,
   ref,
   className,
+  children,
   ...props
 }: LinkProps) {
   const isExternal = isExternalLink(href);
-  const classes = cn(
-    linkVariants({ variant }),
-    isExternal &&
-      variant !== "plain" &&
-      String.raw`after:content-['\00a0↗'_/_'']`,
-    className,
-  );
+  const isRouted = isInternalLink(href) && !href.startsWith("#");
+  const Comp = asChild ? Slot : isRouted ? as : "a";
+  const resolvedTarget = target ?? (isExternal ? "_blank" : undefined);
 
-  if (isExternal) {
-    const Comp = asChild ? Slot : "a";
-    const resolvedTarget = target ?? "_blank";
-    return (
-      <Comp
-        ref={ref}
-        href={refValue ? appendRefParam(href, refValue) : href}
-        target={resolvedTarget}
-        rel={rel ?? "noopener noreferrer"}
-        className={classes}
-        {...props}
-      >
-        {asChild || resolvedTarget !== "_blank" ? (
-          children
-        ) : (
-          <>
-            {children}
-            <span className="sr-only"> {newTabLabel}</span>
-          </>
-        )}
-      </Comp>
-    );
-  }
-
-  const routable = isInternalLink(href) && !href.startsWith("#");
-  const Comp = asChild ? Slot : routable ? (as ?? "a") : "a";
   return (
     <Comp
       ref={ref}
-      href={href}
-      target={target}
-      rel={rel}
-      className={classes}
+      href={isExternal && refValue ? appendRefParam(href, refValue) : href}
+      target={resolvedTarget}
+      rel={rel ?? (isExternal ? "noopener noreferrer" : undefined)}
+      className={cn(
+        linkVariants({ variant }),
+        isExternal &&
+          variant !== "plain" &&
+          String.raw`after:content-['\00a0↗'_/_'']`,
+        className,
+      )}
       {...props}
     >
-      {children}
+      <Slottable>{children}</Slottable>
+      {isExternal && resolvedTarget === "_blank" && !asChild && (
+        <span className="sr-only"> {newTabLabel}</span>
+      )}
     </Comp>
   );
 }

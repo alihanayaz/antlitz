@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
-import { fieldBase, radius } from "./variants";
+import { fieldBase, fieldVariant, radius } from "./variants";
 
 const inputVariants = cva(
   [
@@ -14,11 +14,7 @@ const inputVariants = cva(
   ],
   {
     variants: {
-      variant: {
-        outline: "border-input",
-        soft: "bg-muted",
-        plain: "bg-transparent",
-      },
+      variant: fieldVariant,
       size: {
         sm: "px-2.5 py-0.5 md:py-1 [&[type=color]]:h-7.5",
         md: "px-3 py-1.5 md:py-2 [&[type=color]]:h-9.5",
@@ -42,8 +38,8 @@ const slotVariants = cva(
   ],
   {
     variants: {
-      side: { start: "start-0", end: "end-0" },
       size: { sm: "px-2.5", md: "px-3", lg: "px-3.5" },
+      side: { start: "start-0", end: "end-0" },
     },
     defaultVariants: { size: "md" },
   },
@@ -65,11 +61,11 @@ export type InputProps = Omit<
   };
 
 export function Input({
+  start,
+  end,
   variant,
   size,
   radius,
-  start,
-  end,
   ref,
   className,
   ...props
@@ -91,11 +87,11 @@ export function Input({
 
   return (
     <span className="group/input inline-flex w-full">
-      <InputSlot side="start" size={size}>
+      <InputSlot size={size} side="start">
         {start}
       </InputSlot>
       {input}
-      <InputSlot side="end" size={size}>
+      <InputSlot size={size} side="end">
         {end}
       </InputSlot>
     </span>
@@ -103,13 +99,13 @@ export function Input({
 }
 
 function InputSlot({
-  side,
   size,
+  side,
   children,
 }: VariantProps<typeof slotVariants> & { children: React.ReactNode }) {
   return (
     <span className="relative">
-      <span className={slotVariants({ side, size })}>{children}</span>
+      <span className={slotVariants({ size, side })}>{children}</span>
     </span>
   );
 }

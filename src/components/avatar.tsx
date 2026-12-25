@@ -13,9 +13,9 @@ const avatarVariants = cva(
   {
     variants: {
       variant: {
+        solid: "bg-primary text-primary-foreground",
         soft: "bg-muted text-foreground-muted",
         outline: "border border-border text-foreground-muted",
-        solid: "bg-primary text-primary-foreground",
       },
       size: {
         sm: "size-7.5 text-xs",
@@ -45,9 +45,9 @@ export function Avatar({
   variant,
   size,
   radius,
-  children,
   ref,
   className,
+  children,
   ...props
 }: AvatarProps) {
   return (

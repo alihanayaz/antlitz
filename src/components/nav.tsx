@@ -2,17 +2,17 @@ import type * as React from "react";
 import { cn } from "@/lib";
 import { ListItems } from "./list-items";
 
-export type NavProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
-  children: React.ReactNode;
+export type NavProps = React.HTMLAttributes<HTMLElement> & {
   orientation?: "horizontal" | "vertical";
   ref?: React.Ref<HTMLElement>;
+  children: React.ReactNode;
 };
 
 export function Nav({
-  children,
   orientation = "horizontal",
   ref,
   className,
+  children,
   ...props
 }: NavProps) {
   return (
