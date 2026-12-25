@@ -58,9 +58,10 @@ test("a breadcrumb shortens a long current crumb instead of wrapping", async ({
 
       const lines = (element: Element) =>
         new Set(
-          [...element.querySelectorAll("li")].map((li) =>
-            Math.round(li.getBoundingClientRect().top),
-          ),
+          [...element.querySelectorAll("li")].map((li) => {
+            const { top, height } = li.getBoundingClientRect();
+            return Math.round(top + height / 2);
+          }),
         ).size;
       const truncated = (element: Element) => {
         const current = element.querySelector("li:last-child")!;

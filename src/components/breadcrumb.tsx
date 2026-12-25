@@ -29,6 +29,8 @@ export function Breadcrumb({
       aria-label={label}
       className={cn(
         "text-foreground-muted min-w-0 text-sm",
+        "[&_li>a]:py-0.75 [&_li>a]:transition-colors",
+        "[&_li>a:hover]:text-foreground",
         "[&_[aria-current]]:text-foreground [&_[aria-current]]:font-medium",
         className,
       )}
