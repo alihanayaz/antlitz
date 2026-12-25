@@ -43,6 +43,23 @@ export function Soft() {
   );
 }
 
+export function Sizes() {
+  return SIZES.map((size) => (
+    <Tabs key={size} defaultValue="one" variant="soft" size={size}>
+      <TabsList aria-label={`Size ${size}`}>
+        <TabsTrigger value="one">One</TabsTrigger>
+        <TabsTrigger value="two">Two</TabsTrigger>
+      </TabsList>
+      <TabsContent value="one">
+        <Text size="sm">The first panel.</Text>
+      </TabsContent>
+      <TabsContent value="two">
+        <Text size="sm">The second panel.</Text>
+      </TabsContent>
+    </Tabs>
+  ));
+}
+
 export function Vertical() {
   return (
     <Tabs defaultValue="general" orientation="vertical">
@@ -62,6 +79,23 @@ export function Vertical() {
       </TabsContent>
     </Tabs>
   );
+}
+
+export function Radius() {
+  return RADII.map((radius) => (
+    <Tabs key={radius} defaultValue="one" variant="soft" radius={radius}>
+      <TabsList aria-label={`Radius ${radius}`}>
+        <TabsTrigger value="one">One</TabsTrigger>
+        <TabsTrigger value="two">Two</TabsTrigger>
+      </TabsList>
+      <TabsContent value="one">
+        <Text size="sm">The first panel.</Text>
+      </TabsContent>
+      <TabsContent value="two">
+        <Text size="sm">The second panel.</Text>
+      </TabsContent>
+    </Tabs>
+  ));
 }
 
 export function Disabled() {
@@ -85,38 +119,4 @@ export function Disabled() {
       </TabsContent>
     </Tabs>
   );
-}
-
-export function Sizes() {
-  return SIZES.map((size) => (
-    <Tabs key={size} defaultValue="one" variant="soft" size={size}>
-      <TabsList aria-label={`Size ${size}`}>
-        <TabsTrigger value="one">One</TabsTrigger>
-        <TabsTrigger value="two">Two</TabsTrigger>
-      </TabsList>
-      <TabsContent value="one">
-        <Text size="sm">The first panel.</Text>
-      </TabsContent>
-      <TabsContent value="two">
-        <Text size="sm">The second panel.</Text>
-      </TabsContent>
-    </Tabs>
-  ));
-}
-
-export function Radius() {
-  return RADII.map((radius) => (
-    <Tabs key={radius} defaultValue="one" variant="soft" radius={radius}>
-      <TabsList aria-label={`Radius ${radius}`}>
-        <TabsTrigger value="one">One</TabsTrigger>
-        <TabsTrigger value="two">Two</TabsTrigger>
-      </TabsList>
-      <TabsContent value="one">
-        <Text size="sm">The first panel.</Text>
-      </TabsContent>
-      <TabsContent value="two">
-        <Text size="sm">The second panel.</Text>
-      </TabsContent>
-    </Tabs>
-  ));
 }

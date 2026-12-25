@@ -2,7 +2,7 @@ export const metadata = { title: "Copy Button" };
 
 # Copy Button
 
-A button that puts text on the clipboard and says whether that worked.
+A button that copies a text and says whether that worked.
 
 ```tsx
 import { CopyButton } from "antlitz";
@@ -12,10 +12,9 @@ import { CopyButton } from "antlitz";
 
 <PropsTable component="CopyButton" />
 
-`text` is what the button copies. What it says changes after a click, so the
-words come from `label`, `copiedLabel` and `failedLabel` and not from
-`children`. The other props are those of [Button](/components/button), such as
-`variant`, `size` and `disabled`.
+`text` is what the button copies. The words on the button change after a click,
+so set them with `label`, `copiedLabel` and `failedLabel` instead of `children`.
+The other props are those of [Button](/components/button).
 
 ## Usage
 
@@ -29,13 +28,10 @@ button reads "Copy failed".
 
 <Preview file="copy-button" name="Sizes" />
 
-It is small and outlined by default, because it usually sits in a row with what
-it copies.
-
 <Preview file="copy-button" name="IconSizes" />
 
-The icon sizes show an icon in place of the words, which then become the name
-that a screen reader announces.
+The icon sizes show an icon instead of the words. A screen reader still reads
+the words.
 
 ## Code blocks
 
@@ -53,10 +49,7 @@ In an [Input](/components/input#icons-units-and-buttons) it belongs in `end`.
 
 <Preview file="copy-button" name="Hook" />
 
-`useCopy` is the script behind the button, for when something else should do
-the copying. It returns `copy`, which takes the text, and `status`, which is
-`"idle"`, `"copied"` or `"failed"`. Show the result in an element with
-`role="status"`, so a screen reader announces it.
-
-A server component can render `CopyButton` as it is. `useCopy` is a hook, so it
-needs a client component.
+`useCopy` is the hook behind the button, for a client component of your own. It
+returns `copy`, which takes the text, and `status`, which is `"idle"`,
+`"copied"` or `"failed"`. Show the result in an element with `role="status"`, so
+a screen reader announces it.

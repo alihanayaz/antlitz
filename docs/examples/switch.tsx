@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Field, Label, Switch, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 export function Basic() {
   return (
@@ -14,36 +14,26 @@ export function Basic() {
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Switch size="sm" defaultChecked aria-label="Small" readOnly />
-      <Switch size="md" defaultChecked aria-label="Medium" readOnly />
-      <Switch size="lg" defaultChecked aria-label="Large" readOnly />
-    </>
-  );
+  return SIZES.map((size) => (
+    <Switch key={size} size={size} defaultChecked aria-label={size} />
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Switch
-      key={radius}
-      radius={radius}
-      defaultChecked
-      aria-label={radius}
-      readOnly
-    />
+    <Switch key={radius} radius={radius} defaultChecked aria-label={radius} />
   ));
 }
 
 export function States() {
   return (
     <>
+      <Switch defaultChecked aria-label="On" />
       <Switch aria-label="Off" />
-      <Switch defaultChecked aria-label="On" readOnly />
       <Switch disabled aria-label="Disabled" />
-      <Switch disabled defaultChecked aria-label="Disabled on" readOnly />
+      <Switch disabled defaultChecked aria-label="Disabled, on" />
       <Switch aria-invalid aria-label="Invalid" />
-      <Switch aria-invalid defaultChecked aria-label="Invalid on" readOnly />
+      <Switch aria-invalid defaultChecked aria-label="Invalid, on" />
     </>
   );
 }

@@ -2,116 +2,92 @@ export const metadata = { title: "Dialog" };
 
 # Dialog
 
-A modal window over the page. Renders a native `dialog`, so the backdrop,
-moving focus in, Escape, returning focus to the trigger and making the page
-behind inert all come from the platform.
+A modal window over the page. Renders a native `dialog`, so the browser moves
+focus in and back, closes it on Escape and keeps the page behind it out of
+reach.
 
 ```tsx
 import { Dialog } from "antlitz";
 ```
 
-A `Button` opens it with an invoker command that names the dialog's `id`,
-and another inside it closes it.
+A `Button` opens it with a command that names the dialog's `id`, and another one
+inside closes it.
 
 ```tsx
 <Button command="show-modal" commandFor="rename">Rename</Button>
 <Dialog id="rename" title="Rename project">…</Dialog>
 ```
 
-This also works in browsers without invoker commands, such as Safari before
-26.2.
+This also works in browsers that don't know these commands, such as Safari
+before 26.2.
 
 ## API
 
 <PropsTable component="Dialog" />
 
-`title` and `description` are wired to the dialog with generated ids, so a
-screen reader announces the title as the dialog's name and reads the
-description when it opens. `actions` is a row at the end for the buttons.
-Every remaining prop reaches the `dialog` element.
+`title` names the dialog, and `description` is read when it opens. `actions` is
+a row for the buttons at the end.
 
 ## Usage
 
 <Preview file="dialog" name="Basic" />
 
-Focus moves to the first control in the dialog when it opens and back to the
-button that opened it when it closes. The page behind cannot be clicked or
-tabbed into while it is open.
+`command="close"` leaves the button's `value` in the dialog's `returnValue`, so
+a listener for `close` can tell Delete from Cancel.
 
-`command="close"` closes the dialog and leaves the button's `value` in the
-dialog's `returnValue`, so a script listening for `close` can tell Delete from
-Cancel.
-
-The dialog and its backdrop fade in and out, unless the reader asks for reduced
-motion. Browsers that cannot keep a closing dialog in the top layer skip the
-fade out.
-
-## Forms
-
-<Preview file="dialog" name="Form" />
-
-A form with `method="dialog"` closes the dialog when it is submitted, after
-the browser's own validation passes — an empty required field keeps it open.
-The Save button sits in `actions`, outside the form, and reaches it through
-the native `form` attribute.
-
-## Dismissing
-
-<Preview file="dialog" name="Dismiss" />
-
-Escape always closes a dialog. `closedby="any"` lets a click on the backdrop
-close it too, which suits dialogs that only show something. Leave it off where
-closing by accident would lose the reader's work. It works in browsers without
-`closedby` as well.
-
-## Opening from state
-
-<Preview file="dialog" name="State" />
-
-`open` and `onOpenChange` tie the dialog to your own state, for when something
-other than a button opens it, or when it should close only after some work is
-done. `onOpenChange` also hears of every other way in and out: a command,
-Escape, a click on the backdrop, a form, or `showModal()` and `close()` on a
-`ref`.
-
-By then the dialog has already closed. To keep it open, for example while
-there are unsaved changes, stop the request before it with
-`onCancel={(event) => event.preventDefault()}`.
-
-Leave the dialog in place and change `open`, rather than adding and removing
-it, so it can fade out.
+The page behind doesn't scroll while a dialog is open. The dialog fades in and
+out, unless the reader asks for reduced motion.
 
 ## Sizes
 
 <Preview file="dialog" name="Sizes" />
 
-Size sets the width and the padding together. Every size keeps a 16px margin
-on each side, so on a phone the dialog fills the screen without touching its
-edges.
+Size sets the width and the padding. On a phone, every size fills the width and
+keeps a margin of 16 pixels.
 
 ## Sides
 
 <Preview file="dialog" name="Sides" layout="row" />
 
-`side` turns the dialog into a panel along one edge: a menu, filters,
-settings. It fills that edge and slides in from it, and the edge it touches
-drops its border. `start` and `end` take their width from `size` and follow the
-writing direction, so in a right-to-left page `start` is the right edge. `top`
-and `bottom` span the full width. Everything else stays a dialog: focus, Escape,
-the backdrop and `closedby`.
+`side` turns the dialog into a panel along one edge, for a menu, filters or
+settings. `start` and `end` follow the writing direction and take their width
+from `size`. `top` and `bottom` are as wide as the screen.
 
 ## Radius
 
 <Preview file="dialog" name="Radius" />
 
-## Scrolling
+## Forms
 
-A modal dialog makes the page inert, but browsers still let the page scroll
-under it. `theme.css` holds the page still while any modal dialog is open, so
-there is nothing to add.
+<Preview file="dialog" name="Form" />
 
-## Not a popover
+A form with `method="dialog"` closes the dialog when it is submitted. An empty
+required field keeps it open. The Save button is in `actions`, outside the form,
+and reaches it through the native `form` attribute.
 
-A `Popover` floats beside its trigger and leaves the page usable. A dialog
-takes over until it is dealt with. Reach for a dialog when the reader has to
-answer before going on.
+## Dismissing
+
+<Preview file="dialog" name="Dismiss" />
+
+Escape always closes a dialog. With `closedby="any"`, a click outside closes it
+too, which suits a dialog that only shows something. Leave it off where closing
+by accident would lose work.
+
+## Opening from state
+
+<Preview file="dialog" name="State" />
+
+`open` and `onOpenChange` tie the dialog to your own state, for a dialog that no
+button opens or that closes only when some work is done. `onOpenChange` is also
+called when a command, Escape, a click outside or a form opens or closes it.
+
+To keep the dialog open, for example while there are unsaved changes, stop the
+request to close it with `onCancel={(event) => event.preventDefault()}`.
+
+Leave the dialog in the page and change `open`, instead of adding and removing
+it, so that it can fade out.
+
+## Related
+
+A [Popover](/components/popover) floats beside its button and leaves the page
+usable. Use a dialog when the reader has to answer before going on.

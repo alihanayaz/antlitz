@@ -1,5 +1,7 @@
 import { Badge, Button, Link, List, Text } from "antlitz";
-import { SIZES } from "./shared";
+import { BOX_RADII, SIZES } from "./shared";
+
+const VARIANTS = ["outline", "plain"] as const;
 
 export function Basic() {
   return (
@@ -9,6 +11,33 @@ export function Basic() {
       <Text>Univers</Text>
     </List>
   );
+}
+
+export function Variants() {
+  return VARIANTS.map((variant) => (
+    <List key={variant} variant={variant}>
+      <Text>{variant}</Text>
+      <Text>{variant}</Text>
+    </List>
+  ));
+}
+
+export function Sizes() {
+  return SIZES.map((size) => (
+    <List key={size} size={size}>
+      <Text>{size}</Text>
+      <Text>{size}</Text>
+    </List>
+  ));
+}
+
+export function Radius() {
+  return BOX_RADII.map((radius) => (
+    <List key={radius} radius={radius}>
+      <Text>{radius}</Text>
+      <Text>{radius}</Text>
+    </List>
+  ));
 }
 
 export function Links() {
@@ -63,28 +92,4 @@ export function Actions() {
       </div>
     </List>
   );
-}
-
-export function Variants() {
-  return (
-    <>
-      <List>
-        <Text>Outline</Text>
-        <Text>Outline</Text>
-      </List>
-      <List variant="plain">
-        <Text>Plain</Text>
-        <Text>Plain</Text>
-      </List>
-    </>
-  );
-}
-
-export function Sizes() {
-  return SIZES.map((size) => (
-    <List key={size} size={size}>
-      <Text>{size}</Text>
-      <Text>{size}</Text>
-    </List>
-  ));
 }

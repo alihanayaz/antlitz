@@ -2,8 +2,7 @@ export const metadata = { title: "Alert" };
 
 # Alert
 
-A short message about the state of the page or an action. Renders a plain
-`div` — no role, no live region — unless `live` asks for one.
+A short message about the state of the page or the result of an action.
 
 ```tsx
 import { Alert } from "antlitz";
@@ -13,17 +12,13 @@ import { Alert } from "antlitz";
 
 <PropsTable component="Alert" />
 
-`live` defaults to `off`. `polite` gives the alert `role="status"` and
-`assertive` gives it `role="alert"`. Each role implies its own `aria-live`, so
-nothing else needs setting, and an explicit `role` takes precedence over
-`live`.
+`live` announces an alert that appears after the page has loaded. `polite` sets
+`role="status"` and waits for a pause, which suits "Changes saved". `assertive`
+sets `role="alert"` and interrupts, so keep it for something the reader must act
+on.
 
-Use `polite` for a message that appears after load — a save confirmation — so
-a screen reader announces it without interrupting. Reserve `assertive` for
-content the user must act on.
-
-An alert present on first render needs no live region: it is read as part of
-the page.
+An alert that is there from the start needs neither, because it is read with the
+rest of the page.
 
 ## Variants
 
@@ -45,6 +40,4 @@ the page.
 
 <Preview file="alert" name="Composition" />
 
-Alert is a flex row aligned to the top, and any direct `svg` child is set to
-one line height — so an icon lines up with the first line of text rather than
-centring against the whole block.
+Alert is a row, and an icon in it lines up with the first line of the text.

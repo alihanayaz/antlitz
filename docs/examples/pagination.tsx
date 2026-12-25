@@ -16,30 +16,6 @@ export function Basic() {
   );
 }
 
-export function Truncated() {
-  return (
-    <Pagination>
-      <Link href="?page=1" variant="plain">
-        1
-      </Link>
-      <span aria-hidden="true">…</span>
-      <Link href="?page=6" variant="plain">
-        6
-      </Link>
-      <Link href="?page=7" variant="plain" aria-current="page">
-        7
-      </Link>
-      <Link href="?page=8" variant="plain">
-        8
-      </Link>
-      <span aria-hidden="true">…</span>
-      <Link href="?page=20" variant="plain">
-        20
-      </Link>
-    </Pagination>
-  );
-}
-
 export function PrevNext() {
   return (
     <Pagination>
@@ -84,6 +60,30 @@ export function Edges() {
         <Icon size={16}>
           <path d="m9 18 6-6-6-6" />
         </Icon>
+      </Link>
+    </Pagination>
+  );
+}
+
+export function Truncated() {
+  return (
+    <Pagination>
+      <Link href="?page=1" variant="plain">
+        1
+      </Link>
+      <span aria-hidden="true">…</span>
+      <Link href="?page=6" variant="plain">
+        6
+      </Link>
+      <Link href="?page=7" variant="plain" aria-current="page">
+        7
+      </Link>
+      <Link href="?page=8" variant="plain">
+        8
+      </Link>
+      <span aria-hidden="true">…</span>
+      <Link href="?page=20" variant="plain">
+        20
       </Link>
     </Pagination>
   );

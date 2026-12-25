@@ -9,6 +9,7 @@ import {
   Text,
   useCopy,
 } from "antlitz";
+import { ICON_SIZES, SIZES } from "./shared";
 
 const COMMAND = "pnpm add antlitz";
 const LINK = "https://antlitz.vercel.app";
@@ -18,13 +19,13 @@ export function Basic() {
 }
 
 export function Sizes() {
-  return (["xs", "sm", "md", "lg"] as const).map((size) => (
+  return (["xs", ...SIZES] as const).map((size) => (
     <CopyButton key={size} size={size} text={COMMAND} />
   ));
 }
 
 export function IconSizes() {
-  return (["icon-sm", "icon", "icon-lg"] as const).map((size) => (
+  return ICON_SIZES.map((size) => (
     <CopyButton key={size} size={size} text={COMMAND} />
   ));
 }

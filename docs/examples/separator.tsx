@@ -1,6 +1,6 @@
 import { Separator, Text } from "antlitz";
 
-export function Horizontal() {
+export function Basic() {
   return (
     <>
       <Text size="sm">Above</Text>

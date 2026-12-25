@@ -1,5 +1,7 @@
 import { Disclosure, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
+
+const VARIANTS = ["soft", "outline", "plain"] as const;
 
 export function Basic() {
   return (
@@ -12,65 +14,34 @@ export function Basic() {
 }
 
 export function Variants() {
-  return (
-    <>
-      <Disclosure summary="Outline">
-        <Text size="sm" tone="muted">
-          The default.
-        </Text>
-      </Disclosure>
-      <Disclosure variant="soft" summary="Soft">
-        <Text size="sm" tone="muted">
-          A muted fill instead of a border.
-        </Text>
-      </Disclosure>
-      <Disclosure variant="plain" summary="Plain">
-        <Text size="sm" tone="muted">
-          No chrome at all.
-        </Text>
-      </Disclosure>
-    </>
-  );
+  return VARIANTS.map((variant) => (
+    <Disclosure key={variant} variant={variant} summary={variant}>
+      The {variant} variant.
+    </Disclosure>
+  ));
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Disclosure size="sm" summary="Small">
-        <Text size="sm" tone="muted">
-          Tighter padding.
-        </Text>
-      </Disclosure>
-      <Disclosure size="md" summary="Medium">
-        <Text size="sm" tone="muted">
-          The default.
-        </Text>
-      </Disclosure>
-      <Disclosure size="lg" summary="Large">
-        <Text size="sm" tone="muted">
-          Roomier padding.
-        </Text>
-      </Disclosure>
-    </>
-  );
+  return SIZES.map((size) => (
+    <Disclosure key={size} size={size} summary={size}>
+      The {size} padding.
+    </Disclosure>
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
     <Disclosure key={radius} radius={radius} summary={radius}>
-      <Text size="sm" tone="muted">
-        radius=&quot;{radius}&quot;
-      </Text>
+      The {radius} radius.
     </Disclosure>
   ));
 }
 
 export function Open() {
   return (
-    <Disclosure open summary="Open on first render">
+    <Disclosure open summary="How do I return an item?">
       <Text size="sm" tone="muted">
-        The native `open` attribute decides the initial state, so the server
-        renders it already expanded.
+        Print the label from your order page and send the item back.
       </Text>
     </Disclosure>
   );

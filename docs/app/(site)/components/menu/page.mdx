@@ -2,9 +2,8 @@ export const metadata = { title: "Menu" };
 
 # Menu
 
-A list of actions that opens from a button. Built on a native popover: the
-trigger opens and closes it with `popovertarget`, and Escape and clicking away
-come from the platform.
+A list of actions that opens from a button. It is built on
+[Popover](/components/popover), so Escape and a click outside close it.
 
 ```tsx
 import {
@@ -26,53 +25,46 @@ import {
 
 <PropsTable component="MenuItem" />
 
-`MenuTrigger` is a `Button` and takes all of its props. `MenuContent` is a
-`Popover`, so `side`, `align`, `variant` and `radius` place and style it. A
-`MenuItem` runs its `onClick` and then closes the menu; call
-`event.preventDefault()` in the handler to keep it open.
+`MenuTrigger` takes the props of [Button](/components/button) and `MenuContent`
+those of [Popover](/components/popover). A `MenuItem` closes the menu after its
+`onClick`. Call `event.preventDefault()` there to keep it open.
 
 ## Usage
 
 <Preview file="menu" name="Basic" />
 
-The trigger is announced as a button that opens a menu, and as expanded while
-it is open. Opening it moves focus to the first item. The arrow keys move
-between items, Home and End jump to either end, and typing a letter moves to
-the next item that starts with it. Escape closes the menu and returns focus
-to the trigger; Tab closes it and moves on.
+Focus moves to the first item when the menu opens. The arrow keys move between
+the items, Home and End go to the first and the last, and a letter goes to the
+next item that starts with it. Escape closes the menu and returns to the button,
+and Tab closes it and moves on.
 
-From the trigger, Down opens the menu on its first item and Up on its last.
-
-## Icons
-
-<Preview file="menu" name="Icons" />
-
-An icon in an item is sized for you. A trigger with only an icon needs an
-`aria-label`, as any icon button does.
-
-## Links
-
-<Preview file="menu" name="Links" />
-
-With `asChild`, the item's element comes from its child, so a link in a menu
-stays a link — it can be opened in a new tab and announces where it goes —
-while it moves and closes like any other item.
-
-## Disabled
-
-<Preview file="menu" name="Disabled" />
-
-A disabled item is announced as unavailable, cannot be chosen, and the arrow
-keys pass over it.
+On the button, Down opens the menu at the first item and Up at the last.
 
 ## Placement
 
 <Preview file="menu" name="Placement" />
 
-## Menu or popover
+## Disabled
 
-A menu is a set of commands, each a single choice that closes it. When the
-panel holds anything else — a form, a few settings, text to read — use a
-`Popover`, where Tab moves through the content in order. The arrow-key
-movement and the `menu` role are what Menu adds, and they only fit a list of
-commands.
+<Preview file="menu" name="Disabled" />
+
+The arrow keys pass over a disabled item.
+
+## Icons
+
+<Preview file="menu" name="Icons" />
+
+An icon in an item gets its size from the menu. A trigger with only an icon
+needs an `aria-label`.
+
+## Links
+
+<Preview file="menu" name="Links" />
+
+With `asChild`, an item can be a link. It still opens in a new tab when the
+reader wants that, and it moves and closes like any other item.
+
+## Related
+
+A menu holds only actions. For anything else, such as a form, settings or text,
+use [Popover](/components/popover).

@@ -11,9 +11,7 @@ import {
   MenuItem,
   MenuTrigger,
 } from "antlitz";
-import { RADII, SIZES } from "./shared";
-
-const SIDES = ["start", "end", "top", "bottom"] as const;
+import { RADII, SIDES, SIZES } from "./shared";
 
 export function Basic() {
   return (
@@ -48,6 +46,74 @@ export function Basic() {
       />
     </>
   );
+}
+
+export function Sizes() {
+  return SIZES.map((size) => (
+    <div key={size}>
+      <Button
+        variant="outline"
+        command="show-modal"
+        commandFor={`dialog-size-${size}`}
+      >
+        {size}
+      </Button>
+      <Dialog
+        id={`dialog-size-${size}`}
+        size={size}
+        closedby="any"
+        title={`Size ${size}`}
+        description="Width and padding grow together."
+      />
+    </div>
+  ));
+}
+
+export function Sides() {
+  return SIDES.map((side) => (
+    <div key={side}>
+      <Button
+        variant="outline"
+        command="show-modal"
+        commandFor={`dialog-side-${side}`}
+      >
+        {side}
+      </Button>
+      <Dialog
+        id={`dialog-side-${side}`}
+        side={side}
+        closedby="any"
+        title="Filters"
+        description="A panel along one edge of the screen."
+        actions={
+          <Button command="close" commandFor={`dialog-side-${side}`}>
+            Done
+          </Button>
+        }
+      />
+    </div>
+  ));
+}
+
+export function Radius() {
+  return RADII.map((radius) => (
+    <div key={radius}>
+      <Button
+        variant="outline"
+        radius={radius}
+        command="show-modal"
+        commandFor={`dialog-radius-${radius}`}
+      >
+        {radius}
+      </Button>
+      <Dialog
+        id={`dialog-radius-${radius}`}
+        radius={radius}
+        closedby="any"
+        title={`Radius ${radius}`}
+      />
+    </div>
+  ));
 }
 
 export function Form() {
@@ -120,72 +186,4 @@ export function State() {
       />
     </>
   );
-}
-
-export function Sizes() {
-  return SIZES.map((size) => (
-    <div key={size}>
-      <Button
-        variant="outline"
-        command="show-modal"
-        commandFor={`dialog-size-${size}`}
-      >
-        {size}
-      </Button>
-      <Dialog
-        id={`dialog-size-${size}`}
-        size={size}
-        closedby="any"
-        title={`Size ${size}`}
-        description="Width and padding grow together."
-      />
-    </div>
-  ));
-}
-
-export function Sides() {
-  return SIDES.map((side) => (
-    <div key={side}>
-      <Button
-        variant="outline"
-        command="show-modal"
-        commandFor={`dialog-side-${side}`}
-      >
-        {side}
-      </Button>
-      <Dialog
-        id={`dialog-side-${side}`}
-        side={side}
-        closedby="any"
-        title="Filters"
-        description="A panel along one edge of the screen."
-        actions={
-          <Button command="close" commandFor={`dialog-side-${side}`}>
-            Done
-          </Button>
-        }
-      />
-    </div>
-  ));
-}
-
-export function Radius() {
-  return RADII.map((radius) => (
-    <div key={radius}>
-      <Button
-        variant="outline"
-        radius={radius}
-        command="show-modal"
-        commandFor={`dialog-radius-${radius}`}
-      >
-        {radius}
-      </Button>
-      <Dialog
-        id={`dialog-radius-${radius}`}
-        radius={radius}
-        closedby="any"
-        title={`Radius ${radius}`}
-      />
-    </div>
-  ));
 }

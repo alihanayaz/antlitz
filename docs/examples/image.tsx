@@ -9,7 +9,7 @@ export function Basic() {
 
 export function Fallback() {
   return (
-    <div className="flex items-start gap-4">
+    <>
       <Image
         src="/does-not-exist.jpg"
         fallback={PLACEHOLDER}
@@ -22,6 +22,6 @@ export function Fallback() {
         alt="An empty source"
         className="w-40"
       />
-    </div>
+    </>
   );
 }

@@ -2,45 +2,41 @@ export const metadata = { title: "Icon" };
 
 # Icon
 
-An SVG wrapper. It sets the viewBox, sizing, and stroke defaults so icon paths
-can be dropped in as children.
+An SVG with the viewBox, size and stroke already set, so you only add the paths.
 
 ```tsx
 import { Icon } from "antlitz";
+```
+
+antlitz has no icon set of its own. Copy the paths from any library, or pass its
+component to `as`.
+
+```tsx
+<Icon as={Camera} size={16} />
 ```
 
 ## API
 
 <PropsTable component="Icon" />
 
-`size` is a number in pixels rather than a variant name, because icons are
-sized to the text beside them rather than to a scale.
-
-`as` renders a different component while keeping Icon's props — how an icon
-from a library like `lucide-react` inherits the system's sizing and stroke
-treatment.
+`size` is in pixels, because an icon follows the text beside it and not a scale.
 
 ## Variants
 
 <Preview file="icon" name="Variants" />
 
-`stroke` sets `fill-none stroke-current` with a 2px round-capped stroke, `fill`
-sets `fill-current stroke-none`, and `plain` leaves both alone for
-multi-colour artwork. In a
-[forced colors mode](/styles/theme#forced-colors) the first two take the
-reader's text colour, and `plain` keeps its own.
+`stroke` draws lines and `fill` solid shapes, both in the colour of the text.
+`plain` leaves the colours to you.
 
 ## Sizes
 
 <Preview file="icon" name="Sizes" />
 
-Children are raw SVG elements — `path`, `circle`, `rect` — drawn on a 24×24
-viewBox. antlitz ships no icon set; use any library's paths, or your own.
+The paths are drawn on a grid of 24 by 24, as in most icon sets.
 
 ## Accessibility
 
 <Preview file="icon" name="Accessibility" />
 
-An Icon is `aria-hidden` unless given an `aria-label`, so decorative icons
-beside text are skipped rather than announced twice. Label it only when the
-icon is the sole content of a control.
+Screen readers skip an Icon without an `aria-label`. When a button shows only an
+icon, label the button. Label the icon itself only when it stands alone.

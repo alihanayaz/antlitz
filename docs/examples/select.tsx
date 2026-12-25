@@ -1,44 +1,28 @@
 import { Field, Select } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
+const VARIANTS = ["soft", "outline", "plain"] as const;
+
 export function Variants() {
-  return (
-    <>
-      {(["outline", "soft", "plain"] as const).map((variant) => (
-        <Select
-          key={variant}
-          aria-label={variant}
-          variant={variant}
-          defaultValue={variant}
-        >
-          <option value={variant}>{variant}</option>
-        </Select>
-      ))}
-    </>
-  );
+  return VARIANTS.map((variant) => (
+    <Select key={variant} variant={variant} aria-label={variant}>
+      <option>{variant}</option>
+    </Select>
+  ));
 }
 
 export function Sizes() {
-  return (
-    <>
-      {SIZES.map((size) => (
-        <Select key={size} aria-label={size} size={size} defaultValue={size}>
-          <option value={size}>{size}</option>
-        </Select>
-      ))}
-    </>
-  );
+  return SIZES.map((size) => (
+    <Select key={size} size={size} aria-label={size}>
+      <option>{size}</option>
+    </Select>
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Select
-      key={radius}
-      aria-label={radius}
-      radius={radius}
-      defaultValue={radius}
-    >
-      <option value={radius}>{radius}</option>
+    <Select key={radius} radius={radius} aria-label={radius}>
+      <option>{radius}</option>
     </Select>
   ));
 }
@@ -46,20 +30,15 @@ export function Radius() {
 export function States() {
   return (
     <>
-      <Select aria-label="Disabled" disabled defaultValue="a">
-        <option value="a">Disabled</option>
+      <Select disabled aria-label="Disabled">
+        <option>Disabled</option>
       </Select>
-      <Select aria-label="Invalid" aria-invalid defaultValue="a">
-        <option value="a">Invalid</option>
+      <Select aria-invalid aria-label="Invalid">
+        <option>Invalid</option>
       </Select>
-      <Select
-        aria-label="Multiple"
-        multiple
-        defaultValue={["a"]}
-        className="h-auto"
-      >
-        <option value="a">Multiple</option>
-        <option value="b">No chevron</option>
+      <Select multiple aria-label="Multiple" className="h-auto">
+        <option>Multiple</option>
+        <option>No chevron</option>
       </Select>
     </>
   );

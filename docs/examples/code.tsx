@@ -26,8 +26,7 @@ export function Sizes() {
 export function InText() {
   return (
     <Text size="lg">
-      Run <Code>pnpm add antlitz</Code> and it picks up the surrounding type
-      scale.
+      Run <Code>pnpm add antlitz</Code> to install it.
     </Text>
   );
 }

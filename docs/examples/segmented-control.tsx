@@ -69,6 +69,22 @@ export function Radius() {
   ));
 }
 
+export function Disabled() {
+  return (
+    <SegmentedControl aria-label="Plan">
+      <SegmentedControlItem name="plan" value="free" defaultChecked>
+        Free
+      </SegmentedControlItem>
+      <SegmentedControlItem name="plan" value="pro">
+        Pro
+      </SegmentedControlItem>
+      <SegmentedControlItem name="plan" value="team" disabled>
+        Team
+      </SegmentedControlItem>
+    </SegmentedControl>
+  );
+}
+
 export function Icons() {
   return (
     <SegmentedControl aria-label="Text alignment">
@@ -91,22 +107,6 @@ export function Icons() {
         <Icon size={16}>
           <path d="M4 6h16M10 12h10M6 18h14" />
         </Icon>
-      </SegmentedControlItem>
-    </SegmentedControl>
-  );
-}
-
-export function Disabled() {
-  return (
-    <SegmentedControl aria-label="Plan">
-      <SegmentedControlItem name="plan" value="free" defaultChecked>
-        Free
-      </SegmentedControlItem>
-      <SegmentedControlItem name="plan" value="pro">
-        Pro
-      </SegmentedControlItem>
-      <SegmentedControlItem name="plan" value="team" disabled>
-        Team
       </SegmentedControlItem>
     </SegmentedControl>
   );

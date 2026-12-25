@@ -1,13 +1,15 @@
 # ![antlitz](docs/public/logo-tile.svg)
 
-A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.
+A minimal neo-grotesque design system with atomic components and design tokens.
+Built for React and Tailwind CSS.
 
-**Under heavy development.** The API is unstable and minor releases may contain breaking changes.
+**Under heavy development.** The API is unstable, and minor releases may contain
+breaking changes.
 
 ## Requirements
 
-React 19 and Tailwind CSS 4.1 or later. Next.js 15 or 16 is optional. The
-`init` command needs Node.js 22 or later.
+React 19 and Tailwind CSS 4.1 or later. Next.js 15 or 16 is optional. The `init`
+command needs Node.js 22 or later.
 
 ## Installation
 
@@ -15,9 +17,8 @@ React 19 and Tailwind CSS 4.1 or later. Next.js 15 or 16 is optional. The
 pnpm dlx antlitz init
 ```
 
-`init` installs the package and wires up Tailwind CSS v4 and the theme import
-in a Next.js or Vite project.
-To do it by hand:
+`init` installs the package and adds Tailwind CSS v4 and the theme to a Next.js
+or Vite project. To do it by hand:
 
 ```sh
 pnpm add antlitz
@@ -38,12 +39,11 @@ export function Save() {
 }
 ```
 
-In a Next.js app, import `Link` and `Image` from `antlitz/next` so they render
-through `next/link` and `next/image`.
+In a Next.js app, import from `antlitz/next`. It has the same components and
+renders `Link` and `Image` through `next/link` and `next/image`.
 
-For long-form content rendered from data — markdown, MDX, a CMS field — import
-the Typeset stylesheet and wrap the output in an element with the `typeset`
-class.
+For long texts from markdown or a CMS, import the Typeset stylesheet and put the
+content in an element with the `typeset` class.
 
 ```css
 @import "antlitz/typeset.css";
@@ -51,17 +51,16 @@ class.
 
 ## Documentation
 
-**[antlitz.vercel.app](https://antlitz.vercel.app)** — every component has a page
-with live examples, its full API, and usage notes.
+[antlitz.vercel.app](https://antlitz.vercel.app) has a page for every component,
+with live examples and its full API. The source is in [`docs/`](./docs).
 
-The docs app lives in [`docs/`](./docs) and is versioned with the package.
-
-Release notes live in the [changelog](./CHANGELOG.md).
+The [changelog](./CHANGELOG.md) lists what changed in every release.
 
 ## Unpublished versions
 
-`0.0.0`–`0.9.0` were unpublished from npm and cannot be restored. Upgrade to `0.10.0` or later.
+`0.0.0`–`0.9.0` were unpublished from npm and cannot be restored. Upgrade to
+`0.10.0` or later.
 
 ## License
 
-Licensed under the [MIT license](./LICENSE).
+[MIT](./LICENSE)

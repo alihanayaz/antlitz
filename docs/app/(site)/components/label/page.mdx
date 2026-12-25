@@ -2,8 +2,8 @@ export const metadata = { title: "Label" };
 
 # Label
 
-Names a control. Renders a native `label`, so clicking it focuses or toggles
-the control it points at.
+The name of a control. Renders a native `label`, so a click on it reaches the
+control.
 
 ```tsx
 import { Label } from "antlitz";
@@ -17,8 +17,8 @@ import { Label } from "antlitz";
 
 <Preview file="label" name="Basic" layout="col" />
 
-`htmlFor` must match the control's `id`. `Field` wires this for you — reach for
-`Label` directly only when composing a layout `Field` does not cover.
+`htmlFor` takes the `id` of the control. [Field](/components/field) connects the
+two for you, so use Label on its own only in a layout that Field doesn't cover.
 
 ## Tones
 
@@ -28,26 +28,18 @@ import { Label } from "antlitz";
 
 <Preview file="label" name="Required" layout="col" />
 
-The asterisk is presentational — set `required` on the control itself for the
-browser to enforce it.
-
-## Composition
-
-<Preview file="label" name="Composition" layout="col" />
-
-Label is a flex row with a gap, so badges and hints sit alongside the text
-without extra wrappers.
-
-`asChild` merges its styling onto a child instead of rendering a `label` —
-which is how `Fieldset` renders a `legend` matching every other label.
+The asterisk is only a mark. Set `required` on the control too, so the browser
+checks it.
 
 ## Disabled
 
 <Preview file="label" name="Disabled" layout="col" />
 
-A Label dims when the control inside its `Field` is disabled, including when a
-surrounding `Fieldset` disables the whole group.
+A label dims when the control in its `Field` is disabled, and when a surrounding
+`Fieldset` is.
 
-This works through `group-has-disabled/field`, which looks _downward_ for a
-disabled control. A sibling selector could not: the input is wrapped by
-Checkbox, Radio and Switch, and in a vertical `Field` the label comes first.
+## Composition
+
+<Preview file="label" name="Composition" layout="col" />
+
+Label is a row with a gap, so a badge or a hint sits beside the text.

@@ -2,8 +2,7 @@ export const metadata = { title: "Fieldset" };
 
 # Fieldset
 
-Groups related controls under one legend. Renders a native `fieldset`, so
-`disabled` cascades to every control inside it.
+Groups related controls under one legend. Renders a native `fieldset`.
 
 ```tsx
 import { Fieldset } from "antlitz";
@@ -13,9 +12,8 @@ import { Fieldset } from "antlitz";
 
 <PropsTable component="Fieldset" />
 
-The props mirror `Field` — `legend` where Field has `label`. `required` is
-presentational here: a `fieldset` has no required attribute, and nothing is
-propagated to the children.
+The props are those of [Field](/components/field), with `legend` in place of
+`label`. `required` only marks the legend, so set it on the controls too.
 
 ## Usage
 
@@ -25,36 +23,26 @@ propagated to the children.
 
 <Preview file="fieldset" name="Orientation" />
 
-## Validation
-
-<Preview file="fieldset" name="Validation" />
-
-The error is wired to the fieldset through `aria-describedby`, so it is
-announced when focus enters the group.
-
-Fieldset does not set `aria-invalid` on individual controls — it never inspects
-its children, which may be nested arbitrarily deep. Set it per control, or let
-a form library do it.
-
 ## Disabled
 
 <Preview file="fieldset" name="Disabled" />
 
-`disabled` disables every control inside natively. The legend and labels dim to
-match.
+`disabled` turns off every control inside and dims the legend and the labels.
+
+## Validation
+
+<Preview file="fieldset" name="Validation" />
+
+A screen reader reads the `error` when focus enters the group. Fieldset doesn't
+change the controls, so set `aria-invalid` on the ones that need it.
 
 ## Radio groups
 
-<Preview file="fieldset" name="Required" />
+<Preview file="fieldset" name="RadioGroup" />
 
-Radios sharing a `name` already form a group with arrow-key navigation and
-single selection. What a bare group lacks is a name and somewhere for an error
-to live, which is what the `legend` and `error` supply.
+Radios with the same `name` already work as one group. Fieldset gives the group
+a name and a place for its error.
 
-When a choice is needed, put `required` on the radios and on `Fieldset`, which
-marks the legend once instead of every option. If the form is submitted without
-a choice, the browser's reason appears under the group, as it does under a
-[Field](/components/field#browser-validation).
-
-There is no separate `RadioGroup`, because `Fieldset` groups checkboxes and
-other fields equally well.
+When a choice is required, put `required` on the radios and on Fieldset. If the
+form is submitted without one, the browser's reason appears under the group, as
+it does under a [Field](/components/field#browser-validation).

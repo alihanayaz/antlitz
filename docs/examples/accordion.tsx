@@ -1,19 +1,7 @@
 import { Accordion, Disclosure, Text } from "antlitz";
+import { BOX_RADII } from "./shared";
 
-const FAQ = [
-  {
-    question: "How long does shipping take?",
-    answer: "Orders leave the warehouse within two working days.",
-  },
-  {
-    question: "Can I return an item?",
-    answer: "Anything unworn can go back within thirty days.",
-  },
-  {
-    question: "Do you ship internationally?",
-    answer: "We ship to the EU and the UK.",
-  },
-];
+const VARIANTS = ["outline", "plain"] as const;
 
 export function Basic() {
   return (
@@ -32,31 +20,37 @@ export function Basic() {
   );
 }
 
+export function Variants() {
+  return VARIANTS.map((variant) => (
+    <Accordion key={variant} variant={variant}>
+      <Disclosure summary={variant}>The first section.</Disclosure>
+      <Disclosure summary={variant}>The second section.</Disclosure>
+    </Accordion>
+  ));
+}
+
+export function Radius() {
+  return BOX_RADII.map((radius) => (
+    <Accordion key={radius} radius={radius}>
+      <Disclosure summary={radius}>The first section.</Disclosure>
+      <Disclosure summary={radius}>The second section.</Disclosure>
+    </Accordion>
+  ));
+}
+
 export function OneAtATime() {
   return (
     <Accordion>
-      {FAQ.map(({ question, answer }) => (
-        <Disclosure key={question} name="faq" summary={question}>
-          <Text size="sm" tone="muted">
-            {answer}
-          </Text>
-        </Disclosure>
-      ))}
+      <Disclosure name="faq" summary="Do you ship internationally?">
+        <Text size="sm" tone="muted">
+          We ship to the EU and the UK.
+        </Text>
+      </Disclosure>
+      <Disclosure name="faq" summary="Can I change my order?">
+        <Text size="sm" tone="muted">
+          Yes, until it leaves the warehouse.
+        </Text>
+      </Disclosure>
     </Accordion>
-  );
-}
-
-export function Variants() {
-  return (
-    <>
-      <Accordion>
-        <Disclosure summary="Outline">The default.</Disclosure>
-        <Disclosure summary="Outline">The default.</Disclosure>
-      </Accordion>
-      <Accordion variant="plain">
-        <Disclosure summary="Plain">Only the lines between.</Disclosure>
-        <Disclosure summary="Plain">Only the lines between.</Disclosure>
-      </Accordion>
-    </>
   );
 }

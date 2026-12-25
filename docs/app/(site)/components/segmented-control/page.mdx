@@ -3,7 +3,7 @@ export const metadata = { title: "Segmented Control" };
 # Segmented Control
 
 One choice from a few, shown as a row of buttons. Each item is a native radio,
-so selection, arrow keys, Tab order and form submission come from the browser.
+so the arrow keys and forms work as usual.
 
 ```tsx
 import { SegmentedControl, SegmentedControlItem } from "antlitz";
@@ -15,46 +15,38 @@ import { SegmentedControl, SegmentedControlItem } from "antlitz";
 
 <PropsTable component="SegmentedControlItem" />
 
-`SegmentedControl` is a `radiogroup`: name it with `aria-label` or
-`aria-labelledby`. Every remaining prop of an item reaches its radio, so give
-each one the same `name`, a `value`, and `defaultChecked` on the first choice,
-or `checked` and `onChange` to control it. The items take their size and radius
-from the group, so they need no context and stay server components; that is
-also why `name` is repeated rather than set once on the group.
+Name the group with `aria-label` or `aria-labelledby`. Give all of its items the
+same `name` and each its own `value`, and the first choice `defaultChecked`. To
+control the choice, use `checked` and `onChange`.
 
 ## Usage
 
 <Preview file="segmented-control" name="Basic" />
 
-Reach for it to pick a value: a view, a period, a unit. It submits with a form
-like any radio group. To switch between panels of content, use `Tabs`, which
-links each tab to the panel it shows.
+Use it to pick a value, such as a view, a period or a unit. To switch between
+panels of content, use [Tabs](/components/tabs).
 
 ## Sizes
 
 <Preview file="segmented-control" name="Sizes" layout="col" />
 
-Size sets the padding and leaves the text size alone.
-
-## Toolbar
+Size sets the padding and leaves the text size alone. Each size is as tall as a
+`Button`, an `Input` or a `Select` of the same size, so they line up in a row.
 
 <Preview file="segmented-control" name="Toolbar" layout="stack" />
-
-A SegmentedControl is as tall as a `Button`, an `Input` or a `Select` of the
-same size, so they line up in a row.
 
 ## Radius
 
 <Preview file="segmented-control" name="Radius" />
 
-## Icons
-
-<Preview file="segmented-control" name="Icons" />
-
-An item without visible text needs `aria-label`, which reaches the radio.
-
 ## Disabled
 
 <Preview file="segmented-control" name="Disabled" />
 
-The arrow keys never land on a disabled item, as with any radio group.
+The arrow keys pass over a disabled item.
+
+## Icons
+
+<Preview file="segmented-control" name="Icons" />
+
+An item with only an icon needs an `aria-label`.

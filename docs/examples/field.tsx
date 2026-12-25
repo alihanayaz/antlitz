@@ -25,6 +25,42 @@ export function Basic() {
   );
 }
 
+export function Orientation() {
+  return (
+    <>
+      <Field label="Timezone">
+        <Select defaultValue="Europe/Berlin">
+          <option>Europe/Berlin</option>
+          <option>Asia/Tokyo</option>
+        </Select>
+      </Field>
+      <Field orientation="horizontal" label="Subscribe to updates">
+        <Checkbox defaultChecked />
+      </Field>
+      <Field
+        orientation="horizontal"
+        label="Public profile"
+        description="Anyone can see your activity."
+      >
+        <Switch />
+      </Field>
+    </>
+  );
+}
+
+export function Required() {
+  return (
+    <>
+      <Field label="Full name" description="As it appears on your ID.">
+        <Input required defaultValue="Alihan" />
+      </Field>
+      <Field label="Nickname" description="Optional.">
+        <Input />
+      </Field>
+    </>
+  );
+}
+
 export function Validation() {
   return (
     <>
@@ -64,41 +100,5 @@ export function BrowserValidation() {
       </Field>
       <Button type="submit">Create account</Button>
     </form>
-  );
-}
-
-export function Required() {
-  return (
-    <>
-      <Field label="Full name" description="As it appears on your ID.">
-        <Input required defaultValue="Alihan" />
-      </Field>
-      <Field label="Nickname" description="Optional.">
-        <Input />
-      </Field>
-    </>
-  );
-}
-
-export function Orientation() {
-  return (
-    <>
-      <Field label="Timezone">
-        <Select defaultValue="Europe/Berlin">
-          <option>Europe/Berlin</option>
-          <option>Asia/Tokyo</option>
-        </Select>
-      </Field>
-      <Field orientation="horizontal" label="Subscribe to updates">
-        <Checkbox defaultChecked />
-      </Field>
-      <Field
-        orientation="horizontal"
-        label="Public profile"
-        description="Anyone can see your activity."
-      >
-        <Switch />
-      </Field>
-    </>
   );
 }

@@ -2,15 +2,14 @@ export const metadata = { title: "Toast" };
 
 # Toast
 
-A short message that appears in a corner of the screen and goes away on its
-own: confirmation that something happened, or a warning that it did not.
+A short message in a corner of the screen that goes away on its own.
 
 ```tsx
 import { Toaster, toast } from "antlitz";
 ```
 
-Render `Toaster` once, near the root of the app, and call `toast()` from
-anywhere on the client.
+Render `Toaster` once, near the root of the app, and call `toast()` from any
+client code.
 
 ```tsx
 // app/layout.tsx
@@ -31,13 +30,12 @@ anywhere on the client.
 | `title`       | `ReactNode`                                                 | —             |
 | `description` | `ReactNode`                                                 | —             |
 | `action`      | `ReactNode`                                                 | —             |
-| `variant`     | `"default" \| "success" \| "warning" \| "danger" \| "info"` | `"default"`   |
 | `duration`    | `number`, in milliseconds                                   | the Toaster's |
+| `variant`     | `"default" \| "danger" \| "success" \| "warning" \| "info"` | `"default"`   |
 | `id`          | `string`                                                    | generated     |
 
-It returns the toast's `id`. `toast.dismiss(id)` closes that toast, and
-`toast.dismiss()` closes them all. Calling `toast()` again with an `id`
-already on screen replaces that toast in place instead of adding another.
+It returns the `id` of the toast. `toast.dismiss(id)` closes that one, and
+`toast.dismiss()` closes them all.
 
 ## Usage
 
@@ -45,12 +43,11 @@ already on screen replaces that toast in place instead of adding another.
 
 <Preview file="toast" name="Description" />
 
-Toasts are announced through a polite live region, so a screen reader reads
-them when it finishes what it is saying. A `danger` toast is an `alert` and
-interrupts.
+A screen reader reads a toast when it finishes what it is saying. A `danger`
+toast interrupts it.
 
-When a message belongs to part of the page, an [Alert](/components/alert) there
-is usually the better choice.
+When a message belongs to one part of the page, an [Alert](/components/alert)
+there is usually better.
 
 ## Variants
 
@@ -60,41 +57,32 @@ is usually the better choice.
 
 <Preview file="toast" name="Action" />
 
-An action is any element, usually a small `Button`. A toast closes on its own,
-so do not make the action the only way to do something: undo belongs in a
-menu or on the page as well.
+An action is any element, usually a small `Button`. The toast goes away, so
+offer the same action in another place too.
 
 ## Duration
 
 <Preview file="toast" name="Persistent" />
 
-A toast stays for `duration` milliseconds — 5000 by default — and the timer
-stops while the pointer is over the toasts or focus is inside them, so one
-cannot vanish while it is being read or reached. `Infinity` keeps it until it
-is dismissed. Every toast has a close button.
+A toast stays for 5 seconds. `duration` sets another time in milliseconds, and
+`Infinity` keeps the toast until someone closes it. The time stops while the
+pointer or the keyboard focus is on the toasts.
 
-`label` names the region that holds the toasts and `dismissLabel` names each
-close button. Both default to English; set them for a page in another
-language.
+Every toast has a close button. `dismissLabel` names it, and `label` names the
+region around the toasts. Translate both for a page in another language.
 
 ## Update
 
 <Preview file="toast" name="Update" />
 
-A toast for work in progress can become its result. Call `toast()` with the
-`id` it returned: the new toast takes the old one's place and its timer starts
-over, so a toast that waited with `duration: Infinity` closes on its own once
-the work is done.
+Call `toast()` with the `id` of a toast on screen to replace it, for example
+when some work is done. The time starts over.
 
 ## Placement
 
-`position` puts the stack in a corner or at the middle of an edge:
-`top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center` or
-`bottom-end`. `start` and `end` follow the writing direction. New toasts
-appear nearest the edge.
+`position` puts the toasts in a corner or at the middle of an edge: `top-start`,
+`top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end`. New
+ones appear nearest the edge.
 
-The Toaster is a `manual` popover, so it sits in the top layer: a toast shown
-while a modal `Dialog` is open appears above the dialog and its backdrop. It
-cannot be clicked until the dialog closes — a modal dialog makes the rest of
-the page inert, the Toaster included — but it still closes on its own.
-Toasts slide in with `@starting-style`, only when motion is allowed.
+A toast shown while a [Dialog](/components/dialog) is open appears above it, but
+it can't be clicked until the dialog closes.

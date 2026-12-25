@@ -2,8 +2,8 @@ export const metadata = { title: "Nav" };
 
 # Nav
 
-Links to the other pages of a site, such as a header menu or a sidebar.
-Renders a `nav` around an unordered list and marks the current page.
+Links to the other pages of a site, such as a header menu or a sidebar. Renders
+a list in a `nav` and marks the current page.
 
 ```tsx
 import { Nav } from "antlitz";
@@ -20,46 +20,40 @@ import { NavLink } from "antlitz/next";
 
 <PropsTable component="Nav" />
 
-Each child becomes one entry, wrapped in an `li`. Empty children — `false`,
-`null` — are skipped, so a link rendered conditionally leaves no gap.
+Each child becomes one entry, and empty children such as `null` are skipped.
 
 ## Usage
 
 <Preview file="nav" name="Basic" />
 
-Mark the current page with `aria-current="page"`. It is announced as current
-and takes the full text colour and a medium weight, so nothing has to be
-styled by hand. For a link to the section the page belongs to, use
-`aria-current="true"`.
+Mark the current page with `aria-current="page"`. The link takes the full text
+colour and a medium weight, and a screen reader announces it as current. For a
+link to the section the page belongs to, use `aria-current="true"`.
 
-Name each `Nav` with `aria-label` when a page has more than one. Leave out the
-word "navigation": screen readers add it themselves.
+When a page has more than one `Nav`, name each with an `aria-label`. Leave out
+the word "navigation", because screen readers add it.
 
-Keep buttons such as "Sign in" beside the `Nav`, not in it: its link styles
-would change them.
+Keep buttons such as "Sign in" beside the `Nav` and not in it.
 
 ## Vertical
 
 <Preview file="nav" name="Vertical" />
 
-`orientation="vertical"` stacks the links. An icon in a link lines up with the
-text without any styling.
+An icon in a link lines up with the text.
 
 ## Groups
 
 <Preview file="nav" name="Groups" layout="stack" />
 
-Give each group of a long sidebar its own `Nav`, named by its heading through
-`aria-labelledby`. Screen readers list the groups by name, so a reader can go
-straight to one.
+Give each group of a long sidebar its own `Nav`, and name it after its heading
+with `aria-labelledby`. A screen reader lists the groups by name.
 
 ## The current page in Next.js
 
 `NavLink` from `antlitz/next` is a `Link` that sets `aria-current` itself.
 
 ```tsx
-import { Nav } from "antlitz";
-import { NavLink } from "antlitz/next";
+import { Nav, NavLink } from "antlitz/next";
 
 <Nav aria-label="Main">
   <NavLink href="/">Home</NavLink>
@@ -70,16 +64,13 @@ import { NavLink } from "antlitz/next";
 
 On `/projects` the second link is the current page, and on `/projects/42` it is
 the current section. A link to `/` is marked on the home page only. Add `exact`
-to do the same for another link, such as an overview listed beside its own
-pages. Only paths count: a query or a hash makes no difference.
+to do the same for another link, such as an overview beside its own pages.
 
-The `Nav` around the links can stay in a server component. With Next's Cache
-Components, a route whose params are unknown at build time needs a `Suspense`
-boundary around the links.
+With Next's Cache Components, a route whose params are unknown at build time
+needs a `Suspense` boundary around the links.
 
 ## Related
 
-For links to the levels above a page, use
-[Breadcrumb](/components/breadcrumb), and for the pages of a long list,
-[Pagination](/components/pagination). To switch panels without leaving the
-page, use [Tabs](/components/tabs).
+For links to the levels above a page, use [Breadcrumb](/components/breadcrumb),
+and for the pages of a long list, [Pagination](/components/pagination). To
+switch panels without leaving the page, use [Tabs](/components/tabs).

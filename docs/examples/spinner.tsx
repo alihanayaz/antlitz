@@ -1,16 +1,6 @@
 import { Button, Spinner } from "antlitz";
 
-export function Sizes() {
-  return (
-    <>
-      <Spinner size={16} />
-      <Spinner size={24} />
-      <Spinner size={32} />
-    </>
-  );
-}
-
-export function InContext() {
+export function Basic() {
   return (
     <>
       <Button loading>Saving</Button>
@@ -18,4 +8,8 @@ export function InContext() {
       <Spinner size={20} className="text-foreground-subtle" />
     </>
   );
+}
+
+export function Sizes() {
+  return [16, 24, 32].map((size) => <Spinner key={size} size={size} />);
 }

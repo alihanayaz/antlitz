@@ -2,7 +2,7 @@ export const metadata = { title: "Tabs" };
 
 # Tabs
 
-Panels of related content, one visible at a time, switched by a row of tabs.
+Panels of related content, one visible at a time.
 
 ```tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "antlitz";
@@ -18,62 +18,54 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "antlitz";
 
 <PropsTable component="TabsContent" />
 
-`value` ties a trigger to its panel, and every trigger needs one: the tab
-points at the panel it controls. Give `Tabs` a `defaultValue` for the tab that
-opens first, or `value` and `onValueChange` to control it.
+`value` ties a tab to its panel. `defaultValue` on `Tabs` opens one first. To
+control it from your own state, use `value` and `onValueChange`.
 
 ## Usage
 
 <Preview file="tabs" name="Basic" layout="stack" />
 
-The roles and links come from the components: `TabsList` is a `tablist`, each
-trigger a `tab` that names the panel it controls, and each panel a `tabpanel`
-labelled by its tab. Give the list an `aria-label`, so the set has a name.
+Name the list with an `aria-label`. The arrow keys move between the tabs and
+select them, Home and End go to the first and the last, and Tab moves on to the
+panel.
 
-Only the selected tab is in the Tab order. The arrow keys move between tabs
-and select as they go, Home and End jump to the first and last, and Tab moves
-on into the panel. In a right-to-left page the left and right arrows swap, so
-they still follow the order the tabs read in.
+Every panel is in the HTML from the server, and what is typed in one stays when
+another is selected. Tabs that don't fit on one line continue on the next.
 
-Every panel is rendered; the ones not selected carry `hidden`. Their content
-is in the HTML from the server, and switching tabs never remounts it.
-
-Tabs that don't fit on one line continue on the next, so none of them is
-hidden on a phone.
-
-For a row of links to separate pages, use [Nav](/components/nav).
-
-## Soft
+## Variants
 
 <Preview file="tabs" name="Soft" />
 
-`variant="soft"` sets the tabs in a filled track, with the selected one
-raised to the page background. To pick a value rather than switch panels, use
-[SegmentedControl](/components/segmented-control), which looks the same.
-
-## Vertical
-
-<Preview file="tabs" name="Vertical" />
-
-With `orientation="vertical"`, the list stacks beside the panels and Up and
-Down take over from Left and Right.
-
-## Disabled
-
-<Preview file="tabs" name="Disabled" />
-
-A disabled trigger cannot be clicked, and the arrow keys pass over it.
+`soft` puts the tabs in a filled track and raises the selected one.
 
 ## Sizes
 
 <Preview file="tabs" name="Sizes" />
 
-Size sets the padding and leaves the text size alone. A soft list is as tall as
-a `Button` of the same size.
+Size sets the padding and leaves the text size alone. A `soft` list is as tall
+as a `Button` of the same size.
+
+## Vertical
+
+<Preview file="tabs" name="Vertical" />
+
+With `orientation="vertical"` the list stands beside the panels, and Up and Down
+move between the tabs.
 
 ## Radius
 
 <Preview file="tabs" name="Radius" />
 
-`radius` rounds the soft track and its tabs; the underline variant stays
+`radius` rounds the `soft` track and its tabs. The `underline` variant stays
 square.
+
+## Disabled
+
+<Preview file="tabs" name="Disabled" />
+
+The arrow keys pass over a disabled tab.
+
+## Related
+
+To pick a value, use [SegmentedControl](/components/segmented-control). For
+links to separate pages, use [Nav](/components/nav).

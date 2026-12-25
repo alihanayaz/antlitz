@@ -2,15 +2,13 @@ export const metadata = { title: "Link" };
 
 # Link
 
-A hyperlink. Detects external URLs and sets the right `rel` and `target`
-without being told.
+A link that opens external addresses in a new tab. Renders a native `a`.
 
 ```tsx
 import { Link } from "antlitz";
 ```
 
-In a Next.js app, import from `antlitz/next` instead — same props, rendered
-through `next/link` so client-side navigation works.
+In a Next.js app, take it from `antlitz/next`, so it navigates on the client.
 
 ```tsx
 import { Link } from "antlitz/next";
@@ -24,38 +22,34 @@ import { Link } from "antlitz/next";
 
 <Preview file="link" name="Variants" layout="col" />
 
-External links get `target="_blank"` and `rel="noopener noreferrer"`
-automatically. Internal ones do not, so in-app navigation is never hijacked
-into a new tab.
+`plain` has no underline and no colour, for a link that is styled by what it
+holds, such as a card, a logo or an entry in a menu.
 
-An external link also says "(opens in new tab)" to screen readers, unless you
-give it a `target` other than `_blank`. `newTabLabel` changes the wording, for
-a page in another language. The `↗` beside it is drawn with empty
-CSS alt text, so the warning is heard once, without "north east arrow" after
-it.
+## External links
 
-Through `antlitz/next`, every same-origin `href` renders through `next/link` —
-a path, a query string such as `?page=2`, a relative link. Hash-only links and
-other schemes such as `mailto:` stay plain anchors, since there is nothing for
-the router to do.
+<Preview file="link" name="External" />
 
-`variant="plain"` removes the underline and colour, for links already styled by
-what they wrap — a card, a logo, a nav item.
+An external link has an arrow, opens in a new tab and says so to screen readers.
+`newTabLabel` translates those words, and `target="_self"` keeps the link in the
+same tab.
 
-In a navigation, use
-[NavLink](/components/nav#the-current-page-in-next-js), a Link that also marks
-the current page.
+`refValue` adds a `ref` parameter to the address, so the other site can see
+where the visit came from.
 
-## Referrer
+## Next.js
 
-<Preview file="link" name="Referrer" />
-
-`refValue` appends a referrer parameter to external URLs — useful when linking
-out to your own properties and you want the traffic attributed.
+Links within your site go through `next/link`, relative ones and queries such as
+`?page=2` included. Links to a place on the same page and to other schemes, such
+as `mailto:`, stay plain.
 
 ## Composition
 
 <Preview file="link" name="Composition" />
 
-`asChild` lets another component provide the styling while Link keeps the
-anchor semantics and external-URL handling.
+Wrap a Link in a `Button` with `asChild` for a link that looks like a button.
+
+## Related
+
+For the links of a menu, use
+[NavLink](/components/nav#the-current-page-in-next-js), which also marks the
+current page.

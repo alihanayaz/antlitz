@@ -8,6 +8,8 @@ import {
   MenuTrigger,
 } from "antlitz";
 
+const VARIANTS = ["solid", "soft", "outline"] as const;
+
 export function Basic() {
   return (
     <ButtonGroup aria-label="History">
@@ -18,25 +20,13 @@ export function Basic() {
 }
 
 export function Variants() {
-  return (
-    <>
-      <ButtonGroup aria-label="Text size, outline">
-        <Button variant="outline">Smaller</Button>
-        <Button variant="outline">Reset</Button>
-        <Button variant="outline">Larger</Button>
-      </ButtonGroup>
-      <ButtonGroup aria-label="Text size, soft">
-        <Button variant="soft">Smaller</Button>
-        <Button variant="soft">Reset</Button>
-        <Button variant="soft">Larger</Button>
-      </ButtonGroup>
-      <ButtonGroup aria-label="Text size, solid">
-        <Button>Smaller</Button>
-        <Button>Reset</Button>
-        <Button>Larger</Button>
-      </ButtonGroup>
-    </>
-  );
+  return VARIANTS.map((variant) => (
+    <ButtonGroup key={variant} aria-label={`Text size, ${variant}`}>
+      <Button variant={variant}>Smaller</Button>
+      <Button variant={variant}>Reset</Button>
+      <Button variant={variant}>Larger</Button>
+    </ButtonGroup>
+  ));
 }
 
 export function SplitButton() {

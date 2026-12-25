@@ -1,50 +1,31 @@
 import { Heading } from "antlitz";
+import { TONES } from "./shared";
+
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+const WEIGHTS = ["medium", "semibold", "bold", "black"] as const;
 
 export function Sizes() {
-  return (
-    <>
-      <Heading size="xl">Extra large</Heading>
-      <Heading size="lg">Large</Heading>
-      <Heading size="md">Medium</Heading>
-      <Heading size="sm">Small</Heading>
-      <Heading size="xs">Extra small</Heading>
-    </>
-  );
+  return SIZES.map((size) => (
+    <Heading key={size} as="h3" size={size}>
+      Heading {size}
+    </Heading>
+  ));
 }
 
 export function Weights() {
-  return (
-    <>
-      <Heading as="h3" weight="medium">
-        Medium
-      </Heading>
-      <Heading as="h3" weight="semibold">
-        Semibold
-      </Heading>
-      <Heading as="h3" weight="bold">
-        Bold
-      </Heading>
-      <Heading as="h3" weight="black">
-        Black
-      </Heading>
-    </>
-  );
+  return WEIGHTS.map((weight) => (
+    <Heading key={weight} as="h3" weight={weight}>
+      Heading {weight}
+    </Heading>
+  ));
 }
 
 export function Tones() {
-  return (
-    <>
-      <Heading as="h3" tone="base">
-        Base
-      </Heading>
-      <Heading as="h3" tone="muted">
-        Muted
-      </Heading>
-      <Heading as="h3" tone="subtle">
-        Subtle
-      </Heading>
-    </>
-  );
+  return TONES.map((tone) => (
+    <Heading key={tone} as="h3" tone={tone}>
+      Heading {tone}
+    </Heading>
+  ));
 }
 
 export function Semantics() {

@@ -22,6 +22,31 @@ export function Basic() {
   );
 }
 
+export function Placement() {
+  return (
+    <Menu>
+      <MenuTrigger variant="outline">Opens upward</MenuTrigger>
+      <MenuContent side="top" align="end">
+        <MenuItem>First</MenuItem>
+        <MenuItem>Second</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+export function Disabled() {
+  return (
+    <Menu>
+      <MenuTrigger variant="outline">File</MenuTrigger>
+      <MenuContent>
+        <MenuItem>New</MenuItem>
+        <MenuItem disabled>Save</MenuItem>
+        <MenuItem>Export</MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
 export function Icons() {
   return (
     <Menu>
@@ -63,31 +88,6 @@ export function Links() {
         <MenuItem asChild>
           <a href="https://github.com/alihanayaz/antlitz">Source code</a>
         </MenuItem>
-      </MenuContent>
-    </Menu>
-  );
-}
-
-export function Disabled() {
-  return (
-    <Menu>
-      <MenuTrigger variant="outline">File</MenuTrigger>
-      <MenuContent>
-        <MenuItem>New</MenuItem>
-        <MenuItem disabled>Save</MenuItem>
-        <MenuItem>Export</MenuItem>
-      </MenuContent>
-    </Menu>
-  );
-}
-
-export function Placement() {
-  return (
-    <Menu>
-      <MenuTrigger variant="outline">Opens upward</MenuTrigger>
-      <MenuContent side="top" align="end">
-        <MenuItem>First</MenuItem>
-        <MenuItem>Second</MenuItem>
       </MenuContent>
     </Menu>
   );

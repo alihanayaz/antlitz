@@ -2,9 +2,8 @@ export const metadata = { title: "Slider" };
 
 # Slider
 
-A value chosen from a range. Renders a native `input type="range"`, so
-dragging, arrow keys, `Home` and `End`, and form submission all come from the
-platform.
+A value from a range. Renders a native `input type="range"`, so dragging, the
+arrow keys and forms work as usual.
 
 ```tsx
 import { Slider } from "antlitz";
@@ -14,16 +13,11 @@ import { Slider } from "antlitz";
 
 <PropsTable component="Slider" />
 
-`size` is antlitz's own prop, not the native `size` attribute, and `type` is
-fixed. Everything else is a native range input: `min`, `max`, `step`, `value`,
-`defaultValue`, `disabled`, `name`, `onChange`.
-
 ## Usage
 
 <Preview file="slider" name="Basic" layout="col" />
 
-A slider renders no text of its own, so give it a name — through `Field`, a
-`Label`, or `aria-label` when neither fits.
+A slider shows no text, so give it a name with `Field`, `Label` or `aria-label`.
 
 ## Sizes
 
@@ -33,32 +27,21 @@ A slider renders no text of its own, so give it a name — through `Field`, a
 
 <Preview file="slider" name="Radius" layout="col" />
 
-Radius applies to the track and the thumb together. The default follows the
-[theme](/styles/theme#corners), which is square — a square thumb still reads as
-a handle, unlike a square radio, which reads as a checkbox.
+## States
+
+<Preview file="slider" name="States" layout="col" />
 
 ## Steps
 
 <Preview file="slider" name="Steps" layout="col" />
 
-`min`, `max` and `step` are native. A stepped slider snaps and announces the
-value it landed on without any of that being implemented here.
-
-## States
-
-<Preview file="slider" name="States" layout="col" />
+`min`, `max` and `step` are native attributes. The slider stops only at the
+steps.
 
 ## Filled track
 
-The track is filled up to the thumb, also after a form reset or when code moves
-the slider. Both take the text colour, so `className="text-blue-600"` recolours
-them together.
+The track is filled up to the thumb, and both take the text colour, so
+`className="text-blue-600"` recolours them together.
 
-The track stays plain, and the thumb alone shows the value, in Safari before 26
-and Chrome before 116, and in right-to-left pages in Chrome and Safari.
-
-## Styling a range input
-
-The track and the thumb are engine-specific pseudo-elements —
-`::-webkit-slider-runnable-track`, `::-moz-range-track`, and their thumbs — so
-every rule is written twice. The component carries both sets.
+The track stays plain in Safari before 26 and Chrome before 116, and in
+right-to-left pages in Chrome and Safari.

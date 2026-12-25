@@ -2,7 +2,7 @@ export const metadata = { title: "Skeleton" };
 
 # Skeleton
 
-A placeholder for content that has not loaded.
+A placeholder in the shape of content that is still loading.
 
 ```tsx
 import { Skeleton } from "antlitz";
@@ -12,19 +12,15 @@ import { Skeleton } from "antlitz";
 
 <PropsTable component="Skeleton" />
 
-It is `aria-hidden`, so assistive technology skips it entirely. Announce the
-loading state with a live region or a `Spinner` if the wait is long enough to
-need one.
-
 ## Usage
 
-<Preview file="skeleton" name="Loading" />
+<Preview file="skeleton" name="Basic" />
 
-Skeleton is a full-width pulsing block with no height of its own. Give it the
-shape of the content it stands in for.
+Skeleton is as wide as its parent and has no height of its own, so give it the
+shape of what it stands for.
 
-The pulse keeps running under reduced motion. It changes opacity, not
-position, so there is no movement for the preference to suppress.
+Screen readers skip it. When the wait is long, announce it with a
+[Spinner](/components/spinner).
 
 ## Shapes
 

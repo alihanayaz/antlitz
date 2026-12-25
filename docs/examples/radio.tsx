@@ -1,7 +1,7 @@
 import { Field, Fieldset, Radio } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
-export function Group() {
+export function Basic() {
   return (
     <Fieldset legend="Notify me about" className="w-full max-w-xs">
       <Field orientation="horizontal" label="All new messages">
@@ -17,42 +17,27 @@ export function Group() {
   );
 }
 
-export function States() {
-  return (
-    <>
-      <Radio name="states" aria-label="Unselected" />
-      <Radio name="states" defaultChecked aria-label="Selected" />
-      <Radio disabled aria-label="Disabled" />
-      <Radio disabled defaultChecked aria-label="Disabled selected" readOnly />
-      <Radio aria-invalid aria-label="Invalid" />
-      <Radio
-        aria-invalid
-        defaultChecked
-        aria-label="Invalid selected"
-        readOnly
-      />
-    </>
-  );
-}
-
 export function Sizes() {
-  return (
-    <>
-      <Radio size="sm" defaultChecked aria-label="Small" readOnly />
-      <Radio size="md" defaultChecked aria-label="Medium" readOnly />
-      <Radio size="lg" defaultChecked aria-label="Large" readOnly />
-    </>
-  );
+  return SIZES.map((size) => (
+    <Radio key={size} size={size} defaultChecked aria-label={size} />
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Radio
-      key={radius}
-      radius={radius}
-      defaultChecked
-      readOnly
-      aria-label={radius}
-    />
+    <Radio key={radius} radius={radius} defaultChecked aria-label={radius} />
   ));
+}
+
+export function States() {
+  return (
+    <>
+      <Radio name="states" defaultChecked aria-label="Selected" />
+      <Radio name="states" aria-label="Unselected" />
+      <Radio disabled aria-label="Disabled" />
+      <Radio disabled defaultChecked aria-label="Disabled, selected" />
+      <Radio aria-invalid aria-label="Invalid" />
+      <Radio aria-invalid defaultChecked aria-label="Invalid, selected" />
+    </>
+  );
 }

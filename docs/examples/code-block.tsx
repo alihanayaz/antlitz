@@ -1,7 +1,7 @@
 import { CodeBlock, CopyButton } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
-const VARIANTS = ["outline", "soft", "plain"] as const;
+const VARIANTS = ["soft", "outline", "plain"] as const;
 
 const SOURCE = `export function Save() {
   return <Button>Save</Button>;
@@ -9,18 +9,6 @@ const SOURCE = `export function Save() {
 
 export function Basic() {
   return <CodeBlock>{SOURCE}</CodeBlock>;
-}
-
-export function Title() {
-  return <CodeBlock title="save.tsx">{SOURCE}</CodeBlock>;
-}
-
-export function Action() {
-  return (
-    <CodeBlock title="save.tsx" action={<CopyButton text={SOURCE} />}>
-      {SOURCE}
-    </CodeBlock>
-  );
 }
 
 export function Variants() {
@@ -45,6 +33,18 @@ export function Radius() {
       {SOURCE}
     </CodeBlock>
   ));
+}
+
+export function Title() {
+  return <CodeBlock title="save.tsx">{SOURCE}</CodeBlock>;
+}
+
+export function Action() {
+  return (
+    <CodeBlock title="save.tsx" action={<CopyButton text={SOURCE} />}>
+      {SOURCE}
+    </CodeBlock>
+  );
 }
 
 export function Highlighted() {

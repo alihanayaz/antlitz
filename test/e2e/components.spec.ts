@@ -40,6 +40,8 @@ test("an avatar keeps a loaded image and drops a broken one", async ({
         .evaluate((image: HTMLImageElement) => image.naturalWidth),
     )
     .toBeGreaterThan(0);
+
+  await broken.scrollIntoViewIfNeeded();
   await expect(broken.locator("img")).toHaveCount(0);
   await expect(broken).toHaveText("GH");
 });
@@ -208,7 +210,7 @@ test("a link into a closed disclosure opens it and scrolls to the target", async
   page,
 }) => {
   await page.goto("/components/disclosure");
-  const target = page.locator("details").getByText("Roomier padding.");
+  const target = page.locator("details").getByText("The lg padding.");
 
   await target.evaluate((element) => {
     element.id = "target";

@@ -5,8 +5,8 @@ export function Document() {
     <div className="typeset w-full max-w-lg">
       <h2>Setting long-form content</h2>
       <p>
-        Typeset styles content rendered from data, where every node arrives as a
-        plain element and there is nothing to wrap in a component.
+        Typeset styles content that arrives as plain elements, where there is
+        nothing to wrap in a component.
       </p>
       <ul>
         <li>Headings mirror the Heading component’s scale</li>
@@ -33,7 +33,7 @@ export function OptOut() {
     <div className="typeset w-full max-w-lg">
       <p>Styled by Typeset.</p>
       <div className="not-typeset flex flex-col gap-2">
-        <p>Opted out — this paragraph keeps the browser’s defaults.</p>
+        <p>Opted out: this paragraph keeps the browser’s defaults.</p>
         <Button size="sm" className="w-fit">
           Components keep their own styling
         </Button>

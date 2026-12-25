@@ -1,8 +1,8 @@
 import { Card, Skeleton } from "antlitz";
 
-export function Loading() {
+export function Basic() {
   return (
-    <Card className="flex w-full max-w-xs flex-col gap-3">
+    <Card className="w-full max-w-xs gap-3">
       <Skeleton className="h-4 w-2/3" />
       <Skeleton className="h-3" />
       <Skeleton className="h-3 w-4/5" />

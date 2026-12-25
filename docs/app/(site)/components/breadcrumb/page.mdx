@@ -2,15 +2,15 @@ export const metadata = { title: "Breadcrumb" };
 
 # Breadcrumb
 
-The trail to the current page. Renders a labelled `nav` around an ordered
-list, and marks the last entry as the current page.
+The trail to the current page. Renders an ordered list of links in a labelled
+`nav`.
 
 ```tsx
 import { Breadcrumb } from "antlitz";
 ```
 
-In a Next.js app, take the crumbs from `antlitz/next` so they navigate on the
-client. Breadcrumb never constructs the links, only arranges them.
+In a Next.js app, take the links from `antlitz/next`, so they navigate on the
+client.
 
 ```tsx
 import { Link } from "antlitz/next";
@@ -20,57 +20,35 @@ import { Link } from "antlitz/next";
 
 <PropsTable component="Breadcrumb" />
 
-Each child becomes one crumb. Breadcrumb wraps it in an `li`, inserts the
-separators, and adds `aria-current="page"` to the last one — cloning it when
-it is an element, wrapping it in a `span` when it is plain text.
-
-It takes children rather than an array of links so that a crumb can be
-anything — a `Link`, an icon, an ellipsis. An `items` prop would have to
-construct the links, and so choose one kind for you.
+Each child becomes one crumb: a link, an icon or plain text. Breadcrumb adds the
+separators and marks the last crumb with `aria-current="page"`.
 
 ## Usage
 
 <Preview file="breadcrumb" name="Basic" />
 
-The last crumb is plain text here. It names the page the reader is already on,
-so a link back to it adds a target without adding a destination.
+The last crumb is plain text, because the reader is already on that page.
 
-Ancestor crumbs are muted until hovered and the current one is not, which is
-styling rather than markup: the `nav` sets the muted colour and anything
-carrying `aria-current` takes it back.
-
-## Long titles
-
-The current crumb takes the space left on its line and ends in an ellipsis
-when it runs out, so a long page title never pushes the trail onto a second
-line. Its full text stays in the markup for assistive technology. When less
-than 4rem is left, it moves to a line of its own instead, and ancestor crumbs
-wrap rather than scroll the page sideways.
-
-Breadcrumb can shrink inside a flex row, so it fits beside an action such as
-a share button without a width of its own.
+A title that doesn't fit on the line ends in an ellipsis, and screen readers
+still read all of it. Breadcrumb shrinks beside another item in a row too, such
+as a share button.
 
 ## Separator
 
 <Preview file="breadcrumb" name="Separator" />
 
-The default is a chevron. Separators are decorative and hidden from assistive
-technology — the list structure already conveys the nesting, and hearing
-"slash" between every crumb conveys nothing.
+The default is a chevron. Screen readers skip the separators.
 
-## Composition
+## Icons
 
-<Preview file="breadcrumb" name="WithIcon" />
+<Preview file="breadcrumb" name="Icons" />
 
-A crumb is whatever you pass. An icon-only crumb still needs a name, so label
-the link rather than the icon — the link is what gets announced.
+A link with only an icon needs a name. Put the `aria-label` on the link and not
+on the icon.
 
 ## Collapsing a long trail
 
 <Preview file="breadcrumb" name="Collapsed" />
 
-Deep hierarchies read better with the middle removed. The ellipsis is
-`aria-hidden`, so the trail is announced as the levels that remain rather than
-as an unexplained character.
-
-For a version that expands, put a `Disclosure` in that position.
+Leave out the middle of a deep trail, and hide the ellipsis from screen readers
+with `aria-hidden`.

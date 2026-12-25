@@ -2,7 +2,7 @@ export const metadata = { title: "Card" };
 
 # Card
 
-A container for related content.
+A box around related content.
 
 ```tsx
 import { Card } from "antlitz";
@@ -12,9 +12,6 @@ import { Card } from "antlitz";
 
 <PropsTable component="Card" />
 
-`size` controls padding rather than dimensions; `size="none"` removes it, which
-is what you want when the card holds a full-bleed image.
-
 ## Variants
 
 <Preview file="card" name="Variants" />
@@ -22,6 +19,8 @@ is what you want when the card holds a full-bleed image.
 ## Sizes
 
 <Preview file="card" name="Sizes" />
+
+Size sets the padding. `none` removes it, for an image that reaches the edges.
 
 ## Radius
 
@@ -35,18 +34,13 @@ is what you want when the card holds a full-bleed image.
 
 <Preview file="card" name="Interactive" />
 
-`interactive` adds a pointer cursor and a hover fill for cards that behave as a
-single target. Pair it with `asChild` and a link so the whole card is one
-control, rather than nesting a link inside a clickable div — the link then
-takes focus and draws the theme's focus ring.
+`interactive` adds a pointer cursor and a fill on hover, for a card that is one
+link. Use it with `asChild`, so the link is the card itself and takes the focus
+ring.
 
 ## Composition
 
 <Preview file="card" name="Composition" />
 
-Card is a flex column with `overflow-hidden`, so a rounded card clips its
-children. It sets no gap — spacing between children is the caller's decision.
-
-The border belongs to the `outline` variant rather than the base: a transparent
-border on every variant would inset content by 1px in variants that show no
-border, because normal-flow children lay out in the content box.
+Card stacks its children and clips them to its corners. It sets no gap, so add
+one, such as `gap-3`.

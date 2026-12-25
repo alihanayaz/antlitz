@@ -2,7 +2,7 @@ export const metadata = { title: "Accordion" };
 
 # Accordion
 
-A stack of [Disclosures](/components/disclosure) joined into one box, such as a
+Several [Disclosures](/components/disclosure) joined into one box, such as a
 list of questions and answers.
 
 ```tsx
@@ -13,8 +13,8 @@ import { Accordion, Disclosure } from "antlitz";
 
 <PropsTable component="Accordion" />
 
-Accordion draws the border and the lines between the sections. Everything else
-about a section, such as its `size`, belongs to its `Disclosure`.
+Accordion draws the border and the lines between the sections. Everything else,
+such as `size`, belongs to each `Disclosure`.
 
 ## Usage
 
@@ -22,15 +22,19 @@ about a section, such as its `size`, belongs to its `Disclosure`.
 
 Each section opens on its own, so a reader can compare two answers.
 
+## Variants
+
+<Preview file="accordion" name="Variants" layout="col" />
+
+`plain` has no outer border, for an accordion inside a `Card` with `size="none"`
+or another container that already has one.
+
+## Radius
+
+<Preview file="accordion" name="Radius" layout="col" />
+
 ## One at a time
 
 <Preview file="accordion" name="OneAtATime" layout="col" />
 
 Give the Disclosures the same `name`, and opening one closes the others.
-
-## Variants
-
-<Preview file="accordion" name="Variants" layout="col" />
-
-`plain` drops the outer border for an accordion that sits inside a `Card` with
-`size="none"` or another container that already has one.

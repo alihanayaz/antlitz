@@ -1,9 +1,8 @@
 import { Button, Checkbox, Field, Fieldset, Popover } from "antlitz";
-import { RADII, SIZES } from "./shared";
+import { RADII, SIDES, SIZES } from "./shared";
 
-const VARIANTS = ["outline", "soft", "solid"] as const;
-const SIDES = ["start", "end", "top", "bottom"] as const;
-const ALIGNS = ["start", "center", "end"] as const;
+const VARIANTS = ["solid", "soft", "outline"] as const;
+const ALIGNMENTS = ["start", "center", "end"] as const;
 
 export function Basic() {
   return (
@@ -16,32 +15,6 @@ export function Basic() {
       </Popover>
     </>
   );
-}
-
-export function Sides() {
-  return SIDES.map((side) => (
-    <div key={side}>
-      <Button variant="outline" popoverTarget={`popover-side-${side}`}>
-        {side}
-      </Button>
-      <Popover id={`popover-side-${side}`} side={side}>
-        Opens at the {side}.
-      </Popover>
-    </div>
-  ));
-}
-
-export function Alignment() {
-  return ALIGNS.map((align) => (
-    <div key={align}>
-      <Button variant="outline" popoverTarget={`popover-align-${align}`}>
-        {align}
-      </Button>
-      <Popover id={`popover-align-${align}`} align={align} className="w-56">
-        Aligned to the {align} of its trigger.
-      </Popover>
-    </div>
-  ));
 }
 
 export function Variants() {
@@ -70,6 +43,32 @@ export function Sizes() {
   ));
 }
 
+export function Sides() {
+  return SIDES.map((side) => (
+    <div key={side}>
+      <Button variant="outline" popoverTarget={`popover-side-${side}`}>
+        {side}
+      </Button>
+      <Popover id={`popover-side-${side}`} side={side}>
+        Opens at the {side}.
+      </Popover>
+    </div>
+  ));
+}
+
+export function Alignment() {
+  return ALIGNMENTS.map((align) => (
+    <div key={align}>
+      <Button variant="outline" popoverTarget={`popover-align-${align}`}>
+        {align}
+      </Button>
+      <Popover id={`popover-align-${align}`} align={align} className="w-56">
+        Aligned to the {align} of its trigger.
+      </Popover>
+    </div>
+  ));
+}
+
 export function Radius() {
   return RADII.map((radius) => (
     <div key={radius}>
@@ -85,6 +84,31 @@ export function Radius() {
       </Popover>
     </div>
   ));
+}
+
+export function Manual() {
+  return (
+    <>
+      <Button
+        variant="outline"
+        popoverTarget="popover-manual"
+        popoverTargetAction="show"
+      >
+        Show
+      </Button>
+      <Button
+        variant="outline"
+        popoverTarget="popover-manual"
+        popoverTargetAction="hide"
+      >
+        Hide
+      </Button>
+      <Popover id="popover-manual" popover="manual" className="w-64">
+        Stays open until hidden. Clicking elsewhere or pressing Escape leaves it
+        alone.
+      </Popover>
+    </>
+  );
 }
 
 export function Composition() {
@@ -111,31 +135,6 @@ export function Composition() {
             Done
           </Button>
         </div>
-      </Popover>
-    </>
-  );
-}
-
-export function Manual() {
-  return (
-    <>
-      <Button
-        variant="outline"
-        popoverTarget="popover-manual"
-        popoverTargetAction="show"
-      >
-        Show
-      </Button>
-      <Button
-        variant="outline"
-        popoverTarget="popover-manual"
-        popoverTargetAction="hide"
-      >
-        Hide
-      </Button>
-      <Popover id="popover-manual" popover="manual" className="w-64">
-        Stays open until hidden. Clicking elsewhere or pressing Escape leaves it
-        alone.
       </Popover>
     </>
   );

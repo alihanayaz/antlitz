@@ -2,8 +2,8 @@ export const metadata = { title: "Textarea" };
 
 # Textarea
 
-A multi-line text field. Shares Input's variants, sizes and states, and grows
-with its content by default.
+A field for several lines of text that grows with its content. Renders a native
+`textarea`.
 
 ```tsx
 import { Textarea } from "antlitz";
@@ -13,9 +13,6 @@ import { Textarea } from "antlitz";
 
 <PropsTable component="Textarea" />
 
-Unlike `Input`, `textarea` has no native `size` attribute, so nothing is
-omitted from the underlying element's props.
-
 ## Variants
 
 <Preview file="textarea" name="Variants" layout="grid" />
@@ -24,7 +21,7 @@ omitted from the underlying element's props.
 
 <Preview file="textarea" name="Sizes" layout="grid" />
 
-Each size sets a `min-h` floor rather than a fixed height.
+Size sets the padding and the smallest height.
 
 ## Radius
 
@@ -34,10 +31,9 @@ Each size sets a `min-h` floor rather than a fixed height.
 
 <Preview file="textarea" name="States" layout="grid" />
 
-## Sizing
+## Height
 
-<Preview file="textarea" name="Sizing" layout="grid" />
+<Preview file="textarea" name="Height" layout="grid" />
 
-`field-sizing-content` is applied by default, so the box grows as the user
-types and no resize handle is needed. To pin it, set `rows` and override with
-`field-sizing-fixed`.
+The field grows with its text. For a fixed height, set `rows` and
+`className="field-sizing-fixed"`.

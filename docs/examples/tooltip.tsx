@@ -1,8 +1,8 @@
 import { Button, Icon, Kbd, Tooltip } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIDES } from "./shared";
 
-const VARIANTS = ["solid", "outline", "soft"] as const;
-const SIDES = ["start", "end", "top", "bottom"] as const;
+const VARIANTS = ["solid", "soft", "outline"] as const;
+const SIZES = ["sm", "md"] as const;
 
 export function Basic() {
   return (
@@ -17,7 +17,7 @@ export function Basic() {
   );
 }
 
-export function Describing() {
+export function Description() {
   return (
     <Tooltip
       content={
@@ -34,14 +34,6 @@ export function Describing() {
   );
 }
 
-export function Sides() {
-  return SIDES.map((side) => (
-    <Tooltip key={side} side={side} content={`At the ${side}`}>
-      <Button variant="outline">{side}</Button>
-    </Tooltip>
-  ));
-}
-
 export function Variants() {
   return VARIANTS.map((variant) => (
     <Tooltip key={variant} variant={variant} content={`A ${variant} tooltip`}>
@@ -51,9 +43,17 @@ export function Variants() {
 }
 
 export function Sizes() {
-  return (["sm", "md"] as const).map((size) => (
+  return SIZES.map((size) => (
     <Tooltip key={size} size={size} content={`Size ${size}`}>
       <Button variant="outline">{size}</Button>
+    </Tooltip>
+  ));
+}
+
+export function Sides() {
+  return SIDES.map((side) => (
+    <Tooltip key={side} side={side} content={`At the ${side}`}>
+      <Button variant="outline">{side}</Button>
     </Tooltip>
   ));
 }

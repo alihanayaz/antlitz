@@ -2,8 +2,8 @@ export const metadata = { title: "Input" };
 
 # Input
 
-A single-line text field. Renders a native `input`, so every type, validation
-attribute, and form behaviour comes from the platform.
+A field for one line of text. Renders a native `input`, so every type and
+attribute works as usual.
 
 ```tsx
 import { Input } from "antlitz";
@@ -13,9 +13,6 @@ import { Input } from "antlitz";
 
 <PropsTable component="Input" />
 
-`size` is antlitz's own prop, not the native `size` attribute — the native one
-is removed from the type to avoid the collision.
-
 ## Variants
 
 <Preview file="input" name="Variants" layout="grid" />
@@ -24,9 +21,8 @@ is removed from the type to avoid the collision.
 
 <Preview file="input" name="Sizes" layout="grid" />
 
-Every size holds the same height at both breakpoints. Mobile uses `text-base`
-to stop iOS zooming on focus and `text-sm` from `md` upwards, with padding
-adjusted so the box does not change height.
+An Input is as tall as a `Button` or a `Select` of the same size. On phones its
+text is 16 pixels, so that iOS doesn't zoom in on focus.
 
 ## Radius
 
@@ -36,46 +32,39 @@ adjusted so the box does not change height.
 
 <Preview file="input" name="States" layout="grid" />
 
-`aria-invalid` colours the border and the focus ring with the danger token. Set
-it on the control, or let `Field` set it by passing an `error`. The same look
-follows `:user-invalid`, so the browser's own checks (`required`,
-`type="email"`, `pattern`) show it too once someone has edited the field.
+`aria-invalid` turns the border and the focus ring red.
+[Field](/components/field) sets it when you pass an `error`. The browser's own
+checks, such as `required`, show the same look once someone has edited the
+field.
 
 ## Types
 
 <Preview file="input" name="Types" layout="grid" />
 
-`type="file"` styles the file-selector button; `type="search"` suppresses the
-browser's default clear affordance, which does not follow the design system.
-`type="color"` shows the chosen colour where the text would be.
-
-Dates, times, files and colours open the browser's own picker, so there is no
-separate component for them. `month` and `week` are plain text fields in
-Firefox and in Safari on the Mac.
+Dates, times, files and colours open the browser's own picker. `month` and
+`week` are plain text fields in Firefox and in Safari on the Mac.
 
 ## Suggestions
 
 <Preview file="input" name="Suggestions" layout="col" />
 
-`list` takes the `id` of a `datalist` and offers its options as suggestions,
-while any other text stays allowed. The browser draws the list, so it can't be
-styled. To allow only the options, use [Select](/components/select).
+`list` takes the `id` of a `datalist` and offers its options, while any other
+text stays allowed. The browser draws the list, so it can't be styled. To allow
+only the options, use [Select](/components/select).
 
 ## Icons, units and buttons
 
 <Preview file="input" name="Slots" layout="grid" />
 
-`start` and `end` put an icon, a unit or a button inside the field. `className`,
-`ref` and every other prop still reach the `input`, so `Field` works as usual,
-and a click on an icon lands in the field.
+`start` and `end` put an icon, a unit or a button inside the field. Every other
+prop still reaches the `input`.
 
-There is room for an icon or an `icon-sm` button. Wider content needs its own
-padding on the input, such as `pe-12` for the currency above. It isn't part of
-the field's name, so mention a unit in the label too.
+There is room for an icon or an `icon-sm` button. For anything wider, give the
+input its own padding, such as `pe-12` for the currency above. A unit isn't part
+of the field's name, so mention it in the label too.
 
-For a button that comes and goes, pass `null` while it is hidden, not
-`undefined`. With neither prop set, the field is a bare `input`, and adding one
-later would take its focus away.
+For a button that comes and goes, pass `null` while it is hidden. With
+`undefined`, the field would lose focus when the button appears.
 
 ## Composition
 

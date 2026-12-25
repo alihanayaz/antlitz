@@ -18,19 +18,11 @@ export function Variants() {
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Icon size={16}>
-        <path d="M12 5v14M5 12h14" />
-      </Icon>
-      <Icon size={24}>
-        <path d="M12 5v14M5 12h14" />
-      </Icon>
-      <Icon size={32}>
-        <path d="M12 5v14M5 12h14" />
-      </Icon>
-    </>
-  );
+  return [16, 24, 32].map((size) => (
+    <Icon key={size} size={size}>
+      <path d="M12 5v14M5 12h14" />
+    </Icon>
+  ));
 }
 
 export function Accessibility() {

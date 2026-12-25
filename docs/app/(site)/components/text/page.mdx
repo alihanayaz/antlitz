@@ -2,7 +2,7 @@ export const metadata = { title: "Text" };
 
 # Text
 
-Body copy. Polymorphic — renders a `p` by default, or any element through `as`.
+The text of the interface. Renders a `p`, or another element through `as`.
 
 ```tsx
 import { Text } from "antlitz";
@@ -12,15 +12,15 @@ import { Text } from "antlitz";
 
 <PropsTable component="Text" />
 
-`as` accepts any element type, and the props type follows it: `as="time"`
-accepts `dateTime`, `as="label"` accepts `htmlFor`.
+The other props follow `as`: `as="time"` takes `dateTime`, and `as="label"`
+takes `htmlFor`.
 
 ## Sizes
 
 <Preview file="text" name="Sizes" layout="col" />
 
-Larger type is a [Heading](/components/heading). For a price or a quote, which
-is not one, pass a class such as `text-3xl`.
+For larger text, use [Heading](/components/heading). When it isn't a heading,
+such as a price, add a class such as `text-3xl`.
 
 ## Weights
 
@@ -30,17 +30,15 @@ is not one, pass a class such as `text-3xl`.
 
 <Preview file="text" name="Tones" layout="col" />
 
-`danger` exists for validation messages — it is the tone `Field` and `Fieldset`
-use for errors.
+`danger` is for error messages.
 
-## Polymorphism
+## Other elements
 
-<Preview file="text" name="Polymorphism" />
+<Preview file="text" name="Elements" />
 
-`as` changes the rendered element. `asChild` merges Text's styling onto a child
-you supply, which is right when the child carries its own props or behaviour.
+`as` changes the element. `asChild` gives the look of Text to a child that has
+its own props.
 
-## Long-form content
+## Related
 
-Text styles individual strings. For rendered markdown or CMS content — where
-every node arrives as a plain element — use the Typeset stylesheet instead.
+For text from markdown or a CMS, use [Typeset](/styles/typeset).

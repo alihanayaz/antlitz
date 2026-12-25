@@ -2,16 +2,15 @@ export const metadata = { title: "Popover" };
 
 # Popover
 
-Content that floats over the page, anchored to the button that opens it.
-Renders a native `popover`, so opening, closing, Escape and clicking away all
-come from the platform.
+Content that floats beside the button that opens it. Renders a native `popover`,
+so Escape and a click outside close it.
 
 ```tsx
 import { Popover } from "antlitz";
 ```
 
-Any button opens it by naming its `id` in `popoverTarget`, a native attribute
-that `Button` passes through.
+Any button opens it with the native `popoverTarget`, which takes the popover's
+`id`.
 
 ```tsx
 <Button popoverTarget="filters">Filters</Button>
@@ -22,45 +21,19 @@ that `Button` passes through.
 
 <PropsTable component="Popover" />
 
-`id` is required because the trigger points at it. `popover` is the native
-mode: `auto` closes when the reader clicks elsewhere, presses Escape or opens
-another popover; `manual` stays open until something closes it; `hint`
-behaves like `auto`, except that opening one leaves an open `auto` popover
-alone — the mode meant for tooltips.
+`popover` sets how it closes. `auto` closes on Escape, on a click outside and
+when another popover opens. `manual` stays open until something closes it.
+`hint`, meant for tooltips, is like `auto` but leaves an open `auto` popover
+alone.
 
 ## Usage
 
 <Preview file="popover" name="Basic" />
 
-The trigger is announced as expanded or collapsed without an `aria-expanded`
-written by hand, and Tab moves from the trigger into the open popover, so it
-can be reached from the keyboard however far apart the two sit in the
-markup.
+A screen reader announces the button as expanded or collapsed. Tab moves from
+the button into the popover, wherever the two are in the HTML.
 
-It fades in and out like `Dialog`, unless the reader asks for reduced motion.
-`Menu` and `Tooltip` are built on it, so they fade the same way.
-
-## Placement
-
-<Preview file="popover" name="Sides" />
-
-<Preview file="popover" name="Alignment" />
-
-`start` and `end` follow the writing direction, for `side` and `align` alike:
-`start` is on the left here, and on the right in a right-to-left page. Beside
-the trigger, `align` runs from top to bottom. When there is no room on the
-chosen side, the popover flips to the opposite one.
-
-Placement uses CSS anchor positioning. A browser without it opens the popover
-centred in the viewport, as a native popover does on its own — still usable,
-only not beside its trigger.
-
-To open one from script, pass the trigger as the `source` — without it the
-browser has nothing to anchor the popover to.
-
-```tsx
-popover.showPopover({ source: button });
-```
+The popover fades in and out, unless the reader asks for reduced motion.
 
 ## Variants
 
@@ -70,28 +43,47 @@ popover.showPopover({ source: button });
 
 <Preview file="popover" name="Sizes" />
 
-Size sets padding. The width follows the content; set one with `className`
-when the content should wrap at a fixed measure.
+Size sets the padding. The width follows the content, so set one with
+`className` for a longer text.
+
+## Placement
+
+<Preview file="popover" name="Sides" />
+
+<Preview file="popover" name="Alignment" />
+
+`start` and `end` follow the writing direction: `start` is on the left here and
+on the right in a right-to-left page. Beside the button, `align` goes from top
+to bottom. When there is no room on one side, the popover opens on the opposite
+one.
+
+A browser without CSS anchor positioning opens it in the middle of the screen.
+
+To open one from script, pass the button as the `source`, so the popover knows
+where to go.
+
+```tsx
+popover.showPopover({ source: button });
+```
 
 ## Radius
 
 <Preview file="popover" name="Radius" />
 
-## Composition
-
-<Preview file="popover" name="Composition" />
-
-A button inside the popover with `popoverTargetAction="hide"` closes it, so a
-panel can carry its own Done or Cancel without any state.
-
-Popover is not a menu. `role="menu"` promises arrow-key navigation between
-items; a popover of plain buttons and links is reached with Tab and needs no
-role. For a list of commands, use `Menu`, which adds the role and the arrow
-keys on top of a popover.
-
 ## Manual
 
 <Preview file="popover" name="Manual" />
 
-`popoverTargetAction` also takes `show`, so separate buttons can open and
-close a manual popover.
+`popoverTargetAction` takes `show`, `hide` or `toggle`, so separate buttons can
+open and close a manual popover.
+
+## Composition
+
+<Preview file="popover" name="Composition" />
+
+A button inside with `popoverTargetAction="hide"` closes the popover.
+
+## Related
+
+For a list of actions, use [Menu](/components/menu). For a question that has to
+be answered first, use [Dialog](/components/dialog).

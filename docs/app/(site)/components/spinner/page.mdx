@@ -2,7 +2,7 @@ export const metadata = { title: "Spinner" };
 
 # Spinner
 
-An indeterminate loading indicator.
+A turning circle that says something is loading.
 
 ```tsx
 import { Spinner } from "antlitz";
@@ -12,25 +12,20 @@ import { Spinner } from "antlitz";
 
 <PropsTable component="Spinner" />
 
-Spinner is an `Icon`, so it takes the same props — `size` is a number in
-pixels, not a variant name.
+Spinner is an [Icon](/components/icon), so its `size` is in pixels. A screen
+reader announces it as "Loading". Set `aria-label` to say more, such as
+"Uploading photo".
 
-It carries `role="status"` and `aria-label="Loading"` by default. Override the
-label when something more specific helps: `aria-label="Uploading photo"`.
+## Usage
+
+<Preview file="spinner" name="Basic" />
+
+`Button` adds a spinner itself when it is `loading`. On its own, a spinner takes
+the colour of the text.
+
+It also turns when the reader asks for reduced motion, because a still one would
+say nothing.
 
 ## Sizes
 
 <Preview file="spinner" name="Sizes" />
-
-## In context
-
-<Preview file="spinner" name="InContext" />
-
-`Button` renders one for you when `loading` is set, so a spinner rarely needs
-placing by hand inside a button.
-
-## Reduced motion
-
-The spinner is deliberately **not** gated behind `motion-safe`. A frozen
-loading indicator conveys nothing, which is worse for the user it was meant to
-protect than a moving one.

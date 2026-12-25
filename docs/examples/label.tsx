@@ -1,4 +1,5 @@
 import { Badge, Checkbox, Field, Input, Label } from "antlitz";
+import { TONES } from "./shared";
 
 export function Basic() {
   return (
@@ -10,13 +11,11 @@ export function Basic() {
 }
 
 export function Tones() {
-  return (
-    <>
-      <Label>Base</Label>
-      <Label tone="muted">Muted</Label>
-      <Label tone="subtle">Subtle</Label>
-    </>
-  );
+  return TONES.map((tone) => (
+    <Label key={tone} tone={tone}>
+      {tone}
+    </Label>
+  ));
 }
 
 export function Required() {
@@ -26,6 +25,19 @@ export function Required() {
         Full name
       </Label>
       <Input id="name" required />
+    </>
+  );
+}
+
+export function Disabled() {
+  return (
+    <>
+      <Field label="Disabled input">
+        <Input disabled defaultValue="Not editable" />
+      </Field>
+      <Field orientation="horizontal" label="Disabled checkbox">
+        <Checkbox disabled />
+      </Field>
     </>
   );
 }
@@ -40,19 +52,6 @@ export function Composition() {
         </Badge>
       </Label>
       <Input id="api-key" placeholder="key-…" />
-    </>
-  );
-}
-
-export function Disabled() {
-  return (
-    <>
-      <Field label="Disabled input">
-        <Input disabled defaultValue="Not editable" />
-      </Field>
-      <Field orientation="horizontal" label="Disabled checkbox">
-        <Checkbox disabled />
-      </Field>
     </>
   );
 }

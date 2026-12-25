@@ -1,5 +1,5 @@
 import { Alert, Icon, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = [
   "solid",
@@ -21,42 +21,32 @@ export function Variants() {
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Alert size="sm">Small</Alert>
-      <Alert size="md">Medium</Alert>
-      <Alert size="lg">Large</Alert>
-    </>
-  );
+  return SIZES.map((size) => (
+    <Alert key={size} size={size}>
+      {size}
+    </Alert>
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Alert key={radius} variant="outline" radius={radius}>
+    <Alert key={radius} radius={radius}>
       {radius}
     </Alert>
   ));
 }
 
 export function Tones() {
-  return (
-    <>
-      <Alert variant="outline" tone="base">
-        Base
-      </Alert>
-      <Alert variant="outline" tone="muted">
-        Muted
-      </Alert>
-      <Alert variant="outline" tone="subtle">
-        Subtle
-      </Alert>
-    </>
-  );
+  return TONES.map((tone) => (
+    <Alert key={tone} tone={tone}>
+      {tone}
+    </Alert>
+  ));
 }
 
 export function Composition() {
   return (
-    <Alert variant="warning" className="w-full max-w-md gap-3">
+    <Alert variant="warning" className="max-w-md">
       <Icon size={16}>
         <circle cx="12" cy="12" r="9" />
         <path d="M12 8v4M12 16h.01" />

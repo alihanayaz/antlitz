@@ -2,8 +2,7 @@ export const metadata = { title: "Code Block" };
 
 # Code Block
 
-A block of code in a box, with an optional header for a filename and an
-action.
+A block of code in a box, with an optional header for a title and an action.
 
 ```tsx
 import { CodeBlock } from "antlitz";
@@ -13,33 +12,14 @@ import { CodeBlock } from "antlitz";
 
 <PropsTable component="CodeBlock" />
 
-`className` styles the box; every other prop reaches the `pre`.
+`className` styles the box. Every other prop reaches the `pre`.
 
 ## Usage
 
 <Preview file="code-block" name="Basic" layout="stack" />
 
-CodeBlock renders the `pre` itself. Preserved whitespace is what makes a code
-block a code block, so leaving that element to the caller would mean the
-component breaks whenever someone forgets it.
-
-The `pre` takes keyboard focus, so a line wider than the box can be scrolled
-without a pointer — Safari does not make scrollable areas focusable on its
-own. Its focus ring is drawn inside the edge, where the box's clipping cannot
-hide it.
-
-## Header
-
-<Preview file="code-block" name="Title" layout="stack" />
-
-The header appears only when there is a `title` or an `action`.
-
-## Action
-
-<Preview file="code-block" name="Action" layout="stack" />
-
-`action` is a slot at the end of the header, which is where a
-[CopyButton](/components/copy-button) usually goes.
+A long line scrolls sideways. The block takes keyboard focus, so it can be
+scrolled without a mouse.
 
 ## Variants
 
@@ -53,16 +33,22 @@ The header appears only when there is a `title` or an `action`.
 
 <Preview file="code-block" name="Radius" layout="stack" />
 
+## Header
+
+<Preview file="code-block" name="Title" layout="stack" />
+
+The header appears when there is a `title` or an `action`.
+
+## Action
+
+<Preview file="code-block" name="Action" layout="stack" />
+
+`action` sits at the end of the header and usually holds a
+[CopyButton](/components/copy-button).
+
 ## Highlighting
 
 <Preview file="code-block" name="Highlighted" layout="stack" />
 
-CodeBlock takes code that is already highlighted and does not highlight
-anything itself. A syntax highlighter is a large dependency, its output is
-tied to a theme, and the good ones run at build time — none of which belongs
-in a component. Pass a string for plain code, or the markup a highlighter
-produced for coloured code.
-
-Nested `code` elements are reset to inherit the block's font and size, so
-highlighter output keeps its own colours without picking up inline `Code`
-styling.
+CodeBlock doesn't highlight code itself. Pass it the markup that a syntax
+highlighter made.

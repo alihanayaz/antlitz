@@ -28,7 +28,7 @@ export function Separator() {
   );
 }
 
-export function WithIcon() {
+export function Icons() {
   return (
     <Breadcrumb>
       <Link href="/" variant="plain" aria-label="Home">

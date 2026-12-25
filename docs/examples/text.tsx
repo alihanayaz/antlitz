@@ -1,39 +1,34 @@
 import { Text } from "antlitz";
+import { TONES } from "./shared";
+
+const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
+const WEIGHTS = ["normal", "medium", "semibold"] as const;
 
 export function Sizes() {
-  return (
-    <>
-      <Text size="xs">Extra small</Text>
-      <Text size="sm">Small</Text>
-      <Text size="md">Medium</Text>
-      <Text size="lg">Large</Text>
-      <Text size="xl">Extra large</Text>
-    </>
-  );
+  return SIZES.map((size) => (
+    <Text key={size} size={size}>
+      Text {size}
+    </Text>
+  ));
 }
 
 export function Weights() {
-  return (
-    <>
-      <Text weight="normal">Normal</Text>
-      <Text weight="medium">Medium</Text>
-      <Text weight="semibold">Semibold</Text>
-    </>
-  );
+  return WEIGHTS.map((weight) => (
+    <Text key={weight} weight={weight}>
+      Text {weight}
+    </Text>
+  ));
 }
 
 export function Tones() {
-  return (
-    <>
-      <Text tone="base">Base</Text>
-      <Text tone="muted">Muted</Text>
-      <Text tone="subtle">Subtle</Text>
-      <Text tone="danger">Danger</Text>
-    </>
-  );
+  return ([...TONES, "danger"] as const).map((tone) => (
+    <Text key={tone} tone={tone}>
+      Text {tone}
+    </Text>
+  ));
 }
 
-export function Polymorphism() {
+export function Elements() {
   return (
     <Text tone="muted">
       Published{" "}

@@ -2,9 +2,7 @@ export const metadata = { title: "Field" };
 
 # Field
 
-Wires one control to its label, description and error message. It generates the
-ids and the `aria-describedby` that connect them, which is the part most easily
-got wrong by hand.
+Joins one control to its label, its description and its error message.
 
 ```tsx
 import { Field } from "antlitz";
@@ -14,57 +12,55 @@ import { Field } from "antlitz";
 
 <PropsTable component="Field" />
 
-Field takes exactly one child and clones it to add an `id`,
-`aria-describedby`, and `aria-invalid`. It reads `required` off that child, so
-the label's asterisk stays in step with what the browser enforces.
-
-The generated ids derive from the control's `id` if it has one, then
-`controlId`, then a generated fallback. Pass `controlId` when the id must be
-stable.
+Field takes one control as its child and adds the `id`, `aria-describedby` and
+`aria-invalid` that connect the parts. For an `id` that never changes, set one
+on the control or pass `controlId`.
 
 ## Usage
 
 <Preview file="field" name="Basic" layout="col" />
 
-## Validation
+## Orientation
 
-<Preview file="field" name="Validation" layout="col" />
+<Preview file="field" name="Orientation" layout="col" />
 
-Passing `error` sets `aria-invalid` on the control and writes the message that
-its `aria-describedby` points to, so a screen reader announces the field as
-invalid and reads the reason. Any existing `aria-describedby` is preserved.
-
-## Browser validation
-
-<Preview file="field" name="BrowserValidation" layout="col" />
-
-The browser checks a field on its own when it has `required`, `type="email"`,
-`pattern`, `min` or `max`. If the value fails, the control takes the danger look
-and Field writes the reason under it, in place of the bubble the browser would
-show. Submit the form above while it is empty to see it.
-
-Nothing is red when the page loads. A field is judged after someone has edited
-it or tried to submit the form, and a failed submit moves focus to the first
-field that needs a change. The reason goes away as soon as the value is right.
-
-The words are the browser's, in the reader's language. For your own, call the
-native `setCustomValidity` on the control. `error` replaces the reason, and
-`noValidate` on the form leaves it out.
-
-Radios share one reason, so [Fieldset](/components/fieldset#radio-groups) writes
-it once, under the group.
+`vertical` puts the label above the control. `horizontal` puts the control first
+and the label beside it, as checkboxes and switches need.
 
 ## Required
 
 <Preview file="field" name="Required" layout="col" />
 
-## Orientation
+Set `required` on the control, and the label gets its asterisk.
 
-<Preview file="field" name="Orientation" layout="col" />
+## Validation
 
-`vertical` stacks the label above the control. `horizontal` places the control
-first and the label beside it, which is the correct order for checkboxes and
-switches — and there `label` becomes required, since a horizontal field with no
-label has nothing to sit beside.
+<Preview file="field" name="Validation" layout="col" />
 
-For several related controls sharing one label and one error, use `Fieldset`.
+`error` marks the control as invalid and shows the message under it. A screen
+reader reads both.
+
+## Browser validation
+
+<Preview file="field" name="BrowserValidation" layout="col" />
+
+The browser checks a control with `required`, `type="email"`, `pattern`, `min`
+or `max` on its own. When the value fails, Field shows the reason under the
+control instead of in the browser's bubble. Submit the empty form above to see
+it.
+
+Nothing is red when the page loads. A field is checked after someone has edited
+it or tried to submit the form, and a failed submit moves focus to the first
+field that needs a change.
+
+The words are the browser's, in the reader's language. For your own, call the
+native `setCustomValidity` on the control. `error` replaces the reason, and
+`noValidate` on the form leaves it out.
+
+Radios share one reason, which [Fieldset](/components/fieldset#radio-groups)
+shows under the group.
+
+## Related
+
+For several controls with one label and one error, use
+[Fieldset](/components/fieldset).

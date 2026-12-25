@@ -1,5 +1,5 @@
 import { Field, Slider } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 export function Basic() {
   return (
@@ -10,13 +10,9 @@ export function Basic() {
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Slider size="sm" defaultValue={30} aria-label="Small" />
-      <Slider size="md" defaultValue={50} aria-label="Medium" />
-      <Slider size="lg" defaultValue={70} aria-label="Large" />
-    </>
-  );
+  return SIZES.map((size) => (
+    <Slider key={size} size={size} defaultValue={50} aria-label={size} />
+  ));
 }
 
 export function Radius() {
@@ -30,18 +26,23 @@ export function Radius() {
   ));
 }
 
-export function Steps() {
-  return (
-    <Slider min={0} max={5} step={1} defaultValue={3} aria-label="Rating" />
-  );
-}
-
 export function States() {
   return (
     <>
-      <Slider defaultValue={40} aria-label="Default" />
       <Slider defaultValue={40} disabled aria-label="Disabled" />
       <Slider defaultValue={40} aria-invalid aria-label="Invalid" />
     </>
+  );
+}
+
+export function Steps() {
+  return (
+    <Slider
+      min={0}
+      max={50}
+      step={10}
+      defaultValue={30}
+      aria-label="Discount"
+    />
   );
 }

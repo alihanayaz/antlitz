@@ -1,32 +1,31 @@
 import { Textarea } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
+
+const VARIANTS = ["soft", "outline", "plain"] as const;
 
 export function Variants() {
-  return (
-    <>
-      <Textarea aria-label="Outline" placeholder="Outline" />
-      <Textarea aria-label="Soft" variant="soft" placeholder="Soft" />
-      <Textarea aria-label="Plain" variant="plain" placeholder="Plain" />
-    </>
-  );
+  return VARIANTS.map((variant) => (
+    <Textarea
+      key={variant}
+      variant={variant}
+      aria-label={variant}
+      placeholder={variant}
+    />
+  ));
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Textarea aria-label="Small" size="sm" placeholder="Small" />
-      <Textarea aria-label="Medium" size="md" placeholder="Medium" />
-      <Textarea aria-label="Large" size="lg" placeholder="Large" />
-    </>
-  );
+  return SIZES.map((size) => (
+    <Textarea key={size} size={size} aria-label={size} placeholder={size} />
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
     <Textarea
       key={radius}
-      aria-label={radius}
       radius={radius}
+      aria-label={radius}
       placeholder={radius}
     />
   ));
@@ -42,7 +41,7 @@ export function States() {
   );
 }
 
-export function Sizing() {
+export function Height() {
   return (
     <>
       <Textarea aria-label="Growing" defaultValue="Grows with its content." />

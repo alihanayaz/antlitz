@@ -2,8 +2,8 @@ export const metadata = { title: "Theme" };
 
 # Theme
 
-Every colour and corner in the system comes from a named token, so restyling
-the system means redefining tokens rather than overriding components.
+Every colour and corner comes from a named token, so you restyle the system by
+changing the tokens and not by overriding components.
 
 ```css
 @import "tailwindcss";
@@ -14,27 +14,21 @@ the system means redefining tokens rather than overriding components.
 
 <TokenTable />
 
-Each token is exposed to Tailwind as `--color-<name>`, so it is available
-wherever a colour utility is: `bg-muted`, `text-foreground-subtle`,
+Each token is a Tailwind colour too: `bg-muted`, `text-foreground-subtle`,
 `border-border`.
 
-The names describe a role, not a hue. `--danger` is the colour of a
-destructive action; `--danger-soft` is the quiet fill behind a message about
-one. Every `-foreground` token is the text colour that meets contrast on the
-surface of the same name.
+The names describe a role and not a hue. `--danger` is the colour of a
+destructive action, and `--danger-soft` the quiet fill behind a message about
+one. A `-foreground` token is the colour of the text on the surface of the same
+name.
 
-`--border` divides surfaces and stays quiet. `--input` outlines form controls —
-an unchecked Checkbox or Radio, an `outline` Input, Select or Textarea — and
-keeps at least 3:1 against the background, the contrast WCAG asks of the edge
-that identifies a control.
-
-`--overlay` is the one translucent token: the backdrop behind a modal
-`Dialog`, carrying its own alpha so that nothing applies an opacity modifier
-to a token.
+`--border` separates surfaces and stays quiet. `--input` outlines the controls
+of a form and has a contrast of at least 3:1 with the page. `--overlay` is the
+translucent layer behind a `Dialog`.
 
 ## Overriding
 
-Redefine a token after the import and every component that uses it follows.
+Set a token again after the import, and every component that uses it follows.
 
 ```css
 @import "antlitz/theme.css";
@@ -45,8 +39,7 @@ Redefine a token after the import and every component that uses it follows.
 }
 ```
 
-Values are `oklch`, which keeps lightness perceptually even across hues — a
-`-hover` step darkens by the same amount whether the base is red or blue.
+The values are `oklch`, where one step in lightness looks the same in every hue.
 
 ## Corners
 
@@ -68,69 +61,47 @@ a Checkbox never rounds far enough to look like a Radio.
 
 ## Dark mode
 
-Dark values live under a `.dark` class, not a media query, so the choice is the
-application's to make.
+The dark values apply inside a `.dark` class, so your app decides when to use
+them.
 
 ```tsx
 <html className="dark">
 ```
 
-The variant is defined as `&:where(.dark, .dark *)`, which adds no specificity —
-a `dark:` utility beats its light counterpart by order alone.
+What the browser draws itself, such as scrollbars, date pickers and the options
+of a Select, follows the theme. A printed page is always light.
 
-Dark values and the `dark:` variant apply on screen only. A printed page is
-always light, because browsers leave out backgrounds when printing and light
-text would vanish on white paper.
-
-Each mode also sets `color-scheme`, so the parts the browser draws itself — a
-Select's option list, scrollbars, date pickers, autofill — follow the theme
-instead of staying light.
-
-In dark mode `--primary` and `--danger` invert: a light surface with dark text.
-That keeps the text contrast and lets hover lighten the surface, which reads
-better on a dark page than darkening it.
-
-Selected text uses `--primary` and `--primary-foreground`, so a selection reads
-the same in both modes.
+`--primary` and `--danger` turn around in dark mode: a light surface with dark
+text.
 
 ## More contrast
 
-When the reader asks for more contrast (Increase contrast on macOS and iOS,
-for example), `prefers-contrast: more` darkens four tokens in light mode and
-lightens them in dark mode. Muted and subtle text reach at least 7:1,
-`--border` reaches 3:1 so dividers and card edges stand out, and `--input`
-rises above that. Every other token stays as it is, so the page keeps its
-look rather than switching to a separate theme.
+When the reader asks for more contrast, as macOS and iOS allow, muted and subtle
+text reach at least 7:1, and `--border` and `--input` at least 3:1. The other
+tokens stay as they are.
 
 ## Forced colors
 
-In a forced colors mode, such as Windows contrast themes, the browser replaces
-every colour with the reader's own palette. Surfaces become the page colour, so
-anything shown only by a fill would disappear. Components keep a transparent
-border where they have no visible one; the browser draws it, so buttons,
-badges and alerts keep their edges. Where a fill carries the state — a switch's
-thumb, a progress bar, a slider, the selected tab, the current page — they use
-the system colours `Highlight`, `HighlightText` and `GrayText`, which the
-browser leaves in place.
+In a forced colors mode, such as the contrast themes of Windows, the browser
+replaces every colour with the reader's own. Components keep their edges there,
+and show states such as a checked Switch or the current page in the system's
+highlight colour.
 
-Add `forced-color-adjust-none` when you mark something of your own with
-`Highlight`. Without it Chromium draws a plate in the page colour behind the
-text, and a label in `HighlightText` disappears on it.
+When you use `Highlight` for something of your own, add
+`forced-color-adjust-none`. Without it, Chromium hides the text on it.
 
 ## Other tokens
 
-`--font-sans` and `--font-mono` read `--font-geist-sans` and
-`--font-geist-mono` first, so a Next.js app that loads those fonts gets them
-without further configuration and any other app falls back to the system
-stack.
+`--font-sans` and `--font-mono` use Geist when the app loads it as
+`--font-geist-sans` and `--font-geist-mono`, and the fonts of the system
+otherwise.
 
-`--default-transition-duration` is `150ms`, which every transition in the
-system inherits.
+`--default-transition-duration` is `150ms`, for every transition in the system.
 
 ## The link utility
 
-`link` is the underline treatment `Link` and Typeset both apply, available as a
-utility for anchors you style yourself.
+`link` is the underline of `Link` and Typeset as a utility, for anchors you
+style yourself.
 
 ```tsx
 <a href="/somewhere" className="link">

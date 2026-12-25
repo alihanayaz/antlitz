@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button, Icon, Input, Link, Popover } from "antlitz";
-import { RADII, SIZES } from "./shared";
+import { ICON_SIZES, RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = [
   "solid",
@@ -24,18 +24,15 @@ export function Variants() {
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Button size="xs">Extra small</Button>
-      <Button size="sm">Small</Button>
-      <Button size="md">Medium</Button>
-      <Button size="lg">Large</Button>
-    </>
-  );
+  return (["xs", ...SIZES] as const).map((size) => (
+    <Button key={size} size={size}>
+      {size}
+    </Button>
+  ));
 }
 
 export function IconSizes() {
-  return (["icon-sm", "icon", "icon-lg"] as const).map((size) => (
+  return ICON_SIZES.map((size) => (
     <Button key={size} size={size} variant="outline" aria-label="Add">
       <Icon size={16}>
         <path d="M12 5v14M5 12h14" />
@@ -72,19 +69,11 @@ export function Radius() {
 }
 
 export function Tones() {
-  return (
-    <>
-      <Button variant="ghost" tone="base">
-        Base
-      </Button>
-      <Button variant="ghost" tone="muted">
-        Muted
-      </Button>
-      <Button variant="ghost" tone="subtle">
-        Subtle
-      </Button>
-    </>
-  );
+  return TONES.map((tone) => (
+    <Button key={tone} variant="outline" tone={tone}>
+      {tone}
+    </Button>
+  ));
 }
 
 export function States() {

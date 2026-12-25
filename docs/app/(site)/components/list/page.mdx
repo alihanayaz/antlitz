@@ -9,7 +9,7 @@ search results.
 import { List } from "antlitz";
 ```
 
-In a Next.js app, take the links from `antlitz/next` so they navigate on the
+In a Next.js app, take the links from `antlitz/next`, so they navigate on the
 client.
 
 ```tsx
@@ -20,48 +20,47 @@ import { Link } from "antlitz/next";
 
 <PropsTable component="List" />
 
-Each child becomes one row, wrapped in an `li`. Empty children — `false`,
-`null` — are skipped. `as="ol"` is for items whose order matters, such as a
-ranking.
-
-List draws the lines and pads the rows. What goes into a row, and how it is
-laid out, is yours.
+Each child becomes one row, and empty children such as `null` are skipped. What
+goes into a row, and how it is laid out, is yours. `as="ol"` is for items whose
+order matters, such as a ranking.
 
 ## Usage
 
 <Preview file="list" name="Basic" layout="col" />
 
-## Links
-
-<Preview file="list" name="Links" layout="stack" />
-
-A `Link` passed as a child fills its row, so the whole row can be clicked, and
-it takes a background on hover. Use `variant="plain"` to leave out the
-underline. A class on the link wins over the row's own padding and layout.
-
-## Actions
-
-<Preview file="list" name="Actions" layout="stack" />
-
-Keep a row with a control of its own out of a link. Name the control after its
-item, such as "Remove Grace Hopper", so a screen reader can tell the rows
-apart.
-
 ## Variants
 
 <Preview file="list" name="Variants" layout="col" />
 
-`plain` drops the outer border for a list that sits inside a `Card` with
-`size="none"` or another container that already has one.
+`plain` has no outer border, for a list inside a `Card` with `size="none"` or
+another container that already has one.
 
 ## Sizes
 
 <Preview file="list" name="Sizes" layout="col" />
 
-Size sets the padding of a row and leaves the text size alone.
+Size sets the padding and leaves the text size alone.
+
+## Radius
+
+<Preview file="list" name="Radius" layout="col" />
+
+## Links
+
+<Preview file="list" name="Links" layout="stack" />
+
+A `Link` as a child fills its row, so the whole row can be clicked. Its own
+classes win over the padding and the layout of the row.
+
+## Actions
+
+<Preview file="list" name="Actions" layout="stack" />
+
+Don't put a control inside a row that is a link. Name the control after its
+item, such as "Remove Grace Hopper", so a screen reader can tell the rows apart.
 
 ## Related
 
-For bullets and numbers inside running text, use
-[Typeset](/styles/typeset). For links to the other pages of a site, use
-[Nav](/components/nav), and for data with columns, [Table](/components/table).
+For bullets and numbers in a text, use [Typeset](/styles/typeset). For links to
+the other pages of a site, use [Nav](/components/nav), and for data with
+columns, [Table](/components/table).

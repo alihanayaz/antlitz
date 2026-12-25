@@ -4,15 +4,12 @@
 pnpm dlx antlitz init
 ```
 
-`init` installs the package, adds Tailwind CSS v4 if the project has no v4
-yet, and writes the imports into your global stylesheet — creating it when it
-is missing. It detects the package manager from the lockfile.
+`init` installs the package, adds Tailwind CSS v4 when it is missing, and writes
+the imports into your global stylesheet. In a Next.js app it also writes the
+PostCSS config. In a Vite app it installs `@tailwindcss/vite` and prints the
+lines to add to your Vite config.
 
-In a Next.js app it also writes the PostCSS config Tailwind needs. In a Vite
-app it installs `@tailwindcss/vite` and prints the lines to add to your Vite
-config, which it leaves for you to edit.
-
-To do it by hand instead:
+To do it by hand:
 
 ```sh
 pnpm add antlitz
@@ -25,38 +22,30 @@ pnpm add antlitz
 
 ## Usage
 
-Every component is a plain export from the package root.
-
 ```tsx
 import { Button } from "antlitz";
 ```
 
+A component passes the props it doesn't know to the element it renders, and your
+`className` wins over its own classes.
+
 If you know a component by another name, such as Drawer or Modal, see
-[Finding a component](/finding-a-component).
-
-For long-form content rendered from data — markdown, MDX, a CMS field — import
-the Typeset stylesheet and wrap the output.
-
-```css
-@import "antlitz/typeset.css";
-```
-
-Colours and corners come from named tokens, so restyling the system is a matter
-of redefining them. See [Theme](/styles/theme).
+[Finding a component](/finding-a-component). To change the colours and the
+corners, see [Theme](/styles/theme). For long texts from markdown or a CMS,
+there is [Typeset](/styles/typeset).
 
 ## Next.js
 
-In a Next.js app, import from `antlitz/next`. It has the same components, with
-`Link` and `Image` rendered through `next/link` and `next/image`, and adds
+In a Next.js app, import from `antlitz/next`. It has the same components,
+renders `Link` and `Image` through `next/link` and `next/image`, and adds
 [NavLink](/components/nav#the-current-page-in-next-js).
 
 ```tsx
 import { Button, Link } from "antlitz/next";
 ```
 
-Next.js 15 builds with webpack. There, a page with one component that has
-script gets the script of all of them, unless you name the package in
-`next.config.ts`. Turbopack, the default since Next.js 16, needs no setting.
+Next.js 15 needs one more setting, or a page with one component that has script
+gets the script of all of them. Next.js 16 needs none.
 
 ```ts
 const nextConfig: NextConfig = {

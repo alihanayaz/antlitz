@@ -2,8 +2,7 @@ export const metadata = { title: "Button" };
 
 # Button
 
-Triggers an action. Renders a native `button` unless `asChild` is set, in which
-case it forwards its styling to whatever it wraps.
+Starts an action. Renders a native `button`.
 
 ```tsx
 import { Button } from "antlitz";
@@ -13,28 +12,23 @@ import { Button } from "antlitz";
 
 <PropsTable component="Button" />
 
-Every remaining prop is forwarded to the underlying element, so
-`React.ButtonHTMLAttributes` applies in full.
-
 ## Variants
 
 <Preview file="button" name="Variants" />
 
-`link` styles the button as inline text, for destructive confirmations that
-should not look like primary actions.
+`link` looks like a link in a text, for an action that should stay quiet.
 
 ## Sizes
 
 <Preview file="button" name="Sizes" />
 
-`sm`, `md` and `lg` are the same heights as `Input` and `Select` at the same
-size — 30, 38 and 46 pixels — so a field and its button line up at every step.
-`xs` sits below the field scale, for buttons inside dense rows.
+`sm`, `md` and `lg` are as tall as an `Input` or a `Select` of the same size:
+30, 38 and 46 pixels. `xs` is smaller than any field, for dense rows.
 
 <Preview file="button" name="IconSizes" />
 
-The icon sizes are square and expect a single `Icon` child rather than a
-label. `icon-sm`, `icon` and `icon-lg` match `sm`, `md` and `lg`.
+The icon sizes are square and match `sm`, `md` and `lg`. A button with only an
+icon needs an `aria-label`.
 
 <Preview file="button" name="Alignment" layout="stack" />
 
@@ -46,52 +40,45 @@ label. `icon-sm`, `icon` and `icon-lg` match `sm`, `md` and `lg`.
 
 <Preview file="button" name="Tones" />
 
-Tone shifts the foreground only, so it applies to variants that do not paint a
-background of their own.
+`tone` sets the colour of the text, for the variants that don't bring their own:
+`soft`, `outline`, `ghost`, `link` and `plain`.
 
 ## States
 
 <Preview file="button" name="States" />
 
-`loading` adds a `Spinner` before the label and sets `aria-busy`. It also
-disables the button, so `loading` and `disabled` need not be combined.
-
-The spinner is hidden from assistive technology. `aria-busy` already reports
-the state, so the button keeps its own name rather than being announced as
-"Loading Saving".
+`loading` adds a `Spinner`, disables the button and sets `aria-busy`. Screen
+readers skip the spinner, so the button keeps its name.
 
 ## Toggles
 
 <Preview file="button" name="Toggles" />
 
-`aria-pressed` turns a button into a toggle. While it is `true` the button stays
-filled, and a screen reader announces it as pressed. Start from a variant that
-isn't filled, such as `outline` or `ghost`, and keep the label the same in both
-states: "Mute, pressed" is clear, "Unmute, pressed" is not. For a setting, use
-[Switch](/components/switch).
+`aria-pressed` turns a button into a toggle. It stays filled while it is
+pressed, and a screen reader says so. Start from a variant that isn't filled,
+such as `outline` or `ghost`, and keep the same label in both states. For a
+setting, use [Switch](/components/switch).
 
 ## Commands
 
 <Preview file="button" name="Commands" />
 
-`command` and `commandFor` are the native invoker command attributes: the
-button acts on the element whose `id` is in `commandFor`. `show-modal`,
-`close` and `request-close` drive a `dialog`; `toggle-popover`,
-`show-popover` and `hide-popover` drive a popover; a custom `--name` reaches
-the target as a `command` event for your own script to handle.
+`command` and `commandFor` are native attributes: the button acts on the element
+whose `id` is in `commandFor`. `show-modal`, `close` and `request-close` are for
+a `dialog`, and `toggle-popover`, `show-popover` and `hide-popover` for a
+popover. A name of your own, such as `--archive`, reaches the target as a
+`command` event.
 
-React does not know these attributes yet, so Button takes them as props and
-writes them to the element itself. Invoker commands are recent, and a browser
-without them ignores the attributes. A [Dialog](/components/dialog) opens and
-closes there all the same. To open a [Popover](/components/popover) everywhere,
-use the older `popoverTarget`.
+Commands are recent. A [Dialog](/components/dialog) also opens in browsers that
+don't know them, but for a [Popover](/components/popover) use the older
+`popoverTarget`.
 
 ## Composition
 
 <Preview file="button" name="Composition" />
 
-`asChild` merges Button's styling onto its child rather than nesting an
-element, which avoids invalid `a > button` markup.
+`asChild` gives the look of a button to its child, for a link that looks like
+one.
 
 ## Related
 

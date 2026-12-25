@@ -33,24 +33,6 @@ export function Orientation() {
   );
 }
 
-export function Validation() {
-  return (
-    <Fieldset
-      legend="Pick at least one"
-      required
-      error="Select a channel to continue."
-      className="w-full max-w-xs"
-    >
-      <Field orientation="horizontal" label="Email">
-        <Checkbox name="channel" value="email" aria-invalid />
-      </Field>
-      <Field orientation="horizontal" label="SMS">
-        <Checkbox name="channel" value="sms" aria-invalid />
-      </Field>
-    </Fieldset>
-  );
-}
-
 export function Disabled() {
   return (
     <Fieldset
@@ -69,7 +51,25 @@ export function Disabled() {
   );
 }
 
-export function Required() {
+export function Validation() {
+  return (
+    <Fieldset
+      legend="Pick at least one"
+      required
+      error="Select a channel to continue."
+      className="w-full max-w-xs"
+    >
+      <Field orientation="horizontal" label="Email">
+        <Checkbox name="channel" value="email" aria-invalid />
+      </Field>
+      <Field orientation="horizontal" label="SMS">
+        <Checkbox name="channel" value="sms" aria-invalid />
+      </Field>
+    </Fieldset>
+  );
+}
+
+export function RadioGroup() {
   return (
     <Fieldset legend="Plan" required className="w-full max-w-xs">
       <Field orientation="horizontal" label="Personal">

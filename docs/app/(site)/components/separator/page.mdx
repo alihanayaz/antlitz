@@ -2,7 +2,7 @@ export const metadata = { title: "Separator" };
 
 # Separator
 
-A dividing line between sections. Renders an `hr`.
+A line between two sections. Renders a native `hr`.
 
 ```tsx
 import { Separator } from "antlitz";
@@ -12,24 +12,19 @@ import { Separator } from "antlitz";
 
 <PropsTable component="Separator" />
 
-## Horizontal
+## Usage
 
-<Preview file="separator" name="Horizontal" layout="col" />
+<Preview file="separator" name="Basic" layout="col" />
 
 ## Vertical
 
 <Preview file="separator" name="Vertical" />
 
-A vertical separator needs a parent with a resolved height — it is `h-full`, so
-it collapses inside a container that sizes to its content.
+A vertical separator is as tall as its parent, so the parent needs a height.
 
 ## Decorative
 
 <Preview file="separator" name="Decorative" layout="col" />
 
-`decorative` sets `role="none"` and `aria-hidden`, removing the rule from the
-accessibility tree. Use it when the line is purely visual and the sections
-either side are already distinguished by headings or landmarks.
-
-Leave it off when the rule is the only thing separating two groups of content,
-where its implicit `separator` role carries meaning.
+A screen reader announces a separator. Add `decorative` when the line is only
+for the eye, such as between sections that already have headings.

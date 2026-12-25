@@ -2,7 +2,8 @@ export const metadata = { title: "Code" };
 
 # Code
 
-A fragment of code inside a line of text — a prop name, a command, a file path.
+A piece of code in a line of text, such as a prop name, a command or a file
+path.
 
 ```tsx
 import { Code } from "antlitz";
@@ -20,16 +21,15 @@ import { Code } from "antlitz";
 
 <Preview file="code" name="Variants" />
 
-Every variant keeps a 1px border — transparent where it is not drawn — so
-switching variants never changes the size of a fragment sitting in a sentence.
+Every variant takes the same space, so changing it never moves the text around
+it.
 
 ## Sizes
 
 <Preview file="code" name="Sizes" />
 
-Size sets padding. The text size is `0.875em`, relative to whatever contains
-it, so a fragment stays proportional to the sentence it sits in rather than
-snapping to a fixed scale.
+Size sets the padding. The text is always a little smaller than the text around
+it.
 
 <Preview file="code" name="InText" />
 
@@ -41,8 +41,7 @@ snapping to a fixed scale.
 
 <Preview file="code" name="Tones" />
 
-## Prose
+## Related
 
-Code is for interface text — a table cell, a label, a caption. Inside content
-rendered with the Typeset stylesheet, a plain `code` element is already styled
-and no component is needed.
+For more than one line, use [CodeBlock](/components/code-block). In content
+styled by [Typeset](/styles/typeset), a plain `code` element needs no component.

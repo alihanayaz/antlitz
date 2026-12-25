@@ -2,7 +2,7 @@
 
 import { Button, toast } from "antlitz";
 
-const VARIANTS = ["default", "success", "warning", "danger", "info"] as const;
+const VARIANTS = ["default", "danger", "success", "warning", "info"] as const;
 
 export function Basic() {
   return (

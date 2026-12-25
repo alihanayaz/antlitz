@@ -1,45 +1,27 @@
 import { Badge, Button, Card, Heading, Link, Text } from "antlitz";
+import { BOX_RADII, TONES } from "./shared";
 
-const RADII = ["none", "sm", "md", "lg"] as const;
+const VARIANTS = ["solid", "soft", "outline", "plain"] as const;
+const SIZES = ["none", "sm", "md", "lg"] as const;
 
 export function Variants() {
-  return (
-    <>
-      <Card className="w-36">Outline</Card>
-      <Card variant="soft" className="w-36">
-        Soft
-      </Card>
-      <Card variant="solid" className="w-36">
-        Solid
-      </Card>
-      <Card variant="plain" className="w-36">
-        Plain
-      </Card>
-    </>
-  );
+  return VARIANTS.map((variant) => (
+    <Card key={variant} variant={variant} className="w-32">
+      {variant}
+    </Card>
+  ));
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Card size="none" className="w-32">
-        None
-      </Card>
-      <Card size="sm" className="w-32">
-        Small
-      </Card>
-      <Card size="md" className="w-32">
-        Medium
-      </Card>
-      <Card size="lg" className="w-32">
-        Large
-      </Card>
-    </>
-  );
+  return SIZES.map((size) => (
+    <Card key={size} size={size} className="w-32">
+      {size}
+    </Card>
+  ));
 }
 
 export function Radius() {
-  return RADII.map((radius) => (
+  return BOX_RADII.map((radius) => (
     <Card key={radius} radius={radius} className="w-32">
       {radius}
     </Card>
@@ -47,19 +29,11 @@ export function Radius() {
 }
 
 export function Tones() {
-  return (
-    <>
-      <Card tone="base" className="w-32">
-        Base
-      </Card>
-      <Card tone="muted" className="w-32">
-        Muted
-      </Card>
-      <Card tone="subtle" className="w-32">
-        Subtle
-      </Card>
-    </>
-  );
+  return TONES.map((tone) => (
+    <Card key={tone} tone={tone} className="w-32">
+      {tone}
+    </Card>
+  ));
 }
 
 export function Interactive() {
@@ -67,10 +41,10 @@ export function Interactive() {
     <Card asChild interactive className="w-full max-w-xs">
       <Link href="/components/card" variant="plain">
         <Heading as="h3" size="xs">
-          A whole card as one link
+          One link
         </Heading>
         <Text size="sm" tone="muted">
-          Hover and focus affordances come from `interactive`.
+          The whole card can be clicked.
         </Text>
       </Link>
     </Card>
@@ -79,7 +53,7 @@ export function Interactive() {
 
 export function Composition() {
   return (
-    <Card className="flex w-full max-w-xs flex-col gap-3">
+    <Card className="w-full max-w-xs gap-3">
       <div className="flex items-center justify-between gap-2">
         <Heading as="h3" size="xs">
           Starter

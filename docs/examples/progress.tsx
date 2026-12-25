@@ -1,39 +1,28 @@
 import { Progress, Text } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
+
+const VARIANTS = ["solid", "danger"] as const;
 
 export function Basic() {
   return <Progress value={40} aria-label="Upload progress" />;
 }
 
+export function Variants() {
+  return VARIANTS.map((variant) => (
+    <Progress key={variant} variant={variant} value={60} aria-label={variant} />
+  ));
+}
+
 export function Sizes() {
-  return (
-    <>
-      <Progress size="sm" value={30} aria-label="Small" />
-      <Progress size="md" value={50} aria-label="Medium" />
-      <Progress size="lg" value={70} aria-label="Large" />
-    </>
-  );
+  return SIZES.map((size) => (
+    <Progress key={size} size={size} value={60} aria-label={size} />
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
     <Progress key={radius} radius={radius} value={60} aria-label={radius} />
   ));
-}
-
-export function Danger() {
-  return (
-    <Progress
-      role="meter"
-      value={96}
-      variant="danger"
-      aria-label="Storage used"
-    />
-  );
-}
-
-export function Meter() {
-  return <Progress role="meter" value={62} aria-label="Storage used" />;
 }
 
 export function Scale() {
@@ -45,6 +34,10 @@ export function Scale() {
       </Text>
     </>
   );
+}
+
+export function Meter() {
+  return <Progress role="meter" value={62} aria-label="Storage used" />;
 }
 
 export function Labelled() {

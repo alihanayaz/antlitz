@@ -2,9 +2,8 @@ export const metadata = { title: "Select" };
 
 # Select
 
-A single choice from a list. Renders a native `select`, so the option list is
-the platform's — correct on touch devices and with a screen reader, at the cost
-of not being stylable.
+One choice from a list. Renders a native `select`, so the browser draws the
+list. It works well on phones and with a screen reader, but it can't be styled.
 
 ```tsx
 import { Select } from "antlitz";
@@ -14,9 +13,6 @@ import { Select } from "antlitz";
 
 <PropsTable component="Select" />
 
-Like `Input`, the native `size` attribute is removed from the type so it cannot
-collide with the variant prop.
-
 ## Variants
 
 <Preview file="select" name="Variants" layout="grid" />
@@ -25,7 +21,7 @@ collide with the variant prop.
 
 <Preview file="select" name="Sizes" layout="grid" />
 
-Heights match `Input` exactly at every size, so the two line up in a form.
+A Select is as tall as a `Button` or an `Input` of the same size.
 
 ## Radius
 
@@ -35,10 +31,8 @@ Heights match `Input` exactly at every size, so the two line up in a form.
 
 <Preview file="select" name="States" layout="grid" />
 
-The chevron is decorative and hidden from assistive technology; it is omitted
-entirely when `multiple` is set, since a multi-select has no collapsed state to
-indicate. It sits at the inline end, so it moves to the left in a
-right-to-left page.
+`multiple` shows all the options at once, so it has no chevron. Give it
+`className="h-auto"`.
 
 ## Composition
 

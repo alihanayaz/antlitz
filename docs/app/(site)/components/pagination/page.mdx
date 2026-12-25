@@ -2,15 +2,14 @@ export const metadata = { title: "Pagination" };
 
 # Pagination
 
-Links to the other pages of a list. Renders a labelled `nav` around an
-unordered list and gives every entry the same hit target.
+Links to the other pages of a list. Renders a list in a labelled `nav`.
 
 ```tsx
 import { Pagination } from "antlitz";
 ```
 
-In a Next.js app, take the entries from `antlitz/next` so they navigate on the
-client, query-string links such as `?page=2` included.
+In a Next.js app, take the links from `antlitz/next`, so they navigate on the
+client.
 
 ```tsx
 import { Link } from "antlitz/next";
@@ -20,51 +19,33 @@ import { Link } from "antlitz/next";
 
 <PropsTable component="Pagination" />
 
-Each child becomes one entry, wrapped in an `li`. Empty children — `false`,
-`null` — are skipped, so an entry rendered conditionally leaves no gap in the
-list. Mark the current page with `aria-current="page"` and it is announced as
-current and outlined — the attribute does both jobs, so nothing has to be
-styled by hand. The other entries fill in on hover, so the current page and a
-hovered one never look alike.
-
-Like `Breadcrumb`, it takes children rather than a page count, so an entry can
-be a link, a `Button` that submits, or a span.
+Each child becomes one entry, and empty children such as `null` are skipped.
 
 ## Usage
 
 <Preview file="pagination" name="Basic" />
 
-The list is unordered. Breadcrumb uses an ordered list because its entries
-nest inside one another; pages sit beside each other, and a screen reader
-counting them off as "1 of 3" would be describing the widget rather than the
-content.
-
-## Truncating
-
-<Preview file="pagination" name="Truncated" />
-
-The ellipsis is `aria-hidden`, so the trail is announced as the pages that are
-actually reachable.
-
-Which pages to show is not decided here. The range around the current page —
-how many siblings, where the gaps fall — depends on how long the list is and
-how wide the layout is, and a component that guessed would be wrong often
-enough to need overriding every time. It is a few lines of arithmetic that
-belong next to the data.
+Mark the current page with `aria-current="page"`. It gets an outline, and a
+screen reader announces it as current.
 
 ## Previous and next
 
 <Preview file="pagination" name="PrevNext" />
 
-An arrow with no text needs a name. Label the link rather than the icon: the
-link is what is announced.
+An arrow needs a name. Put the `aria-label` on the link and not on the icon.
 
 ## At the edges
 
 <Preview file="pagination" name="Edges" />
 
-On the first page there is no previous page to link to. Render the arrow as an
-`a` without an `href`, with `role="link"` and `aria-disabled="true"` —
-Pagination dims it and takes it out of the pointer flow, and a screen reader
-still announces it, as an unavailable link. A disabled `a` with an `href`
-would still be focusable and still navigate.
+On the first page there is no previous one. Render the arrow as an `a` without
+an `href`, with `role="link"` and `aria-disabled="true"`. It is dimmed, can't be
+clicked and is announced as unavailable.
+
+## Truncating
+
+<Preview file="pagination" name="Truncated" />
+
+Which pages to show is up to you, because it depends on the length of the list
+and the width of the layout. Hide the ellipsis from screen readers with
+`aria-hidden`.

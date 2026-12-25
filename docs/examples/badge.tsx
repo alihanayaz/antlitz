@@ -1,5 +1,5 @@
 import { Badge, Icon, Link } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = [
   "solid",
@@ -21,13 +21,11 @@ export function Variants() {
 }
 
 export function Sizes() {
-  return (
-    <>
-      <Badge size="sm">Small</Badge>
-      <Badge size="md">Medium</Badge>
-      <Badge size="lg">Large</Badge>
-    </>
-  );
+  return SIZES.map((size) => (
+    <Badge key={size} size={size}>
+      {size}
+    </Badge>
+  ));
 }
 
 export function Radius() {
@@ -39,19 +37,11 @@ export function Radius() {
 }
 
 export function Tones() {
-  return (
-    <>
-      <Badge variant="outline" tone="base">
-        Base
-      </Badge>
-      <Badge variant="outline" tone="muted">
-        Muted
-      </Badge>
-      <Badge variant="outline" tone="subtle">
-        Subtle
-      </Badge>
-    </>
-  );
+  return TONES.map((tone) => (
+    <Badge key={tone} variant="outline" tone={tone}>
+      {tone}
+    </Badge>
+  ));
 }
 
 export function Composition() {

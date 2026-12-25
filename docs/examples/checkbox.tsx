@@ -1,5 +1,5 @@
 import { Checkbox, Field, Fieldset } from "antlitz";
-import { RADII } from "./shared";
+import { RADII, SIZES } from "./shared";
 
 export function Basic() {
   return (
@@ -9,53 +9,33 @@ export function Basic() {
   );
 }
 
-export function States() {
-  return (
-    <>
-      <Checkbox aria-label="Unchecked" />
-      <Checkbox defaultChecked aria-label="Checked" readOnly />
-      <Checkbox indeterminate aria-label="Indeterminate" readOnly />
-      <Checkbox disabled aria-label="Disabled" />
-      <Checkbox
-        disabled
-        defaultChecked
-        aria-label="Disabled checked"
-        readOnly
-      />
-      <Checkbox aria-invalid aria-label="Invalid" />
-      <Checkbox
-        aria-invalid
-        defaultChecked
-        aria-label="Invalid checked"
-        readOnly
-      />
-    </>
-  );
-}
-
 export function Sizes() {
-  return (
-    <>
-      <Checkbox size="sm" defaultChecked aria-label="Small" readOnly />
-      <Checkbox size="md" defaultChecked aria-label="Medium" readOnly />
-      <Checkbox size="lg" defaultChecked aria-label="Large" readOnly />
-    </>
-  );
+  return SIZES.map((size) => (
+    <Checkbox key={size} size={size} defaultChecked aria-label={size} />
+  ));
 }
 
 export function Radius() {
   return RADII.map((radius) => (
-    <Checkbox
-      key={radius}
-      radius={radius}
-      defaultChecked
-      readOnly
-      aria-label={radius}
-    />
+    <Checkbox key={radius} radius={radius} defaultChecked aria-label={radius} />
   ));
 }
 
-export function Group() {
+export function States() {
+  return (
+    <>
+      <Checkbox aria-label="Unchecked" />
+      <Checkbox defaultChecked aria-label="Checked" />
+      <Checkbox indeterminate aria-label="Indeterminate" />
+      <Checkbox disabled aria-label="Disabled" />
+      <Checkbox disabled defaultChecked aria-label="Disabled, checked" />
+      <Checkbox aria-invalid aria-label="Invalid" />
+      <Checkbox aria-invalid defaultChecked aria-label="Invalid, checked" />
+    </>
+  );
+}
+
+export function Groups() {
   return (
     <Fieldset
       legend="Notify me about"

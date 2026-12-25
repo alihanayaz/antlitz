@@ -2,14 +2,13 @@ export const metadata = { title: "Image" };
 
 # Image
 
-An image with a fallback and a load reveal.
+An image that fades in when it has loaded, with a fallback for when it can't.
 
 ```tsx
 import { Image } from "antlitz";
 ```
 
-In a Next.js app, import from `antlitz/next` to render through `next/image`
-with its optimisation and layout handling.
+In a Next.js app, take it from `antlitz/next` to render through `next/image`.
 
 ```tsx
 import { Image } from "antlitz/next";
@@ -19,8 +18,7 @@ import { Image } from "antlitz/next";
 
 <PropsTable component="Image" />
 
-`alt` is required — an image with no alt text is either decorative, in which
-case pass an empty string deliberately, or it is missing information.
+`alt` is required. Pass an empty string for an image that only decorates.
 
 ## Usage
 
@@ -30,23 +28,18 @@ case pass an empty string deliberately, or it is missing information.
 
 <Preview file="image" name="Fallback" />
 
-Both of these images point at sources that cannot resolve. An empty or
-whitespace-only `src` takes the fallback without waiting for a failed request.
+`fallback` takes over when `src` is empty or fails to load.
 
 ## Loading
 
-Images carry a muted background while they load, so layout does not flash
-white, and fade in once decoded. Images already in the browser cache skip the
-animation — the reveal only runs when there was actually a wait.
-
-The reveal also scales and blurs the image, so it is off when the reader asks
-for reduced motion.
+An image has a muted background while it loads and then fades in, unless the
+reader asks for reduced motion. One that is already in the browser's cache
+appears at once.
 
 ## Next.js
 
-Through `antlitz/next`, `src` also takes a static import. The width, height
-and blur placeholder come from the file, as they do with `next/image`; pass
-only a `width` and the height follows the image's proportions.
+`src` also takes a static import. The width, the height and the blur placeholder
+then come from the file. With only a `width`, the height follows.
 
 ```tsx
 import { Image } from "antlitz/next";
@@ -55,10 +48,9 @@ import hero from "./hero.jpg";
 <Image src={hero} alt="The studio at dusk" placeholder="blur" />;
 ```
 
-A local path renders through `next/image`. An external URL renders a plain
-`img` by default, because `next/image` refuses any host missing from
-`images.remotePatterns` and antlitz cannot see your config. Once the host is
-listed, set `optimize` to send the URL through `next/image` as well.
+A path on your own site renders through `next/image`. An external URL renders a
+plain `img`, because `next/image` refuses hosts that are missing from
+`images.remotePatterns`. Once the host is listed there, add `optimize`.
 
 ```tsx
 <Image
@@ -70,8 +62,5 @@ listed, set `optimize` to send the URL through `next/image` as well.
 />
 ```
 
-The plain `img` keeps the `next/image` props that still mean something:
-`fill` positions it absolutely over its container, and `priority` or
-`preload` loads it eagerly at high fetch priority. Props that only
-`next/image` understands — `quality`, `placeholder`, `blurDataURL`, `loader`
-— are dropped rather than written to the element.
+The plain `img` keeps `fill`, `priority` and `preload`, and ignores the props
+that only `next/image` understands, such as `quality` and `placeholder`.

@@ -2,9 +2,7 @@ export const metadata = { title: "Disclosure" };
 
 # Disclosure
 
-A section that expands and collapses. Renders a native `details` and `summary`,
-so the toggle, the keyboard handling and the open state all come from the
-platform.
+A section that opens and closes. Renders a native `details` and `summary`.
 
 ```tsx
 import { Disclosure } from "antlitz";
@@ -14,36 +12,27 @@ import { Disclosure } from "antlitz";
 
 <PropsTable component="Disclosure" />
 
-`summary` is the always-visible trigger; `children` are revealed when it opens.
-Every remaining prop reaches the `details` element, including the native `open`
-attribute.
+`summary` is always visible, and `children` appear when it opens.
 
 ## Usage
 
 <Preview file="disclosure" name="Basic" layout="col" />
 
-The content grows and fades in as it opens and shrinks as it closes. Browsers
-without `interpolate-size`, such as Firefox today, only fade it. Nothing moves,
-the chevron included, when the reader asks for reduced motion.
+The content grows and fades in as it opens. Browsers without `interpolate-size`,
+such as Firefox, only fade it, and nothing moves when the reader asks for
+reduced motion.
 
-The opening is animated only when the reader opens the disclosure with the
-pointer or the keyboard. A link to something inside, a find-in-page match or
-your own code opens it at once, so the page can scroll straight to the content.
+A link to something inside opens the disclosure and scrolls to it.
 
 ## Variants
 
 <Preview file="disclosure" name="Variants" layout="col" />
 
-There is no `solid` variant. A disclosure is chrome around content the reader
-has not asked for yet, and inverting it would give a collapsed panel more
-weight than the page around it.
-
 ## Sizes
 
 <Preview file="disclosure" name="Sizes" layout="col" />
 
-Size changes padding only, never the text size, so a disclosure inherits the
-type scale of whatever surrounds it.
+Size sets the padding and leaves the text size alone.
 
 ## Radius
 
@@ -53,9 +42,9 @@ type scale of whatever surrounds it.
 
 <Preview file="disclosure" name="Open" layout="col" />
 
-`open` is a native attribute, so the expanded state is in the HTML rather than
-applied after hydration. Content inside a closed disclosure is still in the
-document — it is reachable by find-in-page and read by search engines.
+`open` is a native attribute, so the section is open in the HTML from the
+server. The content of a closed one is in the HTML too, and search engines read
+it.
 
 ## Related
 
