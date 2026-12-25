@@ -18,10 +18,12 @@ export async function mount(element: ReactElement) {
   const container = document.createElement("div");
   document.body.append(container);
   const root = createRoot(container);
-  await act(async () => root.render(element));
+  const rerender = (next: ReactElement) => act(async () => root.render(next));
+  await rerender(element);
 
   return {
     container,
-    unmount: () => act(() => root.unmount()),
+    rerender,
+    unmount: () => act(async () => root.unmount()),
   };
 }

@@ -1,5 +1,6 @@
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@/lib";
+import { ListItems } from "./list-items";
 
 export type PaginationProps = Omit<
   React.HTMLAttributes<HTMLElement>,
@@ -17,8 +18,6 @@ export function Pagination({
   className,
   ...props
 }: PaginationProps) {
-  const items = React.Children.toArray(children);
-
   return (
     <nav
       ref={ref}
@@ -35,9 +34,7 @@ export function Pagination({
       {...props}
     >
       <ul className="flex flex-wrap items-center gap-1">
-        {items.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
+        <ListItems>{children}</ListItems>
       </ul>
     </nav>
   );

@@ -1,10 +1,34 @@
 import { usePathname } from "next/navigation";
 import { describe, expect, it, vi } from "vitest";
-import { Breadcrumb, Pagination, SkipLink } from "@/components";
+import { Breadcrumb, List, Nav, Pagination, SkipLink } from "@/components";
 import { NavLink } from "@/next";
-import { render } from "./helpers";
+import { mount, render } from "./helpers";
 
 vi.mock("next/navigation", () => ({ usePathname: vi.fn() }));
+
+describe.each([
+  ["List", List],
+  ["Nav", Nav],
+  ["Pagination", Pagination],
+])("%s", (_, Component) => {
+  it("keeps focus on a link when another one appears before it", async () => {
+    const links = (hasPrevious: boolean) => (
+      <Component>
+        {hasPrevious && <a href="?page=1">Previous</a>}
+        <a href="?page=3">Next</a>
+      </Component>
+    );
+    const { container, rerender, unmount } = await mount(links(false));
+    const next = container.querySelector("a")!;
+
+    next.focus();
+    await rerender(links(true));
+
+    expect(container.querySelectorAll("a")).toHaveLength(2);
+    expect(document.activeElement).toBe(next);
+    await unmount();
+  });
+});
 
 describe("Pagination", () => {
   it("wraps each child in a list item and skips empty ones", () => {

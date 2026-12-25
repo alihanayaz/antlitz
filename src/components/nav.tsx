@@ -1,5 +1,6 @@
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@/lib";
+import { ListItems } from "./list-items";
 
 export type NavProps = Omit<React.HTMLAttributes<HTMLElement>, "children"> & {
   children: React.ReactNode;
@@ -14,8 +15,6 @@ export function Nav({
   className,
   ...props
 }: NavProps) {
-  const items = React.Children.toArray(children);
-
   return (
     <nav
       ref={ref}
@@ -32,9 +31,7 @@ export function Nav({
       <ul
         className={cn(orientation === "horizontal" && "flex flex-wrap gap-x-4")}
       >
-        {items.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
+        <ListItems>{children}</ListItems>
       </ul>
     </nav>
   );

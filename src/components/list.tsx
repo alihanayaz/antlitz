@@ -1,6 +1,7 @@
-import * as React from "react";
+import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
+import { ListItems } from "./list-items";
 import { radius } from "./variants";
 
 const listVariants = cva(
@@ -48,7 +49,6 @@ export function List({
   ...props
 }: ListProps) {
   const Comp = as as React.ElementType;
-  const items = React.Children.toArray(children);
 
   return (
     <Comp
@@ -57,9 +57,7 @@ export function List({
       className={cn(listVariants({ variant, size, radius }), className)}
       {...props}
     >
-      {items.map((item, index) => (
-        <li key={React.isValidElement(item) ? item.key : index}>{item}</li>
-      ))}
+      <ListItems>{children}</ListItems>
     </Comp>
   );
 }
