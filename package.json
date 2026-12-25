@@ -2,13 +2,6 @@
   "name": "antlitz",
   "version": "0.23.0",
   "description": "A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.",
-  "homepage": "https://antlitz.vercel.app",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/alihanayaz/antlitz.git"
-  },
-  "bugs": "https://github.com/alihanayaz/antlitz/issues",
-  "license": "MIT",
   "keywords": [
     "design-system",
     "react",
@@ -16,15 +9,22 @@
     "components",
     "ui"
   ],
+  "homepage": "https://antlitz.vercel.app",
+  "bugs": "https://github.com/alihanayaz/antlitz/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alihanayaz/antlitz.git"
+  },
+  "license": "MIT",
   "author": {
     "name": "Alihan Ayaz",
     "email": "alihan@alihanayaz.com",
     "url": "https://alihanayaz.com"
   },
-  "type": "module",
   "sideEffects": [
     "**/*.css"
   ],
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -47,7 +47,12 @@
     "dist"
   ],
   "scripts": {
-    "build": "shx rm -rf dist && babel src --out-dir dist --extensions \".ts,.tsx\" --ignore \"src/cli/**\" --config-file ./babel.config.build.json --source-maps && tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json --resolve-full-paths --resolve-full-extension .js && esbuild src/cli/index.ts --bundle --minify --platform=node --format=esm --target=node22 --outfile=dist/cli/index.js && shx chmod +x dist/cli/index.js && shx cp src/styles/*.css dist/",
+    "build": "shx rm -rf dist && pnpm build:js && pnpm build:types && pnpm build:alias && pnpm build:cli && pnpm build:css",
+    "build:js": "babel src --out-dir dist --extensions \".ts,.tsx\" --ignore \"src/cli/**\" --config-file ./babel.config.build.json --source-maps",
+    "build:types": "tsc -p tsconfig.build.json",
+    "build:alias": "tsc-alias -p tsconfig.build.json --resolve-full-paths --resolve-full-extension .js",
+    "build:cli": "esbuild src/cli/index.ts --bundle --minify --platform=node --format=esm --target=node22 --outfile=dist/cli/index.js && shx chmod +x dist/cli/index.js",
+    "build:css": "shx cp src/styles/*.css dist/",
     "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.cli.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -55,33 +60,6 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "prepublishOnly": "pnpm check"
-  },
-  "peerDependencies": {
-    "next": "^15.0.0 || ^16.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "tailwindcss": "^4.1.0"
-  },
-  "peerDependenciesMeta": {
-    "next": {
-      "optional": true
-    }
-  },
-  "engines": {
-    "node": ">=22"
-  },
-  "devEngines": {
-    "packageManager": [
-      {
-        "name": "pnpm",
-        "version": "^12.0.0",
-        "onFail": "download"
-      },
-      {
-        "name": "npm",
-        "onFail": "ignore"
-      }
-    ]
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.1",
@@ -119,5 +97,32 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.77.0",
     "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0 || ^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devEngines": {
+    "packageManager": [
+      {
+        "name": "pnpm",
+        "version": "^12.0.0",
+        "onFail": "download"
+      },
+      {
+        "name": "npm",
+        "onFail": "ignore"
+      }
+    ]
   }
 }
