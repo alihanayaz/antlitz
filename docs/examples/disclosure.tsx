@@ -1,21 +1,6 @@
 import { Disclosure, Text } from "antlitz";
 import { RADII } from "./shared";
 
-const FAQ = [
-  {
-    question: "How long does shipping take?",
-    answer: "Orders leave the warehouse within two working days.",
-  },
-  {
-    question: "Can I return an item?",
-    answer: "Anything unworn can go back within thirty days.",
-  },
-  {
-    question: "Do you ship internationally?",
-    answer: "We ship to the EU and the UK.",
-  },
-];
-
 export function Basic() {
   return (
     <Disclosure summary="How long does shipping take?">
@@ -23,20 +8,6 @@ export function Basic() {
         Orders leave the warehouse within two working days.
       </Text>
     </Disclosure>
-  );
-}
-
-export function Accordion() {
-  return (
-    <div className="-space-y-px">
-      {FAQ.map(({ question, answer }) => (
-        <Disclosure key={question} name="faq" summary={question}>
-          <Text size="sm" tone="muted">
-            {answer}
-          </Text>
-        </Disclosure>
-      ))}
-    </div>
   );
 }
 

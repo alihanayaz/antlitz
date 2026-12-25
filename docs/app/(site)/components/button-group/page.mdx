@@ -1,0 +1,40 @@
+export const metadata = { title: "Button Group" };
+
+# Button Group
+
+Related buttons joined into one, with a line between them.
+
+```tsx
+import { Button, ButtonGroup } from "antlitz";
+```
+
+## API
+
+<PropsTable component="ButtonGroup" />
+
+## Usage
+
+<Preview file="button-group" name="Basic" />
+
+Name the group with `aria-label`. Screen readers announce it together with the
+first button.
+
+## Variants
+
+<Preview file="button-group" name="Variants" />
+
+The buttons keep their own `variant` and `size`. Use the same ones for the
+whole group.
+
+## Split button
+
+<Preview file="button-group" name="SplitButton" />
+
+A split button joins an action to a [Menu](/components/menu) of related ones.
+Keep `MenuContent` outside the group.
+
+## Related
+
+For one choice from a few, use
+[SegmentedControl](/components/segmented-control). For options that turn on and
+off, give each [Button](/components/button#toggles) its own `aria-pressed`.

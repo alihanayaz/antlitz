@@ -70,18 +70,6 @@ isn't filled, such as `outline` or `ghost`, and keep the label the same in both
 states: "Mute, pressed" is clear, "Unmute, pressed" is not. For a setting, use
 [Switch](/components/switch).
 
-## Groups
-
-<Preview file="button" name="Groups" />
-
-Joining buttons takes a few utilities rather than a component. `-space-x-px`
-lets neighbours share a border, and `*:focus-visible:z-10` keeps the focus ring
-above them. Give the group `role="group"` and a name. A split button is the
-same thing with a [Menu](/components/menu) trigger as its second half.
-
-For a choice that stays selected, use
-[SegmentedControl](/components/segmented-control).
-
 ## Commands
 
 <Preview file="button" name="Commands" />
@@ -104,3 +92,9 @@ use the older `popoverTarget`.
 
 `asChild` merges Button's styling onto its child rather than nesting an
 element, which avoids invalid `a > button` markup.
+
+## Related
+
+To join buttons, or a button and a menu, use
+[ButtonGroup](/components/button-group). For a choice that stays selected, use
+[SegmentedControl](/components/segmented-control).

@@ -1,5 +1,21 @@
 import { expect, near, pixel, rect, test, withoutScripts } from "./fixtures";
 
+test("an accordion opens one disclosure at a time when they share a name", async ({
+  page,
+}) => {
+  await page.goto("/components/accordion");
+
+  const accordion = page.locator("details[name]");
+  const first = accordion.nth(0);
+  const second = accordion.nth(1);
+
+  await first.locator("summary").click();
+  await expect(first).toHaveAttribute("open", "");
+  await second.locator("summary").click();
+  await expect(second).toHaveAttribute("open", "");
+  await expect(first).not.toHaveAttribute("open", "");
+});
+
 test("an avatar keeps a loaded image and drops a broken one", async ({
   page,
 }) => {
@@ -155,22 +171,6 @@ test("a code block too wide for its box scrolls from the keyboard", async ({
   await expect
     .poll(() => pre.evaluate((element) => element.scrollLeft))
     .toBeGreaterThan(0);
-});
-
-test("a disclosure opens natively and shares a name as an accordion", async ({
-  page,
-}) => {
-  await page.goto("/components/disclosure");
-
-  const accordion = page.locator("details[name]");
-  const first = accordion.nth(0);
-  const second = accordion.nth(1);
-
-  await first.locator("summary").click();
-  await expect(first).toHaveAttribute("open", "");
-  await second.locator("summary").click();
-  await expect(second).toHaveAttribute("open", "");
-  await expect(first).not.toHaveAttribute("open", "");
 });
 
 test("a disclosure's focus ring stays inside its clipped box", async ({

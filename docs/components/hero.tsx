@@ -6,7 +6,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
   { name: "Install", href: "#installation" },
-  { name: "Components", href: "/components/alert" },
+  { name: "Components", href: "/components/accordion" },
   { name: "Theme", href: "/styles/theme" },
   { name: "Typeset", href: "/styles/typeset" },
   { name: "GitHub", href: "https://github.com/alihanayaz/antlitz" },
@@ -55,7 +55,7 @@ export function Hero() {
           </Text>
           <div className="flex flex-wrap gap-2">
             <Button asChild>
-              <Link href="/components/alert" variant="plain">
+              <Link href="/components/accordion" variant="plain">
                 Components
               </Link>
             </Button>

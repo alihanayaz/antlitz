@@ -23,11 +23,13 @@ const sections = [
   {
     title: "Components",
     items: [
+      { name: "Accordion", href: "/components/accordion" },
       { name: "Alert", href: "/components/alert" },
       { name: "Avatar", href: "/components/avatar" },
       { name: "Badge", href: "/components/badge" },
       { name: "Breadcrumb", href: "/components/breadcrumb" },
       { name: "Button", href: "/components/button" },
+      { name: "Button Group", href: "/components/button-group" },
       { name: "Card", href: "/components/card" },
       { name: "Checkbox", href: "/components/checkbox" },
       { name: "Code", href: "/components/code" },
@@ -44,6 +46,7 @@ const sections = [
       { name: "Kbd", href: "/components/kbd" },
       { name: "Label", href: "/components/label" },
       { name: "Link", href: "/components/link" },
+      { name: "List", href: "/components/list" },
       { name: "Menu", href: "/components/menu" },
       { name: "Nav", href: "/components/nav" },
       { name: "Pagination", href: "/components/pagination" },

@@ -30,16 +30,6 @@ The opening is animated only when the reader opens the disclosure with the
 pointer or the keyboard. A link to something inside, a find-in-page match or
 your own code opens it at once, so the page can scroll straight to the content.
 
-## Accordion
-
-<Preview file="disclosure" name="Accordion" layout="col" />
-
-Disclosures sharing a `name` form an accordion: opening one closes the others.
-That is native to `details`, the way a shared `name` makes radios a group, so
-there is no separate `Accordion` here. Without a `name` they open
-independently, and one on its own is what other systems call a `Collapsible`.
-`-space-y-px` lets neighbours share a border.
-
 ## Variants
 
 <Preview file="disclosure" name="Variants" layout="col" />
@@ -66,3 +56,7 @@ type scale of whatever surrounds it.
 `open` is a native attribute, so the expanded state is in the HTML rather than
 applied after hydration. Content inside a closed disclosure is still in the
 document — it is reachable by find-in-page and read by search engines.
+
+## Related
+
+To join several into one box, use [Accordion](/components/accordion).
