@@ -2,6 +2,28 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.24.0 (2026-12-25)
+
+### Breaking changes
+
+- Popover, MenuContent and Tooltip take `side="start"` and `side="end"` instead of `left` and `right`. They follow the writing direction, so in a right-to-left page `start` is on the right.
+- Text sizes run from `xs` to `xl`, and the default `base` is now called `md`. `xxl` and `xxxl` are gone: use Heading, or a class such as `text-2xl` or `text-3xl` for text that isn't a heading. `lg` and `xl` have a tighter line height, 1.5 instead of 1.625.
+- SegmentedControl and `soft` Tabs are 30, 38 and 46 pixels tall instead of 32, 40 and 48, the same as a Button, an Input or a Select of that size. The text of every size of SegmentedControl and Tabs is now `text-sm`.
+- Breadcrumb links take the full text colour on hover, and a row of them is 26 pixels tall instead of 20, as in Nav.
+
+### New
+
+- List component: rows of related items with a line between them, such as posts, settings or search results. A Link as a child fills its row.
+- Accordion component: several Disclosures joined into one box. Give them the same `name`, and opening one closes the others.
+- ButtonGroup component: related buttons joined into one, also for a split button with a Menu.
+- `--radius` token: it rounds the corners of every component and of Typeset at once. Corners stay square by default, and Radio and Switch stay round. If your app already sets `--radius`, for example for shadcn/ui, the components now follow it.
+
+### Fixes
+
+- Nav and Pagination keep the keyboard focus on a link when another one appears before it, such as "Previous" on the second page.
+- Tooltip opens when you give it a `ref`. Before, it stayed closed.
+- SegmentedControl and Tabs stay on one line beside a field, instead of being squeezed onto two. On a phone, Tabs still wrap.
+
 ## 0.23.0 (2026-12-24)
 
 ### Breaking changes
