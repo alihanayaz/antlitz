@@ -44,13 +44,12 @@ It fades in and out like `Dialog`, unless the reader asks for reduced motion.
 
 <Preview file="popover" name="Sides" />
 
-`side` is physical — `top`, `right`, `bottom`, `left`.
-
 <Preview file="popover" name="Alignment" />
 
-`align` follows the writing direction: `start` lines the popover up with the
-trigger's leading edge, which is its right edge in a right-to-left page. When
-there is no room on the chosen side, the popover flips to the opposite one.
+`start` and `end` follow the writing direction, for `side` and `align` alike:
+`start` is on the left here, and on the right in a right-to-left page. Beside
+the trigger, `align` runs from top to bottom. When there is no room on the
+chosen side, the popover flips to the opposite one.
 
 Placement uses CSS anchor positioning. A browser without it opens the popover
 centred in the viewport, as a native popover does on its own — still usable,

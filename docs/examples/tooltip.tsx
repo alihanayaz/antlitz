@@ -2,7 +2,7 @@ import { Button, Icon, Kbd, Tooltip } from "antlitz";
 import { RADII } from "./shared";
 
 const VARIANTS = ["solid", "outline", "soft"] as const;
-const SIDES = ["top", "right", "bottom", "left"] as const;
+const SIDES = ["start", "end", "top", "bottom"] as const;
 
 export function Basic() {
   return (
@@ -36,7 +36,7 @@ export function Describing() {
 
 export function Sides() {
   return SIDES.map((side) => (
-    <Tooltip key={side} side={side} content={`On the ${side}`}>
+    <Tooltip key={side} side={side} content={`At the ${side}`}>
       <Button variant="outline">{side}</Button>
     </Tooltip>
   ));

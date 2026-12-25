@@ -50,7 +50,7 @@ describe("Popover", () => {
   it.each([
     ["bottom", "start", "bottom_span-self-x-end"],
     ["top", "center", "top]"],
-    ["right", "end", "right_span-self-y-start"],
+    ["end", "end", "self-x-end_span-self-y-start"],
   ] as const)(
     "anchors side %s, align %s behind a support check",
     (side, align, area) => {

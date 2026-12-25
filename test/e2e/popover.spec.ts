@@ -57,7 +57,7 @@ test("reports the trigger as expanded while open", async ({
   expect(await expanded()).toBe(true);
 });
 
-for (const side of ["top", "right", "bottom", "left"] as const) {
+for (const side of ["start", "end", "top", "bottom"] as const) {
   test(`opens on the ${side} side`, async ({ page }) => {
     const trigger = page.locator(`[popovertarget="popover-side-${side}"]`);
     const popover = page.locator(`#popover-side-${side}`);
@@ -69,8 +69,8 @@ for (const side of ["top", "right", "bottom", "left"] as const) {
     const p = await rect(popover);
     if (side === "top") near(p.bottom, t.top - 4);
     if (side === "bottom") near(p.top, t.bottom + 4);
-    if (side === "right") near(p.left, t.right + 4);
-    if (side === "left") near(p.right, t.left - 4);
+    if (side === "start") near(p.right, t.left - 4);
+    if (side === "end") near(p.left, t.right + 4);
   });
 }
 

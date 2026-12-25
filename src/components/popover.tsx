@@ -26,9 +26,9 @@ const popoverVariants = cva(
         top: "supports-[position-area:bottom]:mb-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
         bottom:
           "supports-[position-area:bottom]:mt-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-block,flip-inline,flip-block_flip-inline]",
-        left: "supports-[position-area:bottom]:mr-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
-        right:
-          "supports-[position-area:bottom]:ml-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
+        start:
+          "supports-[position-area:bottom]:me-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
+        end: "supports-[position-area:bottom]:ms-1 supports-[position-area:bottom]:[position-try-fallbacks:flip-inline,flip-block,flip-block_flip-inline]",
       },
       align: {
         start: "",
@@ -73,38 +73,39 @@ const popoverVariants = cva(
           "supports-[position-area:bottom]:[position-area:bottom_span-self-x-start]",
       },
       {
-        side: "left",
+        side: "start",
         align: "start",
         className:
-          "supports-[position-area:bottom]:[position-area:left_span-self-y-end]",
+          "supports-[position-area:bottom]:[position-area:self-x-start_span-self-y-end]",
       },
       {
-        side: "left",
+        side: "start",
         align: "center",
-        className: "supports-[position-area:bottom]:[position-area:left]",
+        className:
+          "supports-[position-area:bottom]:[position-area:self-x-start]",
       },
       {
-        side: "left",
+        side: "start",
         align: "end",
         className:
-          "supports-[position-area:bottom]:[position-area:left_span-self-y-start]",
+          "supports-[position-area:bottom]:[position-area:self-x-start_span-self-y-start]",
       },
       {
-        side: "right",
+        side: "end",
         align: "start",
         className:
-          "supports-[position-area:bottom]:[position-area:right_span-self-y-end]",
+          "supports-[position-area:bottom]:[position-area:self-x-end_span-self-y-end]",
       },
       {
-        side: "right",
+        side: "end",
         align: "center",
-        className: "supports-[position-area:bottom]:[position-area:right]",
+        className: "supports-[position-area:bottom]:[position-area:self-x-end]",
       },
       {
-        side: "right",
+        side: "end",
         align: "end",
         className:
-          "supports-[position-area:bottom]:[position-area:right_span-self-y-start]",
+          "supports-[position-area:bottom]:[position-area:self-x-end_span-self-y-start]",
       },
     ],
     defaultVariants: {
