@@ -16,6 +16,7 @@ const components = [
   "Checkbox",
   "Code",
   "Code Block",
+  "Combobox",
   "Copy Button",
   "Dialog",
   "Disclosure",

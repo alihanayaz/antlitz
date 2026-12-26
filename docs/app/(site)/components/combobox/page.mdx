@@ -1,0 +1,81 @@
+export const metadata = { title: "Combobox" };
+
+# Combobox
+
+A Select with a search: type a few letters, then pick from what is left. Use it
+for a long list, such as countries or cities.
+
+```tsx
+import { Combobox } from "antlitz";
+```
+
+## API
+
+<PropsTable component="Combobox" />
+
+`items` are strings, or objects with a `value` and a `label`. Every other prop
+reaches the `input`. Create a long list outside your component, so that it isn't
+made again on every render.
+
+## Usage
+
+<Preview file="combobox" name="Basic" layout="col" />
+
+The search ignores capitals and accents, and finds a match anywhere in a label.
+The first match is highlighted, so Enter picks it. A text without a match is
+removed when the reader leaves the field.
+
+## Variants
+
+<Preview file="combobox" name="Variants" layout="col" />
+
+## Sizes
+
+<Preview file="combobox" name="Sizes" layout="col" />
+
+Size sets the padding and leaves the text size alone. A Combobox is as tall as
+an Input, a Select or a Button of the same size.
+
+## Radius
+
+<Preview file="combobox" name="Radius" layout="col" />
+
+## States
+
+<Preview file="combobox" name="States" layout="col" />
+
+## Values
+
+<Preview file="combobox" name="Values" layout="col" />
+
+`onValueChange` gets the `value` of the item, or `null` when the field is
+emptied. `emptyLabel` is the text for a search without a match, "No results" by
+default. Translate it for a page in another language.
+
+## Forms
+
+<Preview file="combobox" name="Form" layout="col" />
+
+With a `name`, the form sends the `value` of the item and not its label.
+`required`, the message of a [Field](/components/field) and a reset work as they
+do for a Select.
+
+## In a dialog
+
+<Preview file="combobox" name="InDialog" />
+
+The list opens above a [Dialog](/components/dialog) and isn't cut off at its
+edge. Escape closes the list first.
+
+## Script size
+
+The behaviour comes from [Base UI](https://base-ui.com), which adds about 50 kB
+of script, more than all the other components together. An app without a Combobox
+doesn't load it. In an app with one, Next.js may send it to other pages too, if
+they have a component with script of its own.
+
+## Related
+
+For a short list, use [Select](/components/select), which has no search and is
+much lighter. For a text that doesn't have to be in the list, use an
+[Input with suggestions](/components/input#suggestions).
