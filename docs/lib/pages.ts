@@ -61,6 +61,7 @@ export const sections = [
     title: "Styles",
     items: [
       { name: "Theme", href: "/styles/theme" },
+      { name: "Dark mode", href: "/styles/dark-mode" },
       { name: "Typeset", href: "/styles/typeset" },
     ],
   },

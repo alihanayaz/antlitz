@@ -61,18 +61,17 @@ a Checkbox never rounds far enough to look like a Radio.
 
 ## Dark mode
 
-The dark values apply inside a `.dark` class, so your app decides when to use
-them.
+The dark values apply inside a `.dark` class. [Dark mode](/styles/dark-mode)
+shows how to follow the reader's system and how to add a button.
 
-```tsx
-<html className="dark">
+To change a token there too, set it again inside `.dark`.
+
+```css
+.dark {
+  --primary: oklch(70% 0.15 265);
+  --primary-hover: oklch(78% 0.12 265);
+}
 ```
-
-What the browser draws itself, such as scrollbars, date pickers and the options
-of a Select, follows the theme. A printed page is always light.
-
-`--primary` and `--danger` turn around in dark mode: a light surface with dark
-text.
 
 ## More contrast
 

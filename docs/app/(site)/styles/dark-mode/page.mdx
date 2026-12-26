@@ -1,0 +1,105 @@
+export const metadata = { title: "Dark mode" };
+
+# Dark mode
+
+Every colour has a dark value too, which applies inside a `.dark` class. Your app
+decides when to set that class, and the components need nothing else.
+
+```tsx
+<html className="dark">
+```
+
+## In Next.js
+
+[next-themes](https://github.com/pacocoursey/next-themes) follows the reader's
+system, remembers another choice, and sets the class before the page shows.
+
+```sh
+pnpm add next-themes
+```
+
+```tsx
+import { ThemeProvider } from "next-themes";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+```
+
+`suppressHydrationWarning` belongs there because the class is on the page before
+React starts.
+
+## A button
+
+<Preview file="dark-mode" name="Toggle" />
+
+`useTheme` comes from `next-themes`. The server doesn't know the reader's theme,
+so both icons are in the page and the `dark` variant shows one of them.
+
+## A menu
+
+<Preview file="dark-mode" name="ThemeMenu" />
+
+`system` goes back to the theme of the reader's device. The server doesn't know
+the theme here either, so the menu reads it when it opens.
+
+## In other apps
+
+Without a library, put a script into the `head` of your HTML. It sets the class
+before the page shows.
+
+```html
+<script>
+  document.documentElement.classList.toggle(
+    "dark",
+    localStorage.theme
+      ? localStorage.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+</script>
+```
+
+A button switches the class and remembers the choice.
+
+```tsx
+function toggleTheme() {
+  const isDark = document.documentElement.classList.toggle("dark");
+  localStorage.theme = isDark ? "dark" : "light";
+}
+
+<Button onClick={toggleTheme}>Switch theme</Button>;
+```
+
+## Pictures
+
+<Preview file="dark-mode" name="Logos" />
+
+For a logo or a screenshot with two versions, put both in the page and show one
+with the `dark` variant. Image loads lazily, so the browser never fetches the
+hidden one.
+
+## Part of a page
+
+<Preview file="dark-mode" name="DarkPart" />
+
+`dark` works on any element. Add `bg-background` and `text-foreground`, so that
+the element takes the dark colours itself.
+
+## What follows on its own
+
+What the browser draws, such as scrollbars, date pickers and the options of a
+Select, follows the class. A printed page is always light.
+
+`--primary` and `--danger` turn around: a light surface with dark text.
