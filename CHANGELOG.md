@@ -2,6 +2,34 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.25.0 (2026-12-26)
+
+### Breaking changes
+
+- A Button with `loading` keeps the keyboard focus. It has `aria-disabled` instead of `disabled`, so change any style or test of yours that looks for `disabled`. It still ignores clicks, and the form isn't sent twice.
+- A class on a cell of a Table wins over the Table's own, such as `text-end` or `px-6` on a `td`. If you have classes there that did nothing until now, they take effect.
+- Fieldset has 12 pixels between its fields, its legend and its message instead of 8. In a horizontal Field, the description sits closer to its label, with 2 pixels instead of 8.
+- The headings of Typeset scale with `--typeset-size`. At the default size they look as before.
+- On a phone, a wide table in Typeset scrolls on its own instead of moving the whole page, and a narrow one is only as wide as its content.
+
+### New
+
+- Combobox component: a Select with a search, for a long list such as countries. Its behaviour comes from [Base UI](https://base-ui.com), which adds about 50 kB of compressed script. An app without a Combobox doesn't load it.
+- `flush` variant for List, Accordion and Table, for one that sits directly on a page. Its text and its lines keep to the edge of the text around it.
+- MenuItem: `checked` puts a tick on the chosen item of several. With `role="menuitemcheckbox"`, an item turns on and off on its own.
+- MenuItem: `command` and `commandFor` work as on a Button, for example to open a Dialog.
+- The docs have example pages to copy: an [article](https://antlitz.vercel.app/examples/article), [orders](https://antlitz.vercel.app/examples/orders), a [post list](https://antlitz.vercel.app/examples/post-list), [settings](https://antlitz.vercel.app/examples/settings), a [sign-in form](https://antlitz.vercel.app/examples/sign-in) and a [team](https://antlitz.vercel.app/examples/team). There are guides for [dark mode](https://antlitz.vercel.app/styles/dark-mode), [errors from a server](https://antlitz.vercel.app/components/field#server-errors) and [React Hook Form](https://antlitz.vercel.app/components/field#react-hook-form).
+- Every page of the docs is also plain Markdown for coding agents. [llms.txt](https://antlitz.vercel.app/llms.txt) lists them all.
+
+### Fixes
+
+- A click no longer gets lost when it makes a Field show its error. The message pushed the page down before the click was over.
+- A Dialog that is taller than the screen opens at its top. Before, it could open at the buttons at its end.
+- Escape closes a Tooltip first and the Dialog around it only when pressed again.
+- The mark of a Checkbox and the dot of a Radio stay in the middle when a flex row or column stretches them.
+- Checkbox, Radio and Switch line up with the text in a table row or in a sentence.
+- The `tfoot` of a Table has a line above it and none below, and its text is heavier.
+
 ## 0.24.0 (2026-12-25)
 
 ### Breaking changes
