@@ -1,0 +1,28 @@
+export const metadata = { title: "Orders" };
+
+# Orders
+
+A page of an app: a sidebar that becomes a menu on a phone, and a table to sort
+and to select from.
+
+<ExampleFrame name="orders" title="Orders" />
+
+- The same links are in the sidebar and in a [Dialog](/components/dialog) with a
+  `side`. On a phone, the Dialog opens from a button.
+- Each link closes the Dialog it is in. When a link changes the page without a
+  reload, as in Next.js, the Dialog would otherwise stay open.
+- The heading of a column holds a [Button](/components/button), and `aria-sort`
+  tells a screen reader how the column is sorted. `-mx-2.25` takes back the
+  padding of the Button, so its text lines up with the column.
+- The first [Checkbox](/components/checkbox) selects every row. It is
+  `indeterminate` while only some are selected.
+- On a phone, the table leaves out the order numbers, so the rest fits.
+- A `status` says how many rows are selected, also to a screen reader.
+
+## Code
+
+In a Next.js app, import from `antlitz/next`, and use a
+[NavLink](/components/nav#the-current-page-in-next-js) for each link. It marks
+the current page itself.
+
+<ExampleCode name="orders" />

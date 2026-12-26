@@ -1,0 +1,24 @@
+export const metadata = { title: "Article" };
+
+# Article
+
+A long text with a picture, some code and a few questions at the end. The same
+layout works for a page of documentation.
+
+<ExampleFrame name="article" title="Article" />
+
+- The body is in an element with the `typeset` class, so it can come from
+  markdown or a CMS as plain HTML. See [Typeset](/styles/typeset).
+- The [CodeBlock](/components/code-block) is inside the text. Components keep
+  their own look there.
+- The [Accordion](/components/accordion) is `flush`, so the questions line up
+  with the text above them.
+- The [Avatar](/components/avatar) has an empty `alt`, because the name stands
+  beside it.
+
+## Code
+
+In a Next.js app, import from `antlitz/next`, so the links navigate on the
+client and `Image` goes through `next/image`.
+
+<ExampleCode name="article" />

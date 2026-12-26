@@ -65,6 +65,17 @@ export const sections = [
     ],
   },
   {
+    title: "Examples",
+    items: [
+      { name: "Article", href: "/examples/article" },
+      { name: "Orders", href: "/examples/orders" },
+      { name: "Post list", href: "/examples/post-list" },
+      { name: "Settings", href: "/examples/settings" },
+      { name: "Sign in", href: "/examples/sign-in" },
+      { name: "Team", href: "/examples/team" },
+    ],
+  },
+  {
     title: "Components",
     items: components.map((name) => ({
       name,

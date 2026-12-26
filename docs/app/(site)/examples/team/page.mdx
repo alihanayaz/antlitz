@@ -1,0 +1,25 @@
+export const metadata = { title: "Team" };
+
+# Team
+
+The people in an account, with a search, a menu for each person and a form in a
+dialog. The same layout works for orders, files or projects.
+
+<ExampleFrame name="team" title="Team" />
+
+- The number of people found has `role="status"`, so a screen reader says how
+  many are left while someone types.
+- When no one matches, a short text says so, with a
+  [Button](/components/button) that leads back to the whole list. The button
+  disappears with the text, so it moves the focus to the search.
+- The [Menu](/components/menu) of each row is named after its person, such as
+  "Actions for ada@example.com".
+- Removing someone needs no question first, because the
+  [Toast](/components/toast) offers an "Undo". It needs a `Toaster` in your
+  layout.
+- The form in the [Dialog](/components/dialog) has `method="dialog"`, so sending
+  it closes the dialog.
+
+## Code
+
+<ExampleCode name="team" />

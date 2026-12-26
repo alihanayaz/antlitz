@@ -1,0 +1,27 @@
+export const metadata = { title: "Sign in" };
+
+# Sign in
+
+An email, a password and what happens when they are wrong. Send the empty form
+to see the messages of the fields, or a filled one to see the
+[Alert](/components/alert).
+
+<ExampleFrame name="sign-in" title="Sign in" />
+
+- The browser checks the [Fields](/components/field), and each says under its
+  control what is missing.
+- While the form is sent, the [Button](/components/button) is `loading` and
+  can't be pressed again.
+- React empties a form after its `action`. `signIn` returns the email, so the
+  field keeps it.
+- `autoComplete` lets a password manager fill the form.
+- The Alert is there for the answer of the server. `live="assertive"` makes a
+  screen reader read it at once.
+
+## Code
+
+In a Next.js app, import from `antlitz/next`, so the links navigate on the
+client. `signIn` waits for a moment and then always fails. Replace it with your
+own, for example a server action.
+
+<ExampleCode name="sign-in" />

@@ -1,0 +1,21 @@
+export const metadata = { title: "Settings" };
+
+# Settings
+
+The settings of an account in three tabs, with a question before the one step
+that cannot be undone.
+
+<ExampleFrame name="settings" title="Settings" />
+
+- Each of the [Tabs](/components/tabs) has its own form and its own button, so
+  it is clear what "Save changes" saves.
+- The [Switches](/components/switch) sit in a [Fieldset](/components/fieldset).
+  Its legend completes their labels, "Email me about comments".
+- The [Dialog](/components/dialog) has `role="alertdialog"`, and its button says
+  what happens, "Delete account" and not "OK".
+- The message after saving is a [Toast](/components/toast). It needs a `Toaster`
+  in your layout.
+
+## Code
+
+<ExampleCode name="settings" />

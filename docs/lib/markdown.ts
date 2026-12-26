@@ -1,5 +1,11 @@
 import { markdownPath, sections, siteUrl } from "@/lib/pages";
-import { propsOf, read, readDemo, readTokens } from "@/lib/sources";
+import {
+  propsOf,
+  read,
+  readDemo,
+  readExample,
+  readTokens,
+} from "@/lib/sources";
 
 const hrefs = sections.flatMap(({ items }) => items.map(({ href }) => href));
 const blocks = /^(```[\s\S]*?^```|<[A-Z][^>]*\/>)$/m;
@@ -60,6 +66,8 @@ const components: Record<
   (props: Record<string, string>) => string | Promise<string>
 > = {
   Preview: async ({ file, name }) => codeBlock(await readDemo(file, name)),
+  ExampleCode: async ({ name }) => codeBlock(await readExample(name)),
+  ExampleFrame: ({ name }) => `[See the page](${siteUrl}/demo/${name})`,
   PropsTable: ({ component }) => {
     const props = propsOf(component);
     if (props.length === 0) return `\`${component}\` has no props of its own.`;

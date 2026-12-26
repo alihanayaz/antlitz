@@ -1,12 +1,15 @@
 import { isValidElement, type ComponentProps, type ReactNode } from "react";
 import type { MDXComponents } from "mdx/types";
 import { CodeBlock, CopyButton } from "antlitz";
+import { ExampleCode, ExampleFrame } from "@/components/example";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
 import { TokenTable } from "@/components/token-table";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    ExampleCode,
+    ExampleFrame,
     Preview,
     PropsTable,
     TokenTable,

@@ -53,6 +53,19 @@ keeps a margin of 16 pixels.
 settings. `start` and `end` follow the writing direction and take their width
 from `size`. `top` and `bottom` are as wide as the screen.
 
+A dialog stays open when a link in it changes the page without a reload, as in
+Next.js. Close it in the `onClick` of the link. [Orders](/examples/orders) has a
+menu like this.
+
+```tsx
+<NavLink
+  href="/orders"
+  onClick={(event) => event.currentTarget.closest("dialog")?.close()}
+>
+  Orders
+</NavLink>
+```
+
 ## Radius
 
 <Preview file="dialog" name="Radius" />

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <rect width="1280" height="640" fill="#e5e5e5"/>
+  <g fill="#f5f5f5">
+    <path d="M40 0h78v640h-78z"/>
+    <path d="M142 0h78v640h-78z"/>
+    <path d="M244 0h78v640h-78z"/>
+    <path d="M346 0h78v640h-78z"/>
+    <path d="M448 0h78v640h-78z"/>
+    <path d="M550 0h78v640h-78z"/>
+    <path d="M652 0h78v640h-78z"/>
+    <path d="M754 0h78v640h-78z"/>
+    <path d="M856 0h78v640h-78z"/>
+    <path d="M958 0h78v640h-78z"/>
+    <path d="M1060 0h78v640h-78z"/>
+    <path d="M1162 0h78v640h-78z"/>
+  </g>
+  <g fill="#0a0a0a">
+    <path d="M40 80h792v96H40zM40 200h588v96H40z"/>
+    <path d="M40 400h282v16H40zM40 432h282v16H40zM40 464h282v16H40zM40 496h180v16H40z"/>
+    <path d="M346 400h282v16H346zM346 432h282v16H346zM346 464h282v16H346zM346 496h180v16H346z"/>
+  </g>
+  <path fill="#737373" d="M856 80h384v432H856z"/>
+</svg>

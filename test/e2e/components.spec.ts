@@ -117,6 +117,29 @@ test("a button command toggles an anchored popover", async ({ page }) => {
   await expect(popover).toBeHidden();
 });
 
+test("a button keeps the focus while it is loading", async ({ page }) => {
+  await page.goto("/demo/sign-in", { waitUntil: "networkidle" });
+  const button = page.getByRole("button", { name: "Sign in" });
+
+  await page.getByLabel("Email").fill("ada@example.com");
+  await page.getByLabel("Password").fill("password");
+  await button.press("Enter");
+
+  await expect(button).toHaveAttribute("aria-busy", "true");
+  await expect(button).toBeFocused();
+  await expect(page.getByText("The email or the password")).toBeVisible();
+  await expect(button).toBeFocused();
+});
+
+test("a checkbox lines up with the text of its table row", async ({ page }) => {
+  await page.goto("/demo/orders");
+  const box = await rect(page.getByLabel("Select order 1046"));
+  const row = await rect(page.getByRole("row", { name: "Ada Lovelace" }));
+  const offset = (box.top + box.bottom - row.top - row.bottom) / 2;
+
+  expect(Math.abs(offset)).toBeLessThan(2);
+});
+
 test("a checkbox's mark follows its state after an indeterminate click", async ({
   page,
 }) => {

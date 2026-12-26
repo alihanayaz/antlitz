@@ -1,0 +1,25 @@
+export const metadata = { title: "Post list" };
+
+# Post list
+
+The posts of a blog, one page at a time. The same layout works for projects,
+search results or the articles of a help centre.
+
+<ExampleFrame name="post-list" title="Post list" />
+
+- The [List](/components/list) is `flush`, so the titles line up with the
+  heading of the page.
+- Each row is one [Link](/components/link), so the whole row can be clicked.
+  Don't put another link into it.
+- `Writing` is marked in the [Nav](/components/nav) with `aria-current="true"`,
+  because this page is below it. In the [Pagination](/components/pagination),
+  the current page takes `aria-current="page"`.
+- The [Badge](/components/badge) is `outline`. A `soft` one has the same grey as
+  a row on hover.
+
+## Code
+
+In a Next.js app, import from `antlitz/next`, so the links navigate on the
+client.
+
+<ExampleCode name="post-list" />

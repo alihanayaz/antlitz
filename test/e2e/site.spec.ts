@@ -33,8 +33,12 @@ test.describe("on a phone", () => {
         links.map((link) => new URL((link as HTMLAnchorElement).href).pathname),
       );
 
+    const demos = routes
+      .filter((route) => route.startsWith("/examples/"))
+      .map((route) => route.replace("/examples/", "/demo/"));
+
     const overflowing: string[] = [];
-    for (const route of routes) {
+    for (const route of [...routes, ...demos]) {
       await page.goto(route);
       const [scrollWidth, width] = await page.evaluate(() => [
         document.documentElement.scrollWidth,
@@ -44,6 +48,7 @@ test.describe("on a phone", () => {
     }
 
     expect(routes.length).toBeGreaterThan(30);
+    expect(demos.length).toBeGreaterThan(2);
     expect(overflowing).toEqual([]);
   });
 });

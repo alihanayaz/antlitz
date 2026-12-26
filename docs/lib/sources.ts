@@ -28,6 +28,10 @@ export async function readDemo(file: string, name: string) {
   return source.slice(start, source.indexOf("\n}", start) + 2);
 }
 
+export async function readExample(name: string) {
+  return (await read(`app/demo/${name}/page.tsx`)).trimEnd();
+}
+
 export async function readTokens() {
   const css = await read("../src/styles/theme.css");
   const light = parseTokens(css, ":root {");
