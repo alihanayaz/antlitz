@@ -27,27 +27,27 @@
     }
 
     & :where(h1) {
-      @apply text-3xl lg:text-4xl;
+      @apply text-[1.875em]/(--text-3xl--line-height) lg:text-[2.25em]/(--text-4xl--line-height);
     }
 
     & :where(h2) {
-      @apply text-2xl lg:text-3xl;
+      @apply text-[1.5em]/(--text-2xl--line-height) lg:text-[1.875em]/(--text-3xl--line-height);
     }
 
     & :where(h3) {
-      @apply text-xl lg:text-2xl;
+      @apply text-[1.25em]/(--text-xl--line-height) lg:text-[1.5em]/(--text-2xl--line-height);
     }
 
     & :where(h4) {
-      @apply text-lg lg:text-xl;
+      @apply text-[1.125em]/(--text-lg--line-height) lg:text-[1.25em]/(--text-xl--line-height);
     }
 
     & :where(h5) {
-      @apply text-base lg:text-lg;
+      @apply text-[1em]/(--text-base--line-height) lg:text-[1.125em]/(--text-lg--line-height);
     }
 
     & :where(h6) {
-      @apply text-sm lg:text-base;
+      @apply text-[0.875em]/(--text-sm--line-height) lg:text-[1em]/(--text-base--line-height);
     }
 
     & :where(a) {
@@ -176,7 +176,7 @@
     }
 
     & :where(table) {
-      @apply w-full;
+      @apply w-full max-md:block max-md:overflow-x-auto print:table;
     }
 
     & :where(caption) {

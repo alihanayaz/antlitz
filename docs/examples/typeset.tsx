@@ -28,6 +28,40 @@ export function Document() {
   );
 }
 
+export function WideTable() {
+  return (
+    <div className="typeset w-full max-w-lg">
+      <table>
+        <thead>
+          <tr>
+            <th>Typeface</th>
+            <th>Released</th>
+            <th>Designer</th>
+            <th>Foundry</th>
+            <th>Classification</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Akzidenz-Grotesk</td>
+            <td>1898</td>
+            <td>Unknown</td>
+            <td>Berthold</td>
+            <td>Grotesque</td>
+          </tr>
+          <tr>
+            <td>Univers</td>
+            <td>1957</td>
+            <td>Adrian Frutiger</td>
+            <td>Deberny &amp; Peignot</td>
+            <td>Neo-grotesque</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 export function OptOut() {
   return (
     <div className="typeset w-full max-w-lg">

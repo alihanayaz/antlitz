@@ -24,19 +24,29 @@ Put the content in an element with the `typeset` class.
 Headings have the sizes of the `Heading` component: `h1` is `lg`, `h2` is `md`,
 `h3` is `sm` and `h4` is `xs`.
 
+## Tables
+
+<Preview file="typeset" name="WideTable" isolate={false} />
+
+On a phone, a table takes only the width it needs, and one that is wider than
+the text scrolls on its own.
+
 ## Rhythm
 
 Three variables set the rhythm of the text.
 
 | Variable            | Default             | Role                 |
 | ------------------- | ------------------- | -------------------- |
-| `--typeset-size`    | `--text-base`       | Base text size       |
+| `--typeset-size`    | `--text-base`       | Size of the text     |
 | `--typeset-leading` | `--leading-relaxed` | Line height          |
 | `--typeset-flow`    | `1.5em`             | Space between blocks |
 
 ```tsx
 <div className="typeset [--typeset-flow:1.25em]">
 ```
+
+Headings, code and tables scale with `--typeset-size`, so a smaller value fits a
+comment or a card.
 
 `--typeset-flow` is in `em`, so a heading gets more space above it than a
 paragraph. The space always comes before a block, so text that is still arriving

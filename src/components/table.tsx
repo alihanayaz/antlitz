@@ -47,7 +47,7 @@ export function Table({
 }: TableProps) {
   return (
     <div className={cn(tableVariants({ variant, size, radius }), className)}>
-      <table ref={ref} className="w-full border-collapse" {...props} />
+      <table ref={ref} className="table w-full border-collapse" {...props} />
     </div>
   );
 }
