@@ -1,4 +1,4 @@
-import { Field, Fieldset, Radio } from "antlitz";
+import { Card, Field, Fieldset, Radio, Text } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
 export function Basic() {
@@ -39,5 +39,36 @@ export function States() {
       <Radio aria-invalid aria-label="Invalid" />
       <Radio aria-invalid defaultChecked aria-label="Invalid, selected" />
     </>
+  );
+}
+
+export function Cards() {
+  return (
+    <Fieldset legend="Plan" className="w-full max-w-sm">
+      {[
+        { plan: "Personal", price: "Free, for one person" },
+        { plan: "Team", price: "€12 a month for each person" },
+      ].map(({ plan, price }) => (
+        <Card
+          key={plan}
+          asChild
+          interactive
+          size="sm"
+          className="flex-row items-center gap-4 has-checked:border-primary"
+        >
+          <label>
+            <Radio name="plan" value={plan} defaultChecked={plan === "Team"} />
+            <span className="flex flex-col gap-1">
+              <Text as="span" size="sm" weight="medium">
+                {plan}
+              </Text>
+              <Text as="span" size="sm" tone="muted">
+                {price}
+              </Text>
+            </span>
+          </label>
+        </Card>
+      ))}
+    </Fieldset>
   );
 }

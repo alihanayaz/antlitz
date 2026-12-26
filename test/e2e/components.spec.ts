@@ -360,6 +360,21 @@ test("an external link's arrow stays out of its accessible name", async ({
   }
 });
 
+test("a radio's dot stays in the middle in a row that stretches it", async ({
+  page,
+}) => {
+  await page.goto("/components/radio");
+  const radio = page.getByRole("radio", { name: "Team" });
+  await radio.evaluate((element) => {
+    element.closest("label")!.style.alignItems = "stretch";
+  });
+  const circle = await rect(radio);
+  const dot = await rect(radio.locator("xpath=following-sibling::*"));
+
+  near(dot.top - circle.top, circle.bottom - dot.bottom);
+  near(dot.left - circle.left, circle.right - dot.right);
+});
+
 test("a segmented control picks with a click and moves with the arrow keys", async ({
   page,
   browserName,
