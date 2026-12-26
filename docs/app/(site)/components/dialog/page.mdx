@@ -65,6 +65,14 @@ A form with `method="dialog"` closes the dialog when it is submitted. An empty
 required field keeps it open. The Save button is in `actions`, outside the form,
 and reaches it through the native `form` attribute.
 
+## Long text
+
+<Preview file="dialog" name="LongText" />
+
+A dialog that is taller than the screen scrolls as a whole and opens at its top.
+To keep the title and the buttons in view, let only the text scroll. Its
+`tabIndex` is for the keyboard, because the arrow keys scroll what has focus.
+
 ## Dismissing
 
 <Preview file="dialog" name="Dismiss" />

@@ -10,6 +10,7 @@ import {
   MenuContent,
   MenuItem,
   MenuTrigger,
+  Text,
 } from "antlitz";
 import { RADII, SIDES, SIZES } from "./shared";
 
@@ -184,6 +185,44 @@ export function State() {
         description="It moves out of the list. You can bring it back later."
         actions={<Button onClick={() => setOpen(false)}>Archive</Button>}
       />
+    </>
+  );
+}
+
+export function LongText() {
+  return (
+    <>
+      <Button
+        variant="outline"
+        command="show-modal"
+        commandFor="dialog-long-text"
+      >
+        Read the terms
+      </Button>
+      <Dialog
+        id="dialog-long-text"
+        title="Terms of use"
+        actions={
+          <Button command="close" commandFor="dialog-long-text">
+            Accept
+          </Button>
+        }
+      >
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Terms"
+          className="flex max-h-[50dvh] flex-col gap-4 overflow-y-auto border-y border-border py-4"
+        >
+          {Array.from({ length: 8 }, (_, index) => (
+            <Text key={index} size="sm">
+              {index + 1}. You may use the service for as long as you keep to
+              these terms. We may change them, and we tell you a month before we
+              do.
+            </Text>
+          ))}
+        </div>
+      </Dialog>
     </>
   );
 }

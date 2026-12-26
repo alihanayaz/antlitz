@@ -102,6 +102,18 @@ function useOpenState(
   }, [ref]);
 }
 
+function useOpenAtTop(ref: DialogRef) {
+  React.useEffect(() => {
+    const dialog = ref.current!;
+    const onToggle = () => {
+      if (dialog.open) dialog.scrollTo(0, 0);
+    };
+
+    dialog.addEventListener("toggle", onToggle);
+    return () => dialog.removeEventListener("toggle", onToggle);
+  }, [ref]);
+}
+
 type DialogElementProps = React.ComponentProps<"dialog"> & {
   onOpenChange?: (open: boolean) => void;
 };
@@ -117,6 +129,7 @@ export function DialogElement({
   React.useImperativeHandle(ref, () => dialogRef.current!, []);
   usePolyfills(dialogRef);
   useOpenState(dialogRef, open, onOpenChange);
+  useOpenAtTop(dialogRef);
 
   return <dialog ref={dialogRef} {...props} />;
 }

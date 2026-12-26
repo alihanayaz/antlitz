@@ -147,6 +147,21 @@ test("keeps a 16px margin on a phone", async ({ page }) => {
   expect(Math.round(390 - box!.x - box!.width)).toBe(16);
 });
 
+test("opens at its top when it is taller than the screen", async ({ page }) => {
+  await opener(page).scrollIntoViewIfNeeded();
+  await page.setViewportSize({ width: 390, height: 180 });
+  await opener(page).click();
+
+  const dialog = page.locator("#dialog-basic");
+  await expect(dialog).toHaveCSS("opacity", "1");
+  const [top, hidden] = await dialog.evaluate((element) => [
+    element.scrollTop,
+    element.scrollHeight - element.clientHeight,
+  ]);
+  expect(hidden).toBeGreaterThan(20);
+  expect(top).toBe(0);
+});
+
 for (const [reducedMotion, title] of [
   ["no-preference", "fades in when it opens"],
   ["reduce", "opens without fading when motion is reduced"],
