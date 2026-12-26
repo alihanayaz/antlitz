@@ -6,22 +6,21 @@ import { radius } from "./variants";
 const tableVariants = cva(
   [
     "w-full overflow-x-auto text-sm",
-    "[&_caption]:text-start [&_caption]:text-foreground-subtle",
-    "[&_thead]:bg-muted-subtle",
-    "[&_th]:text-start [&_th]:font-medium",
-    "[&_td]:border-b [&_td]:border-border [&_th]:border-b [&_th]:border-border",
-    "[&_tbody_tr:last-child_td]:border-b-0 [&_tbody_tr:last-child_th]:border-b-0",
+    "[:where(&_caption)]:text-start [:where(&_caption)]:text-foreground-subtle",
+    "[:where(&_th)]:text-start [:where(&_th,&_tfoot)]:font-medium",
+    "[:where(&_td,&_th)]:border-b [:where(&_td,&_th)]:border-border",
+    "[&_:last-child>tr:last-child>*]:border-b-0",
   ],
   {
     variants: {
       variant: {
-        outline: "border border-border",
-        plain: "",
+        outline: "border border-border [:where(&_thead)]:bg-muted-subtle",
+        plain: "[:where(&_thead)]:bg-muted-subtle",
       },
       size: {
-        sm: "[&_caption]:py-2 [&_caption,&_td,&_th]:px-2 [&_td,&_th]:py-1.5",
-        md: "[&_caption]:py-2 [&_caption,&_td,&_th]:px-3 [&_td,&_th]:py-2",
-        lg: "[&_caption]:py-3 [&_caption,&_td,&_th]:px-4 [&_td,&_th]:py-3",
+        sm: "[:where(&_caption)]:py-2 [:where(&_caption,&_td,&_th)]:px-2 [:where(&_td,&_th)]:py-1.5",
+        md: "[:where(&_caption)]:py-2 [:where(&_caption,&_td,&_th)]:px-3 [:where(&_td,&_th)]:py-2",
+        lg: "[:where(&_caption)]:py-3 [:where(&_caption,&_td,&_th)]:px-4 [:where(&_td,&_th)]:py-3",
       },
       radius,
     },

@@ -505,6 +505,15 @@ test("a slider is as tall as its thumb", async ({ page }) => {
   expect(heights).toEqual([14, 16, 20]);
 });
 
+test("a class on a table cell wins over the table's own", async ({ page }) => {
+  await page.goto("/components/table");
+
+  await expect(page.getByRole("columnheader", { name: "Price" })).toHaveCSS(
+    "text-align",
+    "end",
+  );
+});
+
 test.describe("in a right-to-left page", () => {
   const setDirection = (page: Page, dir: string) =>
     page.evaluate((value) => {

@@ -89,3 +89,32 @@ export function Caption() {
     </Table>
   );
 }
+
+export function Total() {
+  return (
+    <Table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th className="text-end">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Domain</td>
+          <td className="text-end tabular-nums">€12.00</td>
+        </tr>
+        <tr>
+          <td>Hosting</td>
+          <td className="text-end tabular-nums">€48.00</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">Total</th>
+          <td className="text-end tabular-nums">€60.00</td>
+        </tr>
+      </tfoot>
+    </Table>
+  );
+}
