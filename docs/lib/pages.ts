@@ -1,0 +1,78 @@
+export const siteUrl = "https://antlitz.vercel.app";
+
+const components = [
+  "Accordion",
+  "Alert",
+  "Avatar",
+  "Badge",
+  "Breadcrumb",
+  "Button",
+  "Button Group",
+  "Card",
+  "Checkbox",
+  "Code",
+  "Code Block",
+  "Combobox",
+  "Copy Button",
+  "Dialog",
+  "Disclosure",
+  "Field",
+  "Fieldset",
+  "Heading",
+  "Icon",
+  "Image",
+  "Input",
+  "Kbd",
+  "Label",
+  "Link",
+  "List",
+  "Menu",
+  "Nav",
+  "Pagination",
+  "Popover",
+  "Progress",
+  "Radio",
+  "Segmented Control",
+  "Select",
+  "Separator",
+  "Skeleton",
+  "Skip Link",
+  "Slider",
+  "Spinner",
+  "Switch",
+  "Table",
+  "Tabs",
+  "Text",
+  "Textarea",
+  "Toast",
+  "Tooltip",
+];
+
+export const sections = [
+  {
+    title: "Overview",
+    items: [
+      { name: "Introduction", href: "/" },
+      { name: "Finding a component", href: "/finding-a-component" },
+      { name: "Brand", href: "/brand" },
+    ],
+  },
+  {
+    title: "Styles",
+    items: [
+      { name: "Theme", href: "/styles/theme" },
+      { name: "Typeset", href: "/styles/typeset" },
+    ],
+  },
+  {
+    title: "Components",
+    items: components.map((name) => ({
+      name,
+      href: `/components/${name.toLowerCase().replace(" ", "-")}`,
+    })),
+  },
+];
+
+export function markdownPath(href: string) {
+  return href === "/" ? "/index.md" : `${href}.md`;
+}

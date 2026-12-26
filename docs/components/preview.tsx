@@ -1,9 +1,6 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import type { ComponentType } from "react";
 import { CodeBlock, CopyButton, cn } from "antlitz";
-
-const examplesDir = path.join(process.cwd(), "examples");
+import { readDemo } from "@/lib/sources";
 
 const layouts = {
   row: "flex flex-wrap items-center gap-4",
@@ -25,8 +22,7 @@ export async function Preview({
 }) {
   const demos = await import(`../examples/${file}`);
   const Demo: ComponentType = demos[name];
-  const source = await readFile(path.join(examplesDir, `${file}.tsx`), "utf8");
-  const code = extract(source, name, file);
+  const code = await readDemo(file, name);
 
   return (
     <div className={cn("my-6", isolate && "not-typeset")}>
@@ -40,12 +36,4 @@ export async function Preview({
       </CodeBlock>
     </div>
   );
-}
-
-function extract(source: string, name: string, file: string) {
-  const start = source.indexOf(`export function ${name}(`);
-  if (start === -1) {
-    throw new Error(`examples/${file}.tsx exports no demo named "${name}".`);
-  }
-  return source.slice(start, source.indexOf("\n}", start) + 2);
 }

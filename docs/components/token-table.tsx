@@ -1,13 +1,8 @@
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { Table } from "antlitz";
-
-const themeFile = path.join(process.cwd(), "..", "src", "styles", "theme.css");
+import { readTokens } from "@/lib/sources";
 
 export async function TokenTable() {
-  const css = await readFile(themeFile, "utf8");
-  const light = parse(css, ":root {");
-  const dark = { ...light, ...parse(css, ".dark {") };
+  const tokens = await readTokens();
 
   return (
     <Table className="my-6 [&_td]:font-mono">
@@ -19,11 +14,11 @@ export async function TokenTable() {
         </tr>
       </thead>
       <tbody>
-        {Object.keys(light).map((name) => (
+        {tokens.map(({ name, light, dark }) => (
           <tr key={name}>
-            <td>{`--${name}`}</td>
-            <Swatch value={light[name]} />
-            <Swatch value={dark[name]} />
+            <td>{name}</td>
+            <Swatch value={light} />
+            <Swatch value={dark} />
           </tr>
         ))}
       </tbody>
@@ -44,16 +39,5 @@ function Swatch({ value }: { value: string }) {
         </span>
       </span>
     </td>
-  );
-}
-
-function parse(css: string, selector: string) {
-  const start = css.indexOf(selector);
-  const block = css.slice(start, css.indexOf("}", start));
-  return Object.fromEntries(
-    Array.from(
-      block.matchAll(/--([a-z-]+):\s*(oklch\([^)]*\));/g),
-      ([, name, value]) => [name, value],
-    ),
   );
 }

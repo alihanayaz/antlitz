@@ -137,6 +137,31 @@ test("every page has its own share image", async ({ page, request }) => {
   expect(images.size).toBe(routes.length);
 });
 
+test("every page has a Markdown version, listed in llms.txt", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/components/button");
+  await expect(
+    page.getByRole("link", { name: "This page as Markdown" }),
+  ).toHaveAttribute("href", "/components/button.md");
+
+  const pages = await page.locator(`${sidebar} li a`).count();
+  const list = await (await request.get("/llms.txt")).text();
+  const files = Array.from(list.matchAll(/\]\((.+?\.md)\)/g), ([, url]) => url);
+  expect(files).toHaveLength(pages);
+
+  for (const file of files) {
+    const response = await request.get(new URL(file).pathname);
+    expect(response.headers()["content-type"]).toContain("text/markdown");
+    expect(await response.text()).toMatch(/^# \w/);
+  }
+
+  const button = await (await request.get("/components/button.md")).text();
+  expect(button).toContain("| `size` |");
+  expect(button).toContain("export function Variants()");
+});
+
 test("prints a dark page in light colours", async ({ page }) => {
   await page.goto("/styles/typeset");
 

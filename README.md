@@ -53,6 +53,8 @@ content in an element with the `typeset` class.
 
 [antlitz.vercel.app](https://antlitz.vercel.app) has a page for every component,
 with live examples and its full API. The source is in [`docs/`](./docs).
+[llms.txt](https://antlitz.vercel.app/llms.txt) lists the same pages as Markdown
+for coding agents.
 
 The [changelog](./CHANGELOG.md) lists what changed in every release.
 

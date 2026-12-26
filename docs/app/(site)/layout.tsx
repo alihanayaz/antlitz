@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Toaster } from "antlitz";
+import { MarkdownLink } from "@/components/markdown-link";
 import { SiteNav } from "@/components/site-nav";
 
 export default function SiteLayout({ children }: { children: ReactNode }) {
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <SiteNav />
         <main id="main" className="typeset min-w-0 flex-1">
           {children}
+          <MarkdownLink />
         </main>
       </div>
       <Toaster />

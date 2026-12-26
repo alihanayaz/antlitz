@@ -1,21 +1,8 @@
 import { Table, Text } from "antlitz";
-import generated from "@/generated/props.json";
-
-type Prop = {
-  name: string;
-  type: string;
-  required: boolean;
-  default?: string;
-};
-
-const components: Record<string, Prop[]> = generated;
+import { propsOf } from "@/lib/sources";
 
 export function PropsTable({ component }: { component: string }) {
-  const props = components[component];
-
-  if (!props) {
-    throw new Error(`No generated props for ${component}. Run \`pnpm props\`.`);
-  }
+  const props = propsOf(component);
 
   if (props.length === 0) {
     return (
