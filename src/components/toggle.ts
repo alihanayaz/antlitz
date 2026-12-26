@@ -2,7 +2,7 @@ import type * as React from "react";
 import { cn } from "@/lib";
 
 export const toggleWrapper =
-  "relative inline-flex size-fit has-disabled:opacity-50";
+  "relative inline-flex size-fit align-middle has-disabled:opacity-50";
 
 export const toggleBase = cn(
   "peer shrink-0 appearance-none border border-input bg-transparent",
