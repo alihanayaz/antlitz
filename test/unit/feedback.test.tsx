@@ -1,4 +1,4 @@
-import { act } from "react";
+import { act, type SubmitEvent } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   Alert,
@@ -43,17 +43,44 @@ describe("Button", () => {
     expect(button.getAttribute("type")).toBe("button");
   });
 
-  it("disables itself and hides the spinner from assistive technology while loading", () => {
+  it("says that it is busy and hides the spinner from assistive technology while loading", () => {
     const button = render(<Button loading>Saving</Button>).querySelector(
       "button",
     )!;
     const spinner = button.querySelector("svg")!;
 
-    expect(button.disabled).toBe(true);
+    expect(button.getAttribute("aria-disabled")).toBe("true");
     expect(button.getAttribute("aria-busy")).toBe("true");
     expect(spinner.getAttribute("aria-hidden")).toBe("true");
     expect(spinner.hasAttribute("role")).toBe(false);
     expect(spinner.hasAttribute("aria-label")).toBe(false);
+  });
+
+  it("ignores clicks while loading", async () => {
+    const onClick = vi.fn();
+    const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+    const form = (loading: boolean) => (
+      <form onSubmit={onSubmit}>
+        <Button type="submit" loading={loading} onClick={onClick}>
+          Send
+        </Button>
+      </form>
+    );
+    const { container, rerender, unmount } = await mount(form(false));
+    const button = container.querySelector("button")!;
+    const click = () => act(async () => button.click());
+
+    await click();
+    await rerender(form(true));
+    await click();
+    expect(container.querySelector("button")).toBe(button);
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+
+    await rerender(form(false));
+    await click();
+    expect(onSubmit).toHaveBeenCalledTimes(2);
+    await unmount();
   });
 
   it("writes invoker command attributes", () => {

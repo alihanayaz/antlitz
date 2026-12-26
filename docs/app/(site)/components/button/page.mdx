@@ -47,7 +47,8 @@ icon needs an `aria-label`.
 
 <Preview file="button" name="States" />
 
-`loading` adds a `Spinner`, disables the button and sets `aria-busy`. Screen
+`loading` adds a `Spinner`, sets `aria-busy` and ignores clicks, so a form isn't
+sent twice. Unlike a `disabled` button, it keeps the keyboard focus. Screen
 readers skip the spinner, so the button keeps its name.
 
 ## Toggles

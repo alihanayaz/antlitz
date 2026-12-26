@@ -2,6 +2,7 @@ import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib";
+import { ButtonElement } from "./button-client";
 import { Spinner } from "./spinner";
 import { radius } from "./variants";
 
@@ -97,19 +98,20 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot : "button";
-  const isDisabled = disabled || loading;
+  const Comp: React.ElementType = asChild ? Slot : ButtonElement;
+  const element = asChild
+    ? { type }
+    : { type: type ?? "button", disabled, isLoading: loading };
   const invoker = { command, commandfor: commandFor };
 
   return (
     <Comp
       ref={ref}
-      type={asChild ? type : (type ?? "button")}
-      disabled={asChild ? undefined : isDisabled}
-      aria-disabled={isDisabled || undefined}
+      aria-disabled={disabled || loading || undefined}
       aria-busy={loading || undefined}
       data-loading={loading || undefined}
       className={cn(buttonVariants({ variant, size, radius, tone }), className)}
+      {...element}
       {...invoker}
       {...props}
     >
