@@ -11,52 +11,52 @@ that most design systems use.
 Some things need no component, because the browser or a Tailwind utility already
 does the job.
 
-| Looking for                          | Use                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| Alert dialog                         | [Dialog](/components/dialog) with `role="alertdialog"`                                                      |
-| Aspect ratio, Container, Grid, Stack | Tailwind's `aspect-video`, `container`, `grid` and `flex`                                                   |
-| Attachment, Download                 | [Link](/components/link) with `download`                                                                    |
-| Autocomplete                         | [Combobox](/components/combobox), or [Input](/components/input#suggestions) with a `datalist` for free text |
-| Banner, Callout                      | [Alert](/components/alert)                                                                                  |
-| Blockquote                           | [Typeset](/styles/typeset)                                                                                  |
-| Checkbox group, Radio group          | [Fieldset](/components/fieldset) around them                                                                |
-| Choice card, Radio card              | [Cards](/components/radio#cards) with a Radio or a Checkbox                                                 |
-| Chip, Pill, Tag                      | [Badge](/components/badge)                                                                                  |
-| Clipboard                            | [CopyButton](/components/copy-button)                                                                       |
-| Collapsible, Details                 | [Disclosure](/components/disclosure)                                                                        |
-| Color picker                         | [Input](/components/input#types) with `type="color"`                                                        |
-| Data list, Description list          | A `dl` with Tailwind's `grid`                                                                               |
-| Date picker, Time picker             | [Input](/components/input#types) with `type="date"` or `type="time"`                                        |
-| Divider                              | [Separator](/components/separator)                                                                          |
-| Drawer, Sheet                        | [Dialog](/components/dialog#sides) with a `side`                                                            |
-| Dropdown                             | [Menu](/components/menu) for actions, [Select](/components/select) for a choice in a form                   |
-| Dropzone, File upload                | [Input](/components/input#types) with `type="file"`                                                         |
-| Form                                 | A `form` with [Fields](/components/field)                                                                   |
-| Hover card                           | [Popover](/components/popover), opened with a click                                                         |
-| Icon button                          | [Button](/components/button#sizes) with an `icon` size                                                      |
-| Input group                          | [Input](/components/input#icons-units-and-buttons) with a `start` or an `end`                               |
-| Item, List group                     | [List](/components/list)                                                                                    |
-| Listbox                              | [Select](/components/select)                                                                                |
-| Loader                               | [Spinner](/components/spinner)                                                                              |
-| Meter                                | [Progress](/components/progress#meter) with `role="meter"`                                                  |
-| Modal                                | [Dialog](/components/dialog)                                                                                |
-| Multi-select                         | [Checkboxes](/components/checkbox) in a [Fieldset](/components/fieldset)                                    |
-| Navbar, Sidebar                      | [Nav](/components/nav)                                                                                      |
-| Notification, Snackbar               | [Toast](/components/toast)                                                                                  |
-| Number field                         | [Input](/components/input#types) with `type="number"`                                                       |
-| One-time code, PIN input             | [Input](/components/input) with `autoComplete="one-time-code"`                                              |
-| Panel, Tile                          | [Card](/components/card)                                                                                    |
-| Range                                | [Slider](/components/slider)                                                                                |
-| Scroll area                          | Tailwind's `overflow-auto`                                                                                  |
-| Search field                         | [Input](/components/input#icons-units-and-buttons) with `type="search"`                                     |
-| Shortcut                             | [Kbd](/components/kbd)                                                                                      |
-| Split button                         | [ButtonGroup](/components/button-group#split-button)                                                        |
-| Text field                           | [Input](/components/input)                                                                                  |
-| Toggle                               | [Switch](/components/switch) for a setting, [Button](/components/button#toggles) for a tool                 |
-| Toggle group                         | [SegmentedControl](/components/segmented-control)                                                           |
-| Typography                           | [Heading](/components/heading) and [Text](/components/text)                                                 |
-| Video                                | The native `video` element                                                                                  |
-| Visually hidden                      | Tailwind's `sr-only`                                                                                        |
+| Looking for                          | Use                                                                                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Alert dialog                         | [Dialog](/components/dialog) with `role="alertdialog"`                                                                                 |
+| Aspect ratio, Container, Grid, Stack | Tailwind's `aspect-video`, `container`, `grid` and `flex`                                                                              |
+| Attachment, Download                 | [Link](/components/link) with `download`                                                                                               |
+| Autocomplete                         | [Combobox](/components/combobox), or [Input](/components/input#suggestions) with a `datalist` for free text                            |
+| Banner, Callout                      | [Alert](/components/alert)                                                                                                             |
+| Blockquote                           | [Typeset](/styles/typeset)                                                                                                             |
+| Checkbox group, Radio group          | [Fieldset](/components/fieldset) around them                                                                                           |
+| Choice card, Radio card              | [Cards](/components/radio#cards) with a Radio or a Checkbox                                                                            |
+| Chip, Pill, Tag                      | [Badge](/components/badge)                                                                                                             |
+| Clipboard                            | [CopyButton](/components/copy-button)                                                                                                  |
+| Collapsible, Details                 | [Disclosure](/components/disclosure)                                                                                                   |
+| Color picker                         | [Input](/components/input#types) with `type="color"`                                                                                   |
+| Data list, Description list          | A `dl` with Tailwind's `grid`                                                                                                          |
+| Date picker, Time picker             | [Input](/components/input#types) with `type="date"` or `type="time"`                                                                   |
+| Divider                              | [Separator](/components/separator)                                                                                                     |
+| Drawer, Sheet                        | [Dialog](/components/dialog#sides) with a `side`                                                                                       |
+| Dropdown                             | [Menu](/components/menu) for actions, [Select](/components/select) for a choice in a form                                              |
+| Dropzone, File upload                | [Input](/components/input#types) with `type="file"`                                                                                    |
+| Form                                 | A `form` with [Fields](/components/field)                                                                                              |
+| Hover card                           | [Popover](/components/popover), opened with a click                                                                                    |
+| Icon button                          | [Button](/components/button#sizes) with an `icon` size                                                                                 |
+| Input group                          | [Input](/components/input#icons-units-and-buttons) with a `start` or an `end`, or [ButtonGroup](/components/button-group#with-a-field) |
+| Item, List group                     | [List](/components/list)                                                                                                               |
+| Listbox                              | [Select](/components/select)                                                                                                           |
+| Loader                               | [Spinner](/components/spinner)                                                                                                         |
+| Meter                                | [Progress](/components/progress#meter) with `role="meter"`                                                                             |
+| Modal                                | [Dialog](/components/dialog)                                                                                                           |
+| Multi-select                         | [Checkboxes](/components/checkbox) in a [Fieldset](/components/fieldset)                                                               |
+| Navbar, Sidebar                      | [Nav](/components/nav)                                                                                                                 |
+| Notification, Snackbar               | [Toast](/components/toast)                                                                                                             |
+| Number field                         | [Input](/components/input#types) with `type="number"`                                                                                  |
+| One-time code, PIN input             | [Input](/components/input) with `autoComplete="one-time-code"`                                                                         |
+| Panel, Tile                          | [Card](/components/card)                                                                                                               |
+| Range                                | [Slider](/components/slider)                                                                                                           |
+| Scroll area                          | Tailwind's `overflow-auto`                                                                                                             |
+| Search field                         | [Input](/components/input#icons-units-and-buttons) with `type="search"`                                                                |
+| Shortcut                             | [Kbd](/components/kbd)                                                                                                                 |
+| Split button                         | [ButtonGroup](/components/button-group#split-button)                                                                                   |
+| Text field                           | [Input](/components/input)                                                                                                             |
+| Toggle                               | [Switch](/components/switch) for a setting, [Button](/components/button#toggles) for a tool                                            |
+| Toggle group                         | [SegmentedControl](/components/segmented-control)                                                                                      |
+| Typography                           | [Heading](/components/heading) and [Text](/components/text)                                                                            |
+| Video                                | The native `video` element                                                                                                             |
+| Visually hidden                      | Tailwind's `sr-only`                                                                                                                   |
 
 ## Left out
 

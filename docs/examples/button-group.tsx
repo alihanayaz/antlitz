@@ -2,6 +2,7 @@ import {
   Button,
   ButtonGroup,
   Icon,
+  Input,
   Menu,
   MenuContent,
   MenuItem,
@@ -27,6 +28,15 @@ export function Variants() {
       <Button variant={variant}>Larger</Button>
     </ButtonGroup>
   ));
+}
+
+export function WithField() {
+  return (
+    <ButtonGroup aria-label="Newsletter" className="w-full max-w-sm">
+      <Input type="email" aria-label="Email" placeholder="you@example.com" />
+      <Button>Subscribe</Button>
+    </ButtonGroup>
+  );
 }
 
 export function SplitButton() {
