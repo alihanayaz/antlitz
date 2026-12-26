@@ -43,7 +43,7 @@ export function Fieldset({
     >
       {legend && (
         <Label asChild required={required}>
-          <legend className="mb-2 group-disabled/fieldset:opacity-50">
+          <legend className="mb-3 group-disabled/fieldset:opacity-50">
             {legend}
           </legend>
         </Label>
@@ -51,8 +51,8 @@ export function Fieldset({
       <div
         className={
           orientation === "horizontal"
-            ? "flex flex-wrap gap-x-6 gap-y-2"
-            : "flex flex-col gap-2"
+            ? "flex flex-wrap gap-x-6 gap-y-3"
+            : "flex flex-col gap-3"
         }
       >
         {children}
@@ -61,7 +61,7 @@ export function Fieldset({
         id={fieldsetId}
         description={description}
         error={error}
-        className="mt-2"
+        className="mt-3"
       />
     </fieldset>
   );
