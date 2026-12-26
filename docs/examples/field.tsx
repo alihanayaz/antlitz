@@ -1,8 +1,10 @@
 "use client";
 
+import { useActionState } from "react";
 import {
   Button,
   Checkbox,
+  Combobox,
   Field,
   Fieldset,
   Input,
@@ -99,6 +101,51 @@ export function BrowserValidation() {
         <Checkbox required />
       </Field>
       <Button type="submit">Create account</Button>
+    </form>
+  );
+}
+
+export function ServerErrors() {
+  async function create(_team: unknown, form: FormData) {
+    const name = String(form.get("name"));
+    return {
+      name,
+      country: String(form.get("country")),
+      size: String(form.get("size")),
+      error: `The name ${name} is already taken.`,
+    };
+  }
+
+  const [team, action, isPending] = useActionState(create, {
+    name: "",
+    country: "",
+    size: "1 to 10",
+    error: "",
+  });
+
+  return (
+    <form action={action} className="flex flex-col items-start gap-6">
+      <Field label="Team name" error={team.error} className="w-full">
+        <Input name="name" required defaultValue={team.name} />
+      </Field>
+      <Field label="Country" className="w-full">
+        <Combobox
+          name="country"
+          items={["Austria", "Germany", "Japan", "Türkiye"]}
+          required
+          defaultValue={team.country}
+        />
+      </Field>
+      <Field label="Team size" className="w-full">
+        <Select key={team.size} name="size" defaultValue={team.size}>
+          <option>1 to 10</option>
+          <option>11 to 50</option>
+          <option>More than 50</option>
+        </Select>
+      </Field>
+      <Button type="submit" loading={isPending}>
+        Create team
+      </Button>
     </form>
   );
 }

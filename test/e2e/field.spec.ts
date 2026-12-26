@@ -65,9 +65,7 @@ test("doesn't move the page under a click", async ({ page }) => {
       timeout: 1000,
     });
   }).toPass();
-  await page
-    .locator("main form")
-    .evaluate((form: HTMLFormElement) => form.reset());
+  await email.evaluate((input: HTMLInputElement) => input.form?.reset());
   await expect(email).toHaveAccessibleDescription("");
 
   await email.fill("ada");
@@ -115,9 +113,31 @@ test("leaves the focus alone when a script checks the form", async ({
       timeout: 1000,
     });
   }).toPass();
-  await page
-    .locator("main form")
-    .evaluate((form: HTMLFormElement) => form.checkValidity());
+  await email.evaluate((input: HTMLInputElement) =>
+    input.form?.checkValidity(),
+  );
 
   await expect(terms).toBeFocused();
+});
+
+test("keeps the values when the server answers with an error", async ({
+  page,
+}) => {
+  const name = page.getByRole("textbox", { name: "Team name" });
+  const country = page.getByRole("combobox", { name: "Country" });
+  const size = page.getByRole("combobox", { name: "Team size" });
+  await page.waitForLoadState("networkidle");
+
+  await name.fill("Acme");
+  await country.fill("ger");
+  await country.press("Enter");
+  await size.selectOption("11 to 50");
+  await page.getByRole("button", { name: "Create team" }).click();
+
+  await expect(name).toHaveAccessibleDescription(
+    "The name Acme is already taken.",
+  );
+  await expect(name).toHaveValue("Acme");
+  await expect(country).toHaveValue("Germany");
+  await expect(size).toHaveValue("11 to 50");
 });

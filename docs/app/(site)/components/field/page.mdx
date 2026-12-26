@@ -60,6 +60,47 @@ native `setCustomValidity` on the control. `error` replaces the reason, and
 Radios share one reason, which [Fieldset](/components/fieldset#radio-groups)
 shows under the group.
 
+## Server errors
+
+<Preview file="field" name="ServerErrors" layout="col" />
+
+Pass the answer of the server to `error`. The form above always fails, so that
+you can see it.
+
+React empties a form after its `action`. Send the values back with the error and
+set them as `defaultValue`. A Select also needs its value as the `key`, or React
+goes back to the first option.
+
+A screen reader reads `error` when the reader comes to the field. For an error
+that it should read at once, use an Alert, as the
+[sign-in form](/examples/sign-in) does.
+
+## React Hook Form
+
+```tsx
+const { control, formState, handleSubmit, register } = useForm<Values>();
+
+<form noValidate onSubmit={handleSubmit(send)}>
+  <Field label="Email" error={formState.errors.email?.message}>
+    <Input {...register("email", { required: "Enter your email." })} />
+  </Field>
+  <Controller
+    name="country"
+    control={control}
+    render={({ field: { onChange, ...field }, fieldState }) => (
+      <Field label="Country" error={fieldState.error?.message}>
+        <Combobox items={COUNTRIES} onValueChange={onChange} {...field} />
+      </Field>
+    )}
+  />
+</form>;
+```
+
+[React Hook Form](https://react-hook-form.com) checks the values and writes the
+messages. `register` works on every control except a
+[Combobox](/components/combobox), which needs a `Controller`. `noValidate` turns
+off the messages of the browser.
+
 ## Related
 
 For several controls with one label and one error, use
