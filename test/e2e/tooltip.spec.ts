@@ -90,6 +90,29 @@ test("opens on keyboard focus and closes on Escape", async ({
   await expect(trigger).toBeFocused();
 });
 
+test("closes on Escape before the dialog around it", async ({ page }) => {
+  const { trigger, tooltip } = basic(page);
+  const dialog = page.locator("dialog");
+  await page.waitForLoadState("networkidle");
+  await trigger.evaluate((button) => {
+    const dialog = document.createElement("dialog");
+    const tooltip = button.nextElementSibling!;
+    button.before(dialog);
+    dialog.append(button, tooltip);
+    dialog.showModal();
+  });
+
+  await page.keyboard.press("Tab");
+  await trigger.focus();
+  await expect(tooltip).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(tooltip).toBeHidden();
+  await expect(dialog).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
 test("names its trigger as a label and describes it otherwise", async ({
   page,
 }) => {
