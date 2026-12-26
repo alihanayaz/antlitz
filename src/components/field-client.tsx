@@ -20,14 +20,27 @@ function invalidControls(id: string) {
 function watchValidity(onChange: () => void) {
   const controller = new AbortController();
   const options = { capture: true, signal: controller.signal };
+  let isPressed = false;
+
   const onEvent = () => {
+    if (isPressed) return;
     onChange();
+    setTimeout(onChange);
+  };
+  const onPress = () => {
+    isPressed = true;
+  };
+  const onRelease = () => {
+    isPressed = false;
     setTimeout(onChange);
   };
 
   for (const type of ["invalid", "input", "change", "focusout", "reset"]) {
     document.addEventListener(type, onEvent, options);
   }
+  document.addEventListener("mousedown", onPress, options);
+  document.addEventListener("mouseup", onRelease, options);
+  document.addEventListener("dragend", onRelease, options);
   return () => controller.abort();
 }
 

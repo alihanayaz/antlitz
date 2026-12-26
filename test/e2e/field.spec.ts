@@ -54,6 +54,29 @@ test("writes the browser's reason until the value is right", async ({
   await expect(email).toHaveAccessibleDescription("");
 });
 
+test("doesn't move the page under a click", async ({ page }) => {
+  const email = emailField(page);
+  const terms = termsField(page);
+
+  await expect(async () => {
+    await email.fill("ada");
+    await email.blur();
+    await expect(email).toHaveAccessibleDescription(await reason(email), {
+      timeout: 1000,
+    });
+  }).toPass();
+  await page
+    .locator("main form")
+    .evaluate((form: HTMLFormElement) => form.reset());
+  await expect(email).toHaveAccessibleDescription("");
+
+  await email.fill("ada");
+  await terms.click({ delay: 100 });
+
+  await expect(terms).toBeChecked();
+  await expect(email).toHaveAccessibleDescription(await reason(email));
+});
+
 test("writes every reason once after a failed submit and goes to the first field", async ({
   page,
 }) => {
