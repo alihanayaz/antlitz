@@ -171,7 +171,8 @@ export function MenuContent({
 }
 
 export type MenuItemProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
-  VariantProps<typeof itemVariants> & {
+  VariantProps<typeof itemVariants> &
+  Pick<ButtonProps, "command" | "commandFor"> & {
     asChild?: boolean;
     checked?: boolean;
     ref?: React.Ref<HTMLButtonElement>;
@@ -180,6 +181,8 @@ export type MenuItemProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
 export function MenuItem({
   asChild = false,
   checked,
+  command,
+  commandFor,
   variant,
   type,
   disabled,
@@ -192,6 +195,7 @@ export function MenuItem({
   const { menuId } = useMenu("MenuItem");
   const Comp = asChild ? Slot : "button";
   const isChoice = checked !== undefined;
+  const invoker = { command, commandfor: commandFor };
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled) {
@@ -213,6 +217,7 @@ export function MenuItem({
       tabIndex={-1}
       className={cn(itemVariants({ variant }), className)}
       onClick={handleClick}
+      {...invoker}
       {...props}
     >
       <Slottable>{children}</Slottable>

@@ -67,6 +67,15 @@ as `false`, and put a separator between two groups.
 For an item that turns on and off on its own, add `role="menuitemcheckbox"`, so
 that a screen reader doesn't announce it as one of several.
 
+## Opening a dialog
+
+<Preview file="menu" name="OpenDialog" />
+
+An item takes `command` and `commandFor`, as a [Button](/components/button#commands)
+does. Put the [Dialog](/components/dialog) beside the menu and not in it, because
+the menu closes. When the dialog closes, the focus goes back to the button of the
+menu.
+
 ## Links
 
 <Preview file="menu" name="Links" />

@@ -121,6 +121,23 @@ test("passes over a disabled item", async ({ page }) => {
   await expect(menu.getByRole("menuitem", { name: "Export" })).toBeFocused();
 });
 
+test("opens a dialog, which gives the focus back to the trigger", async ({
+  page,
+}) => {
+  const trigger = page.getByRole("button", { name: "Project" });
+  const menu = page.getByRole("menu", { name: "Project" });
+  const dialog = page.getByRole("dialog", { name: "Rename project" });
+  await openWithKeyboard(page, trigger, menu);
+
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await expect(menu).toBeHidden();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("moves between choices and ticks the chosen one", async ({ page }) => {
   const trigger = page.getByRole("button", { name: "View" });
   const menu = page.getByRole("menu", { name: "View" });

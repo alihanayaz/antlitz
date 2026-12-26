@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import {
+  Button,
+  Dialog,
+  Field,
   Icon,
+  Input,
   Menu,
   MenuContent,
   MenuItem,
@@ -110,6 +114,35 @@ export function Choices() {
         </MenuItem>
       </MenuContent>
     </Menu>
+  );
+}
+
+export function OpenDialog() {
+  return (
+    <>
+      <Menu>
+        <MenuTrigger variant="outline">Project</MenuTrigger>
+        <MenuContent>
+          <MenuItem command="show-modal" commandFor="rename-project">
+            Rename
+          </MenuItem>
+          <MenuItem>Duplicate</MenuItem>
+        </MenuContent>
+      </Menu>
+      <Dialog
+        id="rename-project"
+        title="Rename project"
+        actions={
+          <Button command="close" commandFor="rename-project">
+            Done
+          </Button>
+        }
+      >
+        <Field label="Name">
+          <Input defaultValue="Website" />
+        </Field>
+      </Dialog>
+    </>
   );
 }
 
