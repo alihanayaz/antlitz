@@ -2,9 +2,10 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib";
 import { Button, type ButtonProps } from "./button";
+import { Icon } from "./icon";
 import { Popover, type PopoverProps } from "./popover";
 
 const itemVariants = cva(
@@ -45,7 +46,7 @@ function useMenu(component: string) {
 function itemsIn(menu: HTMLElement) {
   return Array.from(
     menu.querySelectorAll<HTMLElement>(
-      '[role="menuitem"]:not([aria-disabled="true"])',
+      '[role^="menuitem"]:not([aria-disabled="true"])',
     ),
   );
 }
@@ -172,21 +173,25 @@ export function MenuContent({
 export type MenuItemProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
   VariantProps<typeof itemVariants> & {
     asChild?: boolean;
+    checked?: boolean;
     ref?: React.Ref<HTMLButtonElement>;
   };
 
 export function MenuItem({
   asChild = false,
+  checked,
   variant,
   type,
   disabled,
   ref,
   className,
+  children,
   onClick,
   ...props
 }: MenuItemProps) {
   const { menuId } = useMenu("MenuItem");
   const Comp = asChild ? Slot : "button";
+  const isChoice = checked !== undefined;
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     if (disabled) {
@@ -202,13 +207,21 @@ export function MenuItem({
     <Comp
       ref={ref}
       type={asChild ? type : (type ?? "button")}
-      role="menuitem"
+      role={isChoice ? "menuitemradio" : "menuitem"}
+      aria-checked={checked}
       aria-disabled={disabled || undefined}
       tabIndex={-1}
       className={cn(itemVariants({ variant }), className)}
       onClick={handleClick}
       {...props}
-    />
+    >
+      <Slottable>{children}</Slottable>
+      {isChoice && (
+        <Icon className={cn("ms-auto", !checked && "invisible")}>
+          <path d="M20 6 9 17l-5-5" />
+        </Icon>
+      )}
+    </Comp>
   );
 }
 

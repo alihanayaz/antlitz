@@ -121,6 +121,27 @@ test("passes over a disabled item", async ({ page }) => {
   await expect(menu.getByRole("menuitem", { name: "Export" })).toBeFocused();
 });
 
+test("moves between choices and ticks the chosen one", async ({ page }) => {
+  const trigger = page.getByRole("button", { name: "View" });
+  const menu = page.getByRole("menu", { name: "View" });
+  const choice = (name: string) => menu.getByRole("menuitemradio", { name });
+  await openWithKeyboard(page, trigger, menu);
+
+  await expect(choice("Newest first")).toBeFocused();
+  await expect(choice("Newest first")).toBeChecked();
+  await page.keyboard.press("ArrowDown");
+  await expect(choice("Oldest first")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeHidden();
+
+  await openWithKeyboard(page, trigger, menu, "ArrowUp");
+  await expect(choice("Newest first")).not.toBeChecked();
+  await expect(choice("Oldest first")).toBeChecked();
+  await expect(
+    menu.getByRole("menuitemcheckbox", { name: "Show drafts" }),
+  ).toBeFocused();
+});
+
 test("opens and closes on click without invoker commands", async ({ page }) => {
   const { trigger, menu } = options(page);
   await emulateOlderBrowser(page);

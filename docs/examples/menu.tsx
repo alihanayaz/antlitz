@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Icon,
   Menu,
@@ -71,6 +74,39 @@ export function Icons() {
             <path d="M4 16V4h12" />
           </Icon>
           Copy
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  );
+}
+
+export function Choices() {
+  const [order, setOrder] = useState("newest");
+  const [hasDrafts, setHasDrafts] = useState(true);
+
+  return (
+    <Menu>
+      <MenuTrigger variant="outline">View</MenuTrigger>
+      <MenuContent>
+        <MenuItem
+          checked={order === "newest"}
+          onClick={() => setOrder("newest")}
+        >
+          Newest first
+        </MenuItem>
+        <MenuItem
+          checked={order === "oldest"}
+          onClick={() => setOrder("oldest")}
+        >
+          Oldest first
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem
+          role="menuitemcheckbox"
+          checked={hasDrafts}
+          onClick={() => setHasDrafts(!hasDrafts)}
+        >
+          Show drafts
         </MenuItem>
       </MenuContent>
     </Menu>

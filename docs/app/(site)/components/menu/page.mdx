@@ -2,7 +2,7 @@ export const metadata = { title: "Menu" };
 
 # Menu
 
-A list of actions that opens from a button. It is built on
+A list of actions or choices that opens from a button. It is built on
 [Popover](/components/popover), so Escape and a click outside close it.
 
 ```tsx
@@ -57,6 +57,16 @@ The arrow keys pass over a disabled item.
 An icon in an item gets its size from the menu. A trigger with only an icon
 needs an `aria-label`.
 
+## Choices
+
+<Preview file="menu" name="Choices" />
+
+`checked` puts a tick on the chosen item of several. Pass it to the others too,
+as `false`, and put a separator between two groups.
+
+For an item that turns on and off on its own, add `role="menuitemcheckbox"`, so
+that a screen reader doesn't announce it as one of several.
+
 ## Links
 
 <Preview file="menu" name="Links" />
@@ -66,5 +76,6 @@ reader wants that, and it moves and closes like any other item.
 
 ## Related
 
-A menu holds only actions. For anything else, such as a form, settings or text,
-use [Popover](/components/popover).
+For a choice in a form, use [Select](/components/select). For anything other
+than actions and choices, such as fields or text, use
+[Popover](/components/popover).
