@@ -16,6 +16,8 @@ const tableVariants = cva(
       variant: {
         outline: "border border-border [:where(&_thead)]:bg-muted-subtle",
         plain: "[:where(&_thead)]:bg-muted-subtle",
+        flush:
+          "[&_:is(td,th):first-child]:ps-0 [&_:is(td,th):last-child]:pe-0 [&_caption]:px-0",
       },
       size: {
         sm: "[:where(&_caption)]:py-2 [:where(&_caption,&_td,&_th)]:px-2 [:where(&_td,&_th)]:py-1.5",

@@ -1,7 +1,7 @@
 import { Badge, Button, Link, List, Text } from "antlitz";
 import { BOX_RADII, SIZES } from "./shared";
 
-const VARIANTS = ["outline", "plain"] as const;
+const VARIANTS = ["outline", "plain", "flush"] as const;
 
 export function Basic() {
   return (

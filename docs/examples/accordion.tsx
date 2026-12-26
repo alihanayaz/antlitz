@@ -1,7 +1,7 @@
 import { Accordion, Disclosure, Text } from "antlitz";
 import { BOX_RADII } from "./shared";
 
-const VARIANTS = ["outline", "plain"] as const;
+const VARIANTS = ["outline", "plain", "flush"] as const;
 
 export function Basic() {
   return (

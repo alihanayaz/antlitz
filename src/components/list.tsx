@@ -6,15 +6,17 @@ import { radius } from "./variants";
 
 const listVariants = cva(
   [
-    "divide-y divide-border overflow-hidden",
+    "divide-y divide-border",
     "[:where(&>li>a)]:block [:where(&>li>a)]:transition-colors",
     "[:where(&>li>a)]:focus-visible:-outline-offset-2 [:where(&>li>a:hover)]:bg-muted",
   ],
   {
     variants: {
       variant: {
-        outline: "border border-border",
-        plain: "",
+        outline: "overflow-hidden border border-border",
+        plain: "overflow-hidden",
+        flush:
+          "[&>li]:px-0 [:where(&>li)>a]:-mx-4 [:where(&>li)>a]:rounded-(--radius) [:where(&>li)>a]:px-4",
       },
       size: {
         sm: "[:where(&>li:not(:has(>a)),&>li>a)]:px-3 [:where(&>li:not(:has(>a)),&>li>a)]:py-2",

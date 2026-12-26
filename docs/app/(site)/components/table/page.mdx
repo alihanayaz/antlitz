@@ -31,6 +31,10 @@ other prop reaches the `table`.
 `plain` has no outer border, for a table inside a `Card` with `size="none"` or
 another container that already has one.
 
+`flush` is for a table that sits directly on a page. Its first and its last
+column keep to the edge of the texts around it, and its header has no
+background.
+
 ## Sizes
 
 <Preview file="table" name="Sizes" />
@@ -40,6 +44,8 @@ Size sets the padding and leaves the text size alone.
 ## Radius
 
 <Preview file="table" name="Radius" />
+
+`radius` rounds the box, so it does nothing on `flush`.
 
 ## Caption and alignment
 

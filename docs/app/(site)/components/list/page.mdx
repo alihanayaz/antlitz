@@ -35,6 +35,10 @@ order matters, such as a ranking.
 `plain` has no outer border, for a list inside a `Card` with `size="none"` or
 another container that already has one.
 
+`flush` is for a list that sits directly on a page. Its text and its lines keep
+to the edge of the texts around it, and the hover colour of a linked row reaches
+16 pixels further on each side, so give the page at least that much padding.
+
 ## Sizes
 
 <Preview file="list" name="Sizes" layout="col" />
@@ -44,6 +48,8 @@ Size sets the padding and leaves the text size alone.
 ## Radius
 
 <Preview file="list" name="Radius" layout="col" />
+
+`radius` rounds the box, so it does nothing on `flush`.
 
 ## Links
 
