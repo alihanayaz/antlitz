@@ -66,6 +66,13 @@ menu like this.
 </NavLink>
 ```
 
+## Sheet on a phone
+
+<Preview file="dialog" name="PhoneSheet" />
+
+With these classes, the dialog sits at the bottom edge of a phone, near the
+thumb, and in the middle of a larger screen.
+
 ## Radius
 
 <Preview file="dialog" name="Radius" />
@@ -107,6 +114,41 @@ request to close it with `onCancel={(event) => event.preventDefault()}`.
 
 Leave the dialog in the page and change `open`, instead of adding and removing
 it, so that it can fade out.
+
+## With an address of its own
+
+In Next.js, an
+[intercepting route](https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes)
+opens a page in a dialog, over the page that links to it. After a reload, the same
+address shows the page on its own.
+
+```tsx
+"use client";
+
+import { useRouter } from "next/navigation";
+import { Dialog, type DialogProps } from "antlitz/next";
+
+export function RouteDialog(props: DialogProps) {
+  const router = useRouter();
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && router.back()} {...props} />
+  );
+}
+```
+
+```tsx
+// app/@modal/(.)photos/[id]/page.tsx
+export default async function PhotoInDialog({
+  params,
+}: PageProps<"/photos/[id]">) {
+  const { id } = await params;
+
+  return <RouteDialog title={`Photo ${id}`}>…</RouteDialog>;
+}
+```
+
+The route opens the dialog and removes it, and closing the dialog goes back.
 
 ## Related
 

@@ -96,6 +96,30 @@ export function Sides() {
   ));
 }
 
+export function PhoneSheet() {
+  return (
+    <>
+      <Button
+        variant="outline"
+        command="show-modal"
+        commandFor="dialog-phone-sheet"
+      >
+        Share
+      </Button>
+      <Dialog
+        id="dialog-phone-sheet"
+        size="sm"
+        closedby="any"
+        title="Share this page"
+        className="max-sm:mb-0 max-sm:max-w-none max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0"
+      >
+        <Button variant="outline">Copy link</Button>
+        <Button variant="outline">Send by email</Button>
+      </Dialog>
+    </>
+  );
+}
+
 export function Radius() {
   return RADII.map((radius) => (
     <div key={radius}>

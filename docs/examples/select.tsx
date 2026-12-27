@@ -68,6 +68,20 @@ export function Width() {
   );
 }
 
+export function Placeholder() {
+  return (
+    <Field label="Country" className="w-full max-w-xs">
+      <Select required defaultValue="">
+        <option value="" disabled>
+          Choose a country
+        </option>
+        <option>Austria</option>
+        <option>Germany</option>
+      </Select>
+    </Field>
+  );
+}
+
 export function Composition() {
   return (
     <Field
