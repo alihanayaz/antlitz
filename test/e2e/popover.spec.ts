@@ -157,6 +157,17 @@ test("keeps a manual popover open until it is hidden", async ({ page }) => {
   await expect(popover).toBeHidden();
 });
 
+test("stays hidden while closed, also with a layout class", async ({
+  page,
+}) => {
+  await withoutScripts(page);
+  const popover = page.locator("#popover-basic");
+
+  await popover.evaluate((element) => element.classList.add("grid"));
+
+  await expect(popover).toBeHidden();
+});
+
 for (const [reducedMotion, title] of [
   ["no-preference", "fades in when it opens"],
   ["reduce", "opens without fading when motion is reduced"],

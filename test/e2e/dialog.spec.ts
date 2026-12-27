@@ -138,6 +138,17 @@ test("closes on a backdrop click only when closedby is any", async ({
   await expect(strict).toBeVisible();
 });
 
+test("stays hidden while closed, also with a layout class", async ({
+  page,
+}) => {
+  await withoutScripts(page);
+  const dialog = page.locator("#dialog-basic");
+
+  await dialog.evaluate((element) => element.classList.add("grid"));
+
+  await expect(dialog).toBeHidden();
+});
+
 test("keeps a 16px margin on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await opener(page, "dialog-form").click();
