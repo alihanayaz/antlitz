@@ -6,7 +6,7 @@ import { radius, tone } from "./variants";
 
 const badgeVariants = cva(
   [
-    "inline-flex w-fit shrink-0 items-center justify-center gap-1 border border-transparent text-xs font-medium whitespace-nowrap select-none",
+    "inline-flex size-fit shrink-0 items-center justify-center gap-1 border border-transparent text-xs font-medium whitespace-nowrap select-none",
     "transition-colors",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],

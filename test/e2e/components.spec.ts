@@ -46,6 +46,21 @@ test("an avatar keeps a loaded image and drops a broken one", async ({
   await expect(broken).toHaveText("GH");
 });
 
+test("a badge keeps its height in a row that stretches it", async ({
+  page,
+}) => {
+  await page.goto("/components/badge");
+  const badge = page.locator("main .not-typeset span", { hasText: /^solid$/ });
+  const { top, bottom } = await rect(badge);
+  await badge.evaluate((element) => {
+    element.parentElement!.style.alignItems = "stretch";
+    element.parentElement!.style.height = "10rem";
+  });
+  const stretched = await rect(badge);
+
+  near(stretched.bottom - stretched.top, bottom - top);
+});
+
 test("a breadcrumb shortens a long current crumb instead of wrapping", async ({
   page,
 }) => {
