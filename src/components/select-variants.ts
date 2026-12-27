@@ -1,21 +1,15 @@
 import { cva } from "class-variance-authority";
-import { fieldBase, fieldVariant, radius } from "./variants";
+import { boxedControl } from "./variants";
 
-export const selectVariants = cva([fieldBase, "appearance-none"], {
+export const selectVariants = cva([boxedControl, "appearance-none"], {
   variants: {
-    variant: fieldVariant,
     size: {
       sm: "py-0.5 ps-2.5 pe-7 md:py-1",
       md: "py-1.5 ps-3 pe-8 md:py-2",
       lg: "py-2.5 ps-3.5 pe-9 md:py-3",
     },
-    radius,
   },
-  defaultVariants: {
-    variant: "outline",
-    size: "md",
-    radius: "base",
-  },
+  defaultVariants: { size: "md" },
 });
 
 export const chevronVariants = cva(

@@ -541,6 +541,24 @@ test("a select keeps its chevron inside at any width", async ({ page }) => {
   );
 });
 
+test("a select with a width leaves the rest of its row free", async ({
+  page,
+}) => {
+  await page.goto("/components/select");
+  const status = await rect(
+    page.locator("main span:has(> select)", { hasText: "Paid" }),
+  );
+  const button = await rect(page.getByRole("button", { name: "New order" }));
+  near(status.right - status.left, 128);
+  near(button.left, status.right + 16);
+  near(button.top, status.top);
+
+  await page.goto("/components/button-group");
+  const code = await rect(page.locator("main span:has(> select)"));
+  const number = await rect(page.getByLabel("Number"));
+  near(number.left, code.right - 1);
+});
+
 test("a skip link appears on focus and moves Tab into the main content", async ({
   page,
   browserName,

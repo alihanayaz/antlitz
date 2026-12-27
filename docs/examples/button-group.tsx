@@ -7,6 +7,7 @@ import {
   MenuContent,
   MenuItem,
   MenuTrigger,
+  Select,
 } from "antlitz";
 
 const VARIANTS = ["solid", "soft", "outline"] as const;
@@ -35,6 +36,19 @@ export function WithField() {
     <ButtonGroup aria-label="Newsletter" className="w-full max-w-sm">
       <Input type="email" aria-label="Email" placeholder="you@example.com" />
       <Button>Subscribe</Button>
+    </ButtonGroup>
+  );
+}
+
+export function Phone() {
+  return (
+    <ButtonGroup aria-label="Phone" className="w-full max-w-sm">
+      <Select aria-label="Country code" className="w-24 shrink-0">
+        <option>+31</option>
+        <option>+49</option>
+        <option>+90</option>
+      </Select>
+      <Input type="tel" aria-label="Number" />
     </ButtonGroup>
   );
 }

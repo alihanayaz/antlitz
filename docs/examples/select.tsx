@@ -1,4 +1,4 @@
-import { Field, Select } from "antlitz";
+import { Button, Field, Icon, Input, Select } from "antlitz";
 import { RADII, SIZES } from "./shared";
 
 const VARIANTS = ["soft", "outline", "plain"] as const;
@@ -36,10 +36,34 @@ export function States() {
       <Select aria-invalid aria-label="Invalid">
         <option>Invalid</option>
       </Select>
-      <Select multiple aria-label="Multiple" className="h-auto">
+      <Select multiple aria-label="Multiple">
         <option>Multiple</option>
         <option>No chevron</option>
       </Select>
+    </>
+  );
+}
+
+export function Width() {
+  return (
+    <>
+      <Input
+        type="search"
+        aria-label="Search orders"
+        placeholder="Search"
+        className="w-48"
+        start={
+          <Icon size={16}>
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </Icon>
+        }
+      />
+      <Select aria-label="Status" className="w-32">
+        <option>Open</option>
+        <option>Paid</option>
+      </Select>
+      <Button>New order</Button>
     </>
   );
 }

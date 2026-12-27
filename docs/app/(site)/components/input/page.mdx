@@ -56,12 +56,13 @@ only the options, use [Combobox](/components/combobox).
 
 <Preview file="input" name="Slots" layout="grid" />
 
-`start` and `end` put an icon, a unit or a button inside the field. Every other
-prop still reaches the `input`.
+`start` and `end` put an icon, a unit or a button inside the field. `className`
+then goes to the box around all of them, and every other prop still reaches the
+`input`.
 
 There is room for an icon or an `icon-sm` button. For anything wider, give the
-input its own padding, such as `pe-12` for the currency above. A unit isn't part
-of the field's name, so mention it in the label too.
+input more padding, such as `[&>input]:pe-12` for the currency above. A unit
+isn't part of the field's name, so mention it in the label too.
 
 For a button that comes and goes, pass `null` while it is hidden. With
 `undefined`, the field would lose focus when the button appears.

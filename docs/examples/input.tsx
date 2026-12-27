@@ -93,7 +93,7 @@ export function Slots() {
         inputMode="decimal"
         defaultValue="48.00"
         end="EUR"
-        className="pe-12"
+        className="[&>input]:pe-12"
       />
       <form>
         <Input

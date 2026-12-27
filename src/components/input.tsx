@@ -1,40 +1,31 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
-import { fieldBase, fieldVariant, radius } from "./variants";
+import { boxedControl, fieldBox, fieldStates, fieldVariants } from "./variants";
 
 const inputVariants = cva(
   [
-    fieldBase,
     "placeholder:text-foreground-subtle",
-    "disabled:opacity-50",
     "file:me-3 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-color-swatch-wrapper]:p-0",
   ],
   {
     variants: {
-      variant: fieldVariant,
       size: {
         sm: "px-2.5 py-0.5 md:py-1 [&[type=color]]:h-7.5",
         md: "px-3 py-1.5 md:py-2 [&[type=color]]:h-9.5",
         lg: "px-3.5 py-2.5 md:py-3 [&[type=color]]:h-11.5",
       },
-      radius,
     },
-    defaultVariants: {
-      variant: "outline",
-      size: "md",
-      radius: "base",
-    },
+    defaultVariants: { size: "md" },
   },
 );
 
 const slotVariants = cva(
   [
-    "pointer-events-none absolute inset-y-0 flex items-center text-base text-foreground-subtle md:text-sm",
+    "pointer-events-none absolute inset-y-0 flex items-center text-foreground-subtle",
     "has-[button]:px-1 [&_:is(a,button)]:pointer-events-auto",
-    "group-has-[input:disabled]/input:opacity-50",
   ],
   {
     variants: {
@@ -54,6 +45,7 @@ export type InputProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "size"
 > &
+  VariantProps<typeof fieldVariants> &
   VariantProps<typeof inputVariants> & {
     start?: React.ReactNode;
     end?: React.ReactNode;
@@ -70,27 +62,38 @@ export function Input({
   className,
   ...props
 }: InputProps) {
-  const input = (
-    <input
-      ref={ref}
-      className={cn(
-        inputVariants({ variant, size, radius }),
-        start && room.start[size ?? "md"],
-        end && room.end[size ?? "md"],
-        className,
-      )}
-      {...props}
-    />
-  );
-
-  if (start === undefined && end === undefined) return input;
+  if (start === undefined && end === undefined) {
+    return (
+      <input
+        ref={ref}
+        className={cn(
+          fieldVariants({ variant, radius }),
+          fieldStates,
+          inputVariants({ size }),
+          className,
+        )}
+        {...props}
+      />
+    );
+  }
 
   return (
-    <span className="group/input inline-flex w-full">
+    <span
+      className={cn(fieldVariants({ variant, radius }), fieldBox, className)}
+    >
       <InputSlot size={size} side="start">
         {start}
       </InputSlot>
-      {input}
+      <input
+        ref={ref}
+        className={cn(
+          boxedControl,
+          inputVariants({ size }),
+          start && room.start[size ?? "md"],
+          end && room.end[size ?? "md"],
+        )}
+        {...props}
+      />
       <InputSlot size={size} side="end">
         {end}
       </InputSlot>

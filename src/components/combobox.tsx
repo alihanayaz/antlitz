@@ -6,6 +6,7 @@ import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { Icon } from "./icon";
 import { chevronVariants, selectVariants } from "./select-variants";
+import { fieldBox, fieldVariants } from "./variants";
 
 export type ComboboxItem = {
   value: string;
@@ -17,6 +18,7 @@ export type ComboboxProps = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "defaultValue" | "list" | "onChange" | "size" | "type" | "value"
 > &
+  VariantProps<typeof fieldVariants> &
   VariantProps<typeof selectVariants> & {
     items: readonly (string | ComboboxItem)[];
     value?: string | null;
@@ -107,14 +109,13 @@ export function Combobox({
     >
       <span
         ref={wrapperRef}
-        className="inline-flex w-full has-disabled:opacity-50"
+        className={cn(fieldVariants({ variant, radius }), fieldBox, className)}
       >
         <BaseCombobox.Input
           ref={inputRef}
           className={cn(
-            selectVariants({ variant, size, radius }),
+            selectVariants({ size }),
             "placeholder:text-foreground-subtle",
-            className,
           )}
           onKeyDown={handleKeyDown}
           {...props}
@@ -125,6 +126,7 @@ export function Combobox({
         <BaseCombobox.Portal container={wrapperRef}>
           <BaseCombobox.Positioner
             ref={showInTopLayer}
+            anchor={wrapperRef}
             popover="manual"
             align="start"
             sideOffset={6}
