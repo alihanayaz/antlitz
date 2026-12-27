@@ -29,7 +29,9 @@ export function Nav({
       {...props}
     >
       <ul
-        className={cn(orientation === "horizontal" && "flex flex-wrap gap-x-4")}
+        className={cn(
+          orientation === "horizontal" && "flex flex-wrap items-center gap-x-4",
+        )}
       >
         <ListItems>{children}</ListItems>
       </ul>

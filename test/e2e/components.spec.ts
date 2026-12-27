@@ -453,6 +453,27 @@ test("an external link's arrow stays out of its accessible name", async ({
   }
 });
 
+test("a nav lines its links up with a button among them", async ({ page }) => {
+  await page.goto("/components/nav");
+  await withoutScripts(page);
+
+  const middles = await page
+    .locator('main nav[aria-label="Main"] ul')
+    .first()
+    .evaluate((list) => {
+      const item = document.createElement("li");
+      item.innerHTML =
+        '<button style="display: block; height: 40px">More</button>';
+      list.append(item);
+      return [...list.querySelectorAll("a, button")].map((element) => {
+        const { top, bottom } = element.getBoundingClientRect();
+        return (top + bottom) / 2;
+      });
+    });
+
+  for (const middle of middles) near(middle, middles[0]);
+});
+
 test("a radio's dot stays in the middle in a row that stretches it", async ({
   page,
 }) => {
