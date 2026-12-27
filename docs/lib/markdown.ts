@@ -1,13 +1,13 @@
-import { markdownPath, sections, siteUrl } from "@/lib/pages";
+import { markdownPath, pages, siteUrl } from "@/lib/pages";
 import {
   propsOf,
-  read,
   readDemo,
   readExample,
+  readPage,
   readTokens,
 } from "@/lib/sources";
 
-const hrefs = sections.flatMap(({ items }) => items.map(({ href }) => href));
+const hrefs = pages.map(({ href }) => href);
 const blocks = /^(```[\s\S]*?^```|<[A-Z][^>]*\/>)$/m;
 
 export const markdownPaths = hrefs.map(markdownPath);
@@ -16,9 +16,7 @@ export async function pageAsMarkdown(markdownFile: string) {
   const href = hrefs.find((href) => markdownPath(href) === markdownFile);
   if (!href) throw new Error(`There is no page for ${markdownFile}.`);
 
-  const source = await read(
-    href === "/" ? "app/introduction.mdx" : `app/(site)${href}/page.mdx`,
-  );
+  const source = await readPage(href);
   const parts = await Promise.all(source.split(blocks).map(partAsMarkdown));
   const title = href === "/" ? "# antlitz\n\n" : "";
   const body = parts.join("").replace(/\n{3,}/g, "\n\n");

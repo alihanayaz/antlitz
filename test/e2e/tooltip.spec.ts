@@ -78,7 +78,7 @@ test("opens on keyboard focus and closes on Escape", async ({
   const { trigger, tooltip } = basic(page);
 
   await expect(async () => {
-    await page.getByRole("link", { name: "Usage", exact: true }).focus();
+    await page.locator("#usage a").focus();
     await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
     await expect(trigger).toBeFocused({ timeout: 1000 });
     await expect(tooltip).toBeVisible({ timeout: 1000 });

@@ -5,6 +5,7 @@ import { ExampleCode, ExampleFrame } from "@/components/example";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
 import { TokenTable } from "@/components/token-table";
+import { headingId } from "@/lib/pages";
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
@@ -20,7 +21,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 }
 
 function SectionHeading({ children, ...props }: ComponentProps<"h2">) {
-  const id = textOf(children).toLowerCase().replace(/\W+/g, "-");
+  const id = headingId(textOf(children));
 
   return (
     <h2 id={id} className="scroll-mt-8" {...props}>

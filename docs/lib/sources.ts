@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import generated from "@/generated/props.json";
+import { pages } from "@/lib/pages";
 
 type Prop = {
   name: string;
@@ -26,6 +27,22 @@ export async function readDemo(file: string, name: string) {
     throw new Error(`examples/${file}.tsx exports no demo named "${name}".`);
   }
   return source.slice(start, source.indexOf("\n}", start) + 2);
+}
+
+export function readPage(href: string) {
+  return read(
+    href === "/" ? "app/introduction.mdx" : `app/(site)${href}/page.mdx`,
+  );
+}
+
+export async function readHeadings() {
+  const entries = await Promise.all(
+    pages.map(async ({ href }) => {
+      const headings = (await readPage(href)).matchAll(/^## (.+)$/gm);
+      return [href, Array.from(headings, ([, text]) => text)] as const;
+    }),
+  );
+  return Object.fromEntries(entries);
 }
 
 export async function readExample(name: string) {

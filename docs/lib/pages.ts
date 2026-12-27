@@ -85,6 +85,12 @@ export const sections = [
   },
 ];
 
+export const pages = sections.flatMap(({ items }) => items);
+
+export function headingId(text: string) {
+  return text.toLowerCase().replace(/\W+/g, "-");
+}
+
 export function markdownPath(href: string) {
   return href === "/" ? "/index.md" : `${href}.md`;
 }
