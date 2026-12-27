@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { flushSync } from "react-dom";
 
 const CONTROL = ":user-invalid:not([type=radio], [novalidate] *)";
 const RADIOS =
   "[type=radio]:user-invalid:not([novalidate] *, :scope [aria-describedby] *)";
+const HIDDEN_PART = "details:not([open]), [role=tabpanel][hidden]";
 
 function invalidControls(id: string) {
   const element = document.getElementById(id) as HTMLInputElement | null;
@@ -44,6 +46,19 @@ function watchValidity(onChange: () => void) {
   return () => controller.abort();
 }
 
+function reveal(control: HTMLElement) {
+  let part = control.closest<HTMLElement>(HIDDEN_PART);
+  while (part) {
+    if (part instanceof HTMLDetailsElement) {
+      part.open = true;
+    } else {
+      const tabId = part.getAttribute("aria-labelledby") ?? "";
+      flushSync(() => document.getElementById(tabId)?.click());
+    }
+    part = part.parentElement?.closest<HTMLElement>(HIDDEN_PART) ?? null;
+  }
+}
+
 function replaceBubble(id: string) {
   const controller = new AbortController();
   const options = { capture: true, signal: controller.signal };
@@ -52,7 +67,8 @@ function replaceBubble(id: string) {
   const onClick = ({ target }: MouseEvent) => {
     if (!(target instanceof Element)) return;
     const button = target.closest<HTMLButtonElement>("button, input");
-    isSubmitting = button?.type === "submit";
+    if (button?.type !== "submit") return;
+    isSubmitting = true;
     setTimeout(() => (isSubmitting = false));
   };
   const onInvalid = (event: Event) => {
@@ -63,7 +79,9 @@ function replaceBubble(id: string) {
     const firstInvalid = Array.from(control.form?.elements ?? []).find(
       (element) => element.matches(":invalid:not(fieldset)"),
     );
-    if (control === firstInvalid) control.focus();
+    if (control !== firstInvalid) return;
+    reveal(control);
+    control.focus();
   };
 
   document.addEventListener("click", onClick, options);

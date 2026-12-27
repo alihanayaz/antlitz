@@ -11,6 +11,10 @@ import {
   Radio,
   Select,
   Switch,
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
   Textarea,
 } from "antlitz";
 
@@ -101,6 +105,33 @@ export function BrowserValidation() {
         <Checkbox required />
       </Field>
       <Button type="submit">Create account</Button>
+    </form>
+  );
+}
+
+export function HiddenFields() {
+  return (
+    <form
+      className="flex flex-col items-start gap-6"
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <Tabs defaultValue="contact" className="w-full">
+        <TabsList aria-label="Order">
+          <TabsTrigger value="contact">Contact</TabsTrigger>
+          <TabsTrigger value="address">Address</TabsTrigger>
+        </TabsList>
+        <TabsContent value="contact">
+          <Field label="Phone">
+            <Input type="tel" />
+          </Field>
+        </TabsContent>
+        <TabsContent value="address">
+          <Field label="Street">
+            <Input required />
+          </Field>
+        </TabsContent>
+      </Tabs>
+      <Button type="submit">Place order</Button>
     </form>
   );
 }

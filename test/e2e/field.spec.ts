@@ -100,6 +100,32 @@ test("writes every reason once after a failed submit and goes to the first field
   await expect(team).toHaveAccessibleDescription("");
 });
 
+test("shows the tab or the disclosure that hides the first invalid field", async ({
+  page,
+}) => {
+  const street = page.getByLabel("Street");
+  const submit = page.getByRole("button", { name: "Place order" });
+  await page.waitForLoadState("networkidle");
+
+  await submit.click();
+  await expect(street).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Address" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(street).toHaveAccessibleDescription(await reason(street));
+
+  await page.getByRole("tab", { name: "Contact" }).click();
+  await street.evaluate((input) => {
+    const details = document.createElement("details");
+    const field = input.parentElement!;
+    field.replaceWith(details);
+    details.append(field);
+  });
+  await submit.click();
+  await expect(street).toBeFocused();
+});
+
 test("leaves the focus alone when a script checks the form", async ({
   page,
 }) => {
