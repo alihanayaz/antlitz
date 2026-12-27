@@ -100,6 +100,7 @@ export function Tooltip({
         onPointerLeave={(event: React.PointerEvent) => {
           if (event.pointerType !== "touch") hideSoon();
         }}
+        onPointerDown={hide}
         onFocus={(event: React.FocusEvent) => {
           if (event.currentTarget.matches(":focus-visible")) show();
         }}

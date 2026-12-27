@@ -71,6 +71,17 @@ test("stays open while the pointer moves onto it", async ({ page }) => {
   await expect(tooltip).toBeVisible();
 });
 
+test("stays closed after a click that comes before its delay", async ({
+  page,
+}) => {
+  const { trigger, tooltip } = basic(page);
+
+  await trigger.click();
+  await page.waitForTimeout(500);
+
+  await expect(tooltip).toBeHidden();
+});
+
 test("opens on keyboard focus and closes on Escape", async ({
   page,
   browserName,

@@ -58,8 +58,8 @@ Tab, so put links and buttons in a [Popover](/components/popover).
 
 A tooltip opens after `delay` milliseconds of hover, 300 by default, and at once
 on keyboard focus. It stays open while the pointer is on the control or on the
-tooltip, and Escape closes it. On a touch screen it doesn't open, because a tap
-already activates the control.
+tooltip. A click on the control closes it, and so does Escape. On a touch screen
+it doesn't open, because a tap already activates the control.
 
 A disabled `button` doesn't react to the pointer, so its tooltip never opens.
 Put the tooltip on a `span` around the button, or use `aria-disabled` instead of
