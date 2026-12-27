@@ -2,6 +2,36 @@
 
 Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.26.0 (2026-12-27)
+
+### Breaking changes
+
+- `className` on a Select, a Combobox and an Input with `start` or `end` goes to the box around the control, so a width such as `w-40` works in a row and in a ButtonGroup. For the padding of the input itself, write `[&>input]:pe-12` instead of `pe-12`.
+- A link or bold text directly in an Alert or a Label is part of the sentence around it. It wraps with the text instead of standing in a column of its own. If your code has the link on a new line, add `{" "}` before it.
+
+### New
+
+- Combobox finds an item by its words in any order, so "king united" finds "United Kingdom".
+- Popover: `as="span"` for one inside a paragraph.
+- The docs have a search. ⌘K or Ctrl K opens it, and it knows other names too, so "modal" finds Dialog.
+- On a wide screen, every page of the docs lists its sections.
+- A guide shows how to [add a colour](https://antlitz.vercel.app/styles/theme#adding-a-colour) to the theme.
+
+### Fixes
+
+- A failed submit also finds a field in a closed Disclosure or behind another tab. Field shows that part and moves the focus there. Before, nothing seemed to happen.
+- A long word or address wraps instead of pushing the page or a Dialog sideways on a phone. The rule is on `body`, so it applies to your own text too.
+- Everything inside a `solid` Card, Alert or Popover is readable. Before, a Heading and a ghost Button were invisible there, and muted text was hard to see.
+- A closed Popover or Dialog stays hidden when its `className` has `grid` or `flex`. Before, it lay over the page unseen and took the clicks.
+- A Tooltip no longer opens over the Popover or Menu that a click on its control has just opened.
+- A Tooltip in a paragraph no longer causes a hydration error.
+- Text for screen readers in a Table no longer lets the page scroll sideways on a phone.
+- A Badge keeps its height in a row that stretches it, and stays beside the text in the `summary` of a Disclosure.
+- Links in a horizontal Nav line up with a Button among them.
+- A Label of several lines has more room between them.
+- Your own component can take the props of a Button, Card, Badge, Alert or MenuTrigger and pass them on without a type error. TypeScript now allows `tone` beside every `variant`, and it does nothing on those with a text colour of their own.
+- A page with a closed Dialog no longer throws in jsdom, where many unit tests run.
+
 ## 0.25.0 (2026-12-26)
 
 ### Breaking changes
