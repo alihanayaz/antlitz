@@ -41,6 +41,35 @@ Set a token again after the import, and every component that uses it follows.
 
 The values are `oklch`, where one step in lightness looks the same in every hue.
 
+## Adding a colour
+
+For a role that has no token, such as a paid plan, add your own: one for the
+surface and one for the text on it. `@theme inline` makes Tailwind colours of
+them.
+
+```css
+:root {
+  --pro-soft: var(--color-violet-100);
+  --pro-soft-foreground: var(--color-violet-700);
+}
+
+.dark {
+  --pro-soft: var(--color-violet-950);
+  --pro-soft-foreground: var(--color-violet-300);
+}
+
+@theme inline {
+  --color-pro-soft: var(--pro-soft);
+  --color-pro-soft-foreground: var(--pro-soft-foreground);
+}
+```
+
+Pass them as classes, and they replace the component's own colours.
+
+<Preview file="theme" name="AddedColour" />
+
+Text needs a contrast of at least 4.5:1 with its surface, in light and in dark.
+
 ## Corners
 
 Corners are square. `--radius` rounds them everywhere at once.

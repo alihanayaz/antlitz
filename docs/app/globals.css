@@ -15,3 +15,18 @@
     }
   }
 }
+
+:root {
+  --pro-soft: var(--color-violet-100);
+  --pro-soft-foreground: var(--color-violet-700);
+}
+
+.dark {
+  --pro-soft: var(--color-violet-950);
+  --pro-soft-foreground: var(--color-violet-300);
+}
+
+@theme inline {
+  --color-pro-soft: var(--pro-soft);
+  --color-pro-soft-foreground: var(--pro-soft-foreground);
+}

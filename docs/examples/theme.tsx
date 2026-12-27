@@ -1,5 +1,16 @@
 import type * as React from "react";
-import { Button, Card, Checkbox, Field, Input } from "antlitz";
+import { Alert, Badge, Button, Card, Checkbox, Field, Input } from "antlitz";
+
+export function AddedColour() {
+  return (
+    <>
+      <Badge className="bg-pro-soft text-pro-soft-foreground">Pro</Badge>
+      <Alert className="bg-pro-soft text-pro-soft-foreground">
+        Your Pro plan renews on 3 January.
+      </Alert>
+    </>
+  );
+}
 
 export function Corners() {
   return (
