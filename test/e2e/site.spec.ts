@@ -167,6 +167,45 @@ test("every page has a Markdown version, listed in llms.txt", async ({
   expect(button).toContain("export function Variants()");
 });
 
+test("the search opens a page by another name, or a section of one", async ({
+  page,
+}) => {
+  await page.goto("/components/button", { waitUntil: "networkidle" });
+  const search = page.getByRole("combobox", { name: "Search the docs" });
+
+  await page.keyboard.press("ControlOrMeta+k");
+  await search.fill("modal");
+  await expect(page.getByRole("option")).toHaveText(["Modal → Dialog"]);
+  await search.press("Enter");
+  await expect(page).toHaveURL(/\/components\/dialog$/);
+  await expect(search).toBeHidden();
+
+  await page.getByRole("button", { name: "Search" }).click();
+  await search.fill("field server");
+  await expect(page.getByRole("option")).toHaveText(["Field › Server errors"]);
+  await search.press("Enter");
+  await expect(page).toHaveURL(/\/components\/field#server-errors$/);
+  await expect(
+    page.getByRole("heading", { name: "Server errors" }),
+  ).toBeInViewport();
+});
+
+test("every search result leads to a page and a section that exist", async ({
+  request,
+}) => {
+  const items = await (await request.get("/search.json")).json();
+  const pages = new Map<string, string>();
+
+  for (const { href, label } of items) {
+    const [path, id] = href.split("#");
+    if (!pages.has(path)) {
+      pages.set(path, await (await request.get(path)).text());
+    }
+    expect(pages.get(path), label).toContain(id ? `id="${id}"` : "<h1");
+  }
+  expect(pages.size).toBeGreaterThan(40);
+});
+
 test("prints a dark page in light colours", async ({ page }) => {
   await page.goto("/styles/typeset");
 

@@ -92,7 +92,7 @@ test("opens on keyboard focus and closes on Escape", async ({
 
 test("closes on Escape before the dialog around it", async ({ page }) => {
   const { trigger, tooltip } = basic(page);
-  const dialog = page.locator("dialog");
+  const dialog = page.getByRole("dialog");
   await page.waitForLoadState("networkidle");
   await trigger.evaluate((button) => {
     const dialog = document.createElement("dialog");

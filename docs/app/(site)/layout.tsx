@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Toaster } from "antlitz";
 import { MarkdownLink } from "@/components/markdown-link";
 import { OnThisPage } from "@/components/on-this-page";
+import { Search } from "@/components/search";
 import { SiteNav } from "@/components/site-nav";
 import { readHeadings } from "@/lib/sources";
 
@@ -20,6 +21,7 @@ export default async function SiteLayout({
         </main>
         <OnThisPage headings={await readHeadings()} />
       </div>
+      <Search />
       <Toaster />
     </>
   );
