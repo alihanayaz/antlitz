@@ -98,7 +98,9 @@ function useOpenState(
 
   React.useLayoutEffect(() => {
     const dialog = ref.current!;
-    return () => dialog.close();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
   }, [ref]);
 }
 

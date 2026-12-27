@@ -44,6 +44,16 @@ describe("Dialog", () => {
     expect(dialog.hasAttribute("aria-labelledby")).toBe(false);
     expect(dialog.hasAttribute("aria-describedby")).toBe(false);
   });
+
+  it("doesn't call close, which jsdom lacks, unless it is open", async () => {
+    const close = vi.spyOn(HTMLDialogElement.prototype, "close");
+    const { unmount } = await mount(<Dialog title="Delete?" />);
+
+    await unmount();
+
+    expect(close).not.toHaveBeenCalled();
+    close.mockRestore();
+  });
 });
 
 describe("toast", () => {
