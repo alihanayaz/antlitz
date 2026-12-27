@@ -59,6 +59,16 @@ export function Combobox({
     [items],
   );
 
+  const { contains } = BaseCombobox.useFilter();
+  const matchesEveryWord = React.useCallback(
+    (item: ComboboxItem, query: string) =>
+      query
+        .trim()
+        .split(/\s+/)
+        .every((word) => contains(item.label, word)),
+    [contains],
+  );
+
   React.useImperativeHandle(ref, () => inputRef.current!, []);
 
   React.useEffect(() => {
@@ -91,6 +101,7 @@ export function Combobox({
       autoComplete={autoComplete}
       disabled={disabled}
       readOnly={readOnly}
+      filter={matchesEveryWord}
       autoHighlight
       onValueChange={handleValueChange}
     >

@@ -20,6 +20,11 @@ test("finds an item without its accent and picks it with Enter", async ({
   await expect(page.getByRole("listbox")).toBeHidden();
 });
 
+test("finds the words of an item in any order", async ({ page }) => {
+  await combobox(page, "Delivery country").fill("king united");
+  await expect(page.getByRole("option")).toHaveText(["United Kingdom"]);
+});
+
 test("sends the value of the item, and nothing for a text without a match", async ({
   page,
 }) => {
