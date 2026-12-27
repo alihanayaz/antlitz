@@ -1,4 +1,4 @@
-import { Badge, Checkbox, Field, Input, Label } from "antlitz";
+import { Badge, Checkbox, Field, Input, Label, Link } from "antlitz";
 import { TONES } from "./shared";
 
 export function Basic() {
@@ -39,6 +39,22 @@ export function Disabled() {
         <Checkbox disabled />
       </Field>
     </>
+  );
+}
+
+export function WithLinks() {
+  return (
+    <Field
+      orientation="horizontal"
+      label={
+        <>
+          I accept the <Link href="#">terms of service</Link> and the{" "}
+          <Link href="#">privacy policy</Link>
+        </>
+      }
+    >
+      <Checkbox required />
+    </Field>
   );
 }
 

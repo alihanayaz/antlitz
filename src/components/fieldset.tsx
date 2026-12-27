@@ -42,11 +42,11 @@ export function Fieldset({
       {...props}
     >
       {legend && (
-        <Label asChild required={required}>
-          <legend className="mb-3 group-disabled/fieldset:opacity-50">
-            {legend}
-          </legend>
-        </Label>
+        <legend className="mb-3 group-disabled/fieldset:opacity-50">
+          <Label asChild required={required}>
+            <span>{legend}</span>
+          </Label>
+        </legend>
       )}
       <div
         className={

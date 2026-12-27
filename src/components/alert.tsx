@@ -8,6 +8,7 @@ const alertVariants = cva(
   [
     "relative flex w-full items-start border border-transparent text-sm leading-relaxed wrap-anywhere",
     "[&>svg]:h-[1lh]",
+    "sentence:block sentence:[&>svg]:absolute",
     "[&_svg]:shrink-0",
   ],
   {
@@ -24,9 +25,9 @@ const alertVariants = cva(
         plain: "bg-transparent",
       },
       size: {
-        sm: "gap-2 p-3",
-        md: "gap-3 p-4",
-        lg: "gap-4 p-5",
+        sm: "gap-2 p-3 sentence:has-[>svg]:ps-9 [&>svg]:start-3",
+        md: "gap-3 p-4 sentence:has-[>svg]:ps-11 [&>svg]:start-4",
+        lg: "gap-4 p-5 sentence:has-[>svg]:ps-13 [&>svg]:start-5",
       },
       radius,
     },

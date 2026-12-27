@@ -8,6 +8,7 @@
   }
 }
 @custom-variant anchor (a&);
+@custom-variant sentence (&:has(> :is(.link, b, code, em, i, strong)));
 
 :root {
   color-scheme: light;

@@ -312,6 +312,33 @@ test("a required radio group is marked once, on its legend", async ({
   await expect(plan.locator("legend").getByText("*")).toBeVisible();
 });
 
+for (const [component, selector] of [
+  ["alert", "main div:has(> svg, > a)"],
+  ["label", "main label:has(> a)"],
+]) {
+  test(`a link in the text of ${component} stays part of the sentence`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/components/${component}`);
+
+    const gap = await page
+      .locator(`${selector}:has(> .link)`)
+      .first()
+      .evaluate((element) => {
+        const link = element.querySelector(":scope > .link")!;
+        const range = document.createRange();
+        range.selectNodeContents(link.previousSibling!);
+        const text = [...range.getClientRects()].at(-1)!;
+        const start = link.getClientRects()[0];
+        return { x: start.left - text.right, y: start.bottom - text.bottom };
+      });
+
+    expect(Math.abs(gap.x)).toBeLessThan(6);
+    near(gap.y, 0);
+  });
+}
+
 test("a long address wraps on a phone instead of leaving its box", async ({
   page,
 }) => {

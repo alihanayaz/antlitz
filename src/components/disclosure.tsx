@@ -31,7 +31,6 @@ const disclosureVariants = cva(
 const summaryVariants = cva(
   [
     "flex cursor-pointer list-none items-center justify-between font-medium select-none",
-    "wrap-anywhere *:wrap-break-word",
     "[&::-webkit-details-marker]:hidden",
     "focus-visible:-outline-offset-2",
   ],
@@ -82,7 +81,7 @@ export function Disclosure({
       {...props}
     >
       <summary className={summaryVariants({ size })}>
-        {summary}
+        <span className="min-w-0 flex-1">{summary}</span>
         <Icon
           size={16}
           className="group-open/disclosure:rotate-180 motion-safe:transition-transform"

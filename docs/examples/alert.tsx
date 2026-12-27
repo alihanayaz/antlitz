@@ -1,4 +1,4 @@
-import { Alert, Icon, Text } from "antlitz";
+import { Alert, Icon, Link, Text } from "antlitz";
 import { RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = [
@@ -42,6 +42,19 @@ export function Tones() {
       {tone}
     </Alert>
   ));
+}
+
+export function WithLink() {
+  return (
+    <Alert variant="info" className="max-w-md">
+      <Icon size={16}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 8h.01" />
+      </Icon>
+      Your trial ends in three days. <Link href="#">Choose a plan</Link> to keep
+      your projects.
+    </Alert>
+  );
 }
 
 export function Composition() {
