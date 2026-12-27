@@ -1,0 +1,117 @@
+export const metadata = { title: "Your own components" };
+
+# Your own components
+
+Wrap a component in one of your own to give your whole app another default or a
+new variant. For a single place a class is enough, and for a colour or the
+corners a token of the [Theme](/styles/theme).
+
+## A class in one place
+
+<Preview file="your-own-components" name="WithClass" />
+
+`className` wins over the classes of the component. It takes every Tailwind
+utility.
+
+## Another default
+
+```tsx
+import { Input, type InputProps } from "antlitz";
+
+export function AppInput(props: InputProps) {
+  return <Input variant="soft" {...props} />;
+}
+```
+
+<Preview file="your-own-components" name="AnotherDefault" layout="col" />
+
+Import yours in the app instead of the one from antlitz. The props come last, so
+a single place can still choose something else.
+
+Every component exports the type of its props under its own name, such as
+`InputProps`. In Next.js, yours needs `"use client"` only when it has script of
+its own.
+
+## A new variant
+
+```tsx
+import { Button, cn, type ButtonProps } from "antlitz";
+
+type AppButtonProps = Omit<ButtonProps, "variant"> & {
+  variant?: ButtonProps["variant"] | "pro";
+};
+
+export function AppButton({ variant, className, ...props }: AppButtonProps) {
+  const isPro = variant === "pro";
+
+  return (
+    <Button
+      variant={isPro ? "soft" : variant}
+      className={cn(
+        isPro && "bg-pro-soft text-pro-soft-foreground hover:bg-pro-soft/80",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+```
+
+<Preview file="your-own-components" name="NewVariant" />
+
+`cn` joins classes and lets the last one win, so a `className` from outside still
+counts. The two colours come from
+[Adding a colour](/styles/theme#adding-a-colour).
+
+## A part inside
+
+<Preview file="your-own-components" name="InnerPart" />
+
+`[&_th]` reaches every `th` in the component. A part that you pass as a prop, such
+as the `title` of a Dialog or the `summary` of a Disclosure, can also be an
+element with classes of its own.
+
+The elements inside a component may change in a minor version, so look at these
+places again after an update.
+
+## Unit tests
+
+jsdom and happy-dom know only a part of what the components use. A closed Dialog
+renders there, but jsdom can't open a Dialog, a Menu, a Popover, a Tooltip or a
+Combobox. The [browser mode](https://vitest.dev/guide/browser/) of Vitest runs
+the same tests in a real browser.
+
+```sh
+pnpm add -D vitest @vitest/browser-playwright vitest-browser-react
+pnpm exec playwright install chromium
+```
+
+```ts
+// vitest.config.ts
+import { playwright } from "@vitest/browser-playwright";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    browser: {
+      enabled: true,
+      provider: playwright(),
+      instances: [{ browser: "chromium" }],
+    },
+  },
+});
+```
+
+```tsx
+import { expect, test } from "vitest";
+import { render } from "vitest-browser-react";
+import { DeleteProject } from "./delete-project";
+
+test("asks before it deletes", async () => {
+  const screen = await render(<DeleteProject />);
+
+  await screen.getByRole("button", { name: "Delete project" }).click();
+
+  await expect.element(screen.getByRole("dialog")).toBeVisible();
+});
+```
