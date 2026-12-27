@@ -5,7 +5,7 @@ import { radius } from "./variants";
 
 const tableVariants = cva(
   [
-    "w-full overflow-x-auto text-sm",
+    "relative w-full overflow-x-auto text-sm",
     "[:where(&_caption)]:text-start [:where(&_caption)]:text-foreground-subtle",
     "[:where(&_th)]:text-start [:where(&_th,&_tfoot)]:font-medium",
     "[:where(&_td,&_th)]:border-b [:where(&_td,&_th)]:border-border",

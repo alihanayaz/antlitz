@@ -625,6 +625,24 @@ test("a class on a table cell wins over the table's own", async ({ page }) => {
   );
 });
 
+test("hidden text in a wide table doesn't widen the page", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/components/table");
+  await withoutScripts(page);
+
+  const isWider = await page
+    .locator("main table", { hasText: "Quarter" })
+    .first()
+    .evaluate((table) => {
+      table.style.width = "800px";
+      table.querySelector("th:last-child")!.innerHTML =
+        '<span class="sr-only">Actions</span>';
+      return document.documentElement.scrollWidth > innerWidth;
+    });
+
+  expect(isWider).toBe(false);
+});
+
 test.describe("in a right-to-left page", () => {
   const setDirection = (page: Page, dir: string) =>
     page.evaluate((value) => {
