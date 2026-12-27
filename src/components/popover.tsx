@@ -13,7 +13,7 @@ const popoverVariants = cva(
   {
     variants: {
       variant: {
-        solid: "bg-primary text-primary-foreground",
+        solid: "bg-(--solid) text-(--solid-foreground) solid-surface",
         soft: "bg-muted",
         outline: "border-border bg-background",
       },

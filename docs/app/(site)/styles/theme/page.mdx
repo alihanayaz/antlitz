@@ -34,12 +34,15 @@ Set a token again after the import, and every component that uses it follows.
 @import "antlitz/theme.css";
 
 :root {
-  --primary: oklch(55% 0.2 265);
-  --primary-hover: oklch(48% 0.2 265);
+  --primary: oklch(48% 0.2 265);
+  --primary-hover: oklch(41% 0.2 265);
 }
 ```
 
 The values are `oklch`, where one step in lightness looks the same in every hue.
+
+Give `--primary` a contrast of about 6.5:1 with `--primary-foreground`. The
+quieter text on a solid `Card` is a mix of the two, and stays readable then.
 
 ## Adding a colour
 

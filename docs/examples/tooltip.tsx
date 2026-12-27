@@ -23,7 +23,7 @@ export function Description() {
       content={
         <>
           Save the draft{" "}
-          <Kbd variant="plain" className="text-inherit opacity-70">
+          <Kbd variant="plain" tone="subtle">
             ⌘S
           </Kbd>
         </>

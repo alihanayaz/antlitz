@@ -36,6 +36,24 @@ export function Tones() {
   ));
 }
 
+export function Solid() {
+  return (
+    <Card variant="solid" className="w-full max-w-xs gap-4">
+      <div className="flex items-center justify-between gap-2">
+        <Heading as="h3" size="xs">
+          Pro
+        </Heading>
+        <Badge>Popular</Badge>
+      </div>
+      <Text size="sm" tone="muted">
+        For people who publish every week.
+      </Text>
+      <Button>Choose Pro</Button>
+      <Button variant="outline">Compare plans</Button>
+    </Card>
+  );
+}
+
 export function Interactive() {
   return (
     <Card asChild interactive className="w-full max-w-xs">

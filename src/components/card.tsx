@@ -10,7 +10,7 @@ const cardVariants = cva(
     variants: {
       tone,
       variant: {
-        solid: "bg-primary text-primary-foreground",
+        solid: "bg-(--solid) text-(--solid-foreground) solid-surface",
         soft: "bg-muted",
         outline: "border border-border",
         plain: "bg-transparent",

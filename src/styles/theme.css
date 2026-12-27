@@ -202,6 +202,66 @@
   @apply underline decoration-foreground-subtle decoration-1 underline-offset-4 transition-colors hover:decoration-foreground-muted;
 }
 
+@utility solid-surface {
+  --solid: var(--primary);
+  --solid-foreground: var(--primary-foreground);
+
+  .solid-surface > & {
+    --solid: var(--primary-foreground);
+    --solid-foreground: var(--primary);
+  }
+
+  & > :not(.solid-surface) {
+    color-scheme: dark;
+
+    --background: var(--solid);
+    --muted-subtle: color-mix(
+      in oklab,
+      var(--solid-foreground) 8%,
+      var(--solid)
+    );
+    --muted: color-mix(in oklab, var(--solid-foreground) 15%, var(--solid));
+    --muted-hover: color-mix(
+      in oklab,
+      var(--solid-foreground) 25%,
+      var(--solid)
+    );
+
+    --foreground: var(--solid-foreground);
+    --foreground-muted: color-mix(
+      in oklab,
+      var(--solid-foreground) 90%,
+      var(--solid)
+    );
+    --foreground-subtle: color-mix(
+      in oklab,
+      var(--solid-foreground) 80%,
+      var(--solid)
+    );
+    --foreground-danger: color-mix(
+      in oklab,
+      var(--solid-foreground),
+      var(--danger)
+    );
+
+    --primary: var(--solid-foreground);
+    --primary-hover: color-mix(
+      in oklab,
+      var(--solid-foreground) 85%,
+      var(--solid)
+    );
+    --primary-foreground: var(--solid);
+
+    --border: color-mix(in oklab, var(--solid-foreground) 30%, var(--solid));
+    --input: color-mix(in oklab, var(--solid-foreground) 50%, var(--solid));
+    --ring: var(--solid-foreground);
+
+    @variant dark {
+      color-scheme: light;
+    }
+  }
+}
+
 @utility slider-fill {
   overflow: hidden;
   timeline-scope: --slider;

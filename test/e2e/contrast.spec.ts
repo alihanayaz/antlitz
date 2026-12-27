@@ -32,6 +32,49 @@ const ratio = (a: number[], b: number[]) => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
+for (const theme of ["light", "dark"] as const) {
+  test(`a solid card keeps its content readable (${theme})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto("/components/card");
+    await page.addStyleTag({ content: "* { transition: none !important }" });
+
+    const pairs = await page
+      .locator("main .solid-surface", { hasText: "Popular" })
+      .evaluate((card) => {
+        const context = document
+          .createElement("canvas")
+          .getContext("2d", { willReadFrequently: true })!;
+        const rgb = (color: string) => {
+          context.fillStyle = color;
+          context.fillRect(0, 0, 1, 1);
+          return [...context.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+        };
+        return [...card.querySelectorAll("*")]
+          .filter((element) => element.children.length === 0)
+          .map((element) => {
+            let behind = element;
+            while (
+              getComputedStyle(behind).backgroundColor === "rgba(0, 0, 0, 0)"
+            ) {
+              behind = behind.parentElement!;
+            }
+            return {
+              text: element.textContent,
+              front: rgb(getComputedStyle(element).color),
+              back: rgb(getComputedStyle(behind).backgroundColor),
+            };
+          });
+      });
+
+    expect(pairs).toHaveLength(5);
+    for (const { text, front, back } of pairs) {
+      expect(ratio(front, back), text).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+}
+
 for (const contrast of ["no-preference", "more"] as const) {
   test(`tokens keep their contrast ratios (${contrast})`, async ({ page }) => {
     await page.emulateMedia({ contrast });
