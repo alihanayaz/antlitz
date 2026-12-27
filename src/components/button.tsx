@@ -56,18 +56,8 @@ const buttonVariants = cva(
   },
 );
 
-type ButtonTone = VariantProps<typeof buttonVariants>["tone"];
-
-type ButtonToneProps =
-  | { variant?: "solid" | "danger" | "danger-soft"; tone?: never }
-  | {
-      variant: "soft" | "outline" | "ghost" | "link" | "plain";
-      tone?: ButtonTone;
-    };
-
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> &
-  Omit<VariantProps<typeof buttonVariants>, "variant" | "tone"> &
-  ButtonToneProps & {
+  VariantProps<typeof buttonVariants> & {
     asChild?: boolean;
     loading?: boolean;
     command?:

@@ -54,15 +54,8 @@ const cardVariants = cva(
   },
 );
 
-type CardTone = VariantProps<typeof cardVariants>["tone"];
-
-type CardToneProps =
-  | { variant?: "soft" | "outline" | "plain"; tone?: CardTone }
-  | { variant: "solid"; tone?: never };
-
 export type CardProps = React.HTMLAttributes<HTMLDivElement> &
-  Omit<VariantProps<typeof cardVariants>, "variant" | "tone"> &
-  CardToneProps & {
+  VariantProps<typeof cardVariants> & {
     asChild?: boolean;
     ref?: React.Ref<HTMLDivElement>;
   };

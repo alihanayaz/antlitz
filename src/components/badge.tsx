@@ -43,18 +43,8 @@ const badgeVariants = cva(
   },
 );
 
-type BadgeTone = VariantProps<typeof badgeVariants>["tone"];
-
-type BadgeToneProps =
-  | {
-      variant?: "solid" | "danger" | "success" | "warning" | "info";
-      tone?: never;
-    }
-  | { variant: "soft" | "outline" | "plain"; tone?: BadgeTone };
-
 export type BadgeProps = React.HTMLAttributes<HTMLSpanElement> &
-  Omit<VariantProps<typeof badgeVariants>, "variant" | "tone"> &
-  BadgeToneProps & {
+  VariantProps<typeof badgeVariants> & {
     asChild?: boolean;
     ref?: React.Ref<HTMLSpanElement>;
   };

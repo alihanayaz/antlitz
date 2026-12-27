@@ -34,10 +34,14 @@ export function CopyButton({
   disabled,
   ...props
 }: CopyButtonProps) {
-  const buttonProps = { variant, size, disabled, ...props } as ButtonProps;
-
   return (
-    <Button {...buttonProps} asChild>
+    <Button
+      variant={variant}
+      size={size}
+      disabled={disabled}
+      {...props}
+      asChild
+    >
       <CopyElement
         text={text}
         labels={{ idle: label, copied: copiedLabel, failed: failedLabel }}

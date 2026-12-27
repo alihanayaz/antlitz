@@ -46,18 +46,8 @@ const liveRoles = {
   assertive: "alert",
 };
 
-type AlertTone = VariantProps<typeof alertVariants>["tone"];
-
-type AlertToneProps =
-  | { variant?: "soft" | "outline" | "plain"; tone?: AlertTone }
-  | {
-      variant: "solid" | "danger" | "success" | "warning" | "info";
-      tone?: never;
-    };
-
 export type AlertProps = React.HTMLAttributes<HTMLDivElement> &
-  Omit<VariantProps<typeof alertVariants>, "variant" | "tone"> &
-  AlertToneProps & {
+  VariantProps<typeof alertVariants> & {
     asChild?: boolean;
     live?: "off" | "polite" | "assertive";
     ref?: React.Ref<HTMLDivElement>;
