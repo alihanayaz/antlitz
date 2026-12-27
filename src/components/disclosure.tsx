@@ -31,6 +31,7 @@ const disclosureVariants = cva(
 const summaryVariants = cva(
   [
     "flex cursor-pointer list-none items-center justify-between font-medium select-none",
+    "wrap-anywhere *:wrap-break-word",
     "[&::-webkit-details-marker]:hidden",
     "focus-visible:-outline-offset-2",
   ],

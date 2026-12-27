@@ -7,6 +7,7 @@ import { tone } from "./variants";
 const labelVariants = cva(
   [
     "flex items-center gap-2 text-sm leading-none font-medium select-none",
+    "wrap-anywhere *:wrap-break-word",
     "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
     "group-has-disabled/field:cursor-not-allowed group-has-disabled/field:opacity-50",
   ],

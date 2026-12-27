@@ -297,6 +297,34 @@ test("a required radio group is marked once, on its legend", async ({
   await expect(plan.locator("legend").getByText("*")).toBeVisible();
 });
 
+test("a long address wraps on a phone instead of leaving its box", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+
+  for (const [path, selector] of [
+    ["alert", "main div:has(> svg) span"],
+    ["disclosure", "main summary"],
+    ["field", 'main [class*="grid"] > label'],
+    ["heading", "main h1"],
+  ]) {
+    await page.goto(`/components/${path}`);
+    await withoutScripts(page);
+
+    const isInside = await page
+      .locator(selector)
+      .first()
+      .evaluate((element) => {
+        element.firstChild!.textContent =
+          "alexandra.konstantinopoulos@accounting.example-company.com";
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect().right <= innerWidth - 16;
+      });
+    expect(isInside, path).toBe(true);
+  }
+});
+
 test("an image drops its loading background once it has loaded", async ({
   page,
 }) => {

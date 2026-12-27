@@ -6,7 +6,7 @@ import { radius, tone } from "./variants";
 
 const alertVariants = cva(
   [
-    "relative flex w-full items-start border border-transparent text-sm leading-relaxed",
+    "relative flex w-full items-start border border-transparent text-sm leading-relaxed wrap-anywhere",
     "[&>svg]:h-[1lh]",
     "[&_svg]:shrink-0",
   ],

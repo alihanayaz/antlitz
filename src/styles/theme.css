@@ -238,7 +238,7 @@
 
 @layer base {
   body {
-    @apply bg-background font-sans text-pretty text-foreground antialiased;
+    @apply bg-background font-sans text-pretty wrap-break-word text-foreground antialiased;
   }
 
   a,

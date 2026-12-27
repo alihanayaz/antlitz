@@ -61,7 +61,7 @@ export function Field({
       className={cn(
         "group/field",
         isHorizontal
-          ? "grid grid-cols-[auto_1fr] items-center gap-x-2 gap-y-0.5"
+          ? "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-0.5"
           : "flex flex-col gap-2",
         className,
       )}
