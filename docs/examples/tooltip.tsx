@@ -1,4 +1,4 @@
-import { Button, Icon, Kbd, Tooltip } from "antlitz";
+import { Button, Icon, Kbd, Link, Text, Tooltip } from "antlitz";
 import { RADII, SIDES } from "./shared";
 
 const VARIANTS = ["solid", "soft", "outline"] as const;
@@ -31,6 +31,18 @@ export function Description() {
     >
       <Button variant="outline">Save</Button>
     </Tooltip>
+  );
+}
+
+export function InText() {
+  return (
+    <Text>
+      Write to{" "}
+      <Tooltip content="Answers within a day">
+        <Link href="#">our support</Link>
+      </Tooltip>{" "}
+      when something is missing.
+    </Text>
   );
 }
 

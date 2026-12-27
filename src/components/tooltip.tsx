@@ -20,7 +20,7 @@ const tooltipVariants = cva("max-w-xs", {
 
 export type TooltipProps = Omit<
   PopoverProps,
-  "id" | "popover" | "size" | "content" | "children"
+  "as" | "id" | "popover" | "size" | "content" | "children"
 > &
   VariantProps<typeof tooltipVariants> & {
     content: React.ReactNode;
@@ -108,6 +108,7 @@ export function Tooltip({
         {children}
       </Slot>
       <Popover
+        as="span"
         ref={tooltipRef}
         id={tooltipId}
         popover="hint"

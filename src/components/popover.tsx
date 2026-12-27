@@ -68,6 +68,7 @@ export type PopoverProps = Omit<
   "id" | "popover"
 > &
   VariantProps<typeof popoverVariants> & {
+    as?: "div" | "span";
     id: string;
     popover?: "auto" | "manual" | "hint";
     side?: "start" | "end" | "top" | "bottom";
@@ -76,6 +77,7 @@ export type PopoverProps = Omit<
   };
 
 export function Popover({
+  as = "div",
   id,
   popover = "auto",
   variant,
@@ -87,8 +89,10 @@ export function Popover({
   className,
   ...props
 }: PopoverProps) {
+  const Comp = as as React.ElementType;
+
   return (
-    <div
+    <Comp
       ref={ref}
       id={id}
       popover={popover}
