@@ -146,6 +146,17 @@ test("a button keeps the focus while it is loading", async ({ page }) => {
   await expect(button).toBeFocused();
 });
 
+test("a label dims with its control, not with an option", async ({ page }) => {
+  const label = (text: string) => page.locator("label", { hasText: text });
+
+  await page.goto("/components/label");
+  await expect(label("Disabled input")).toHaveCSS("opacity", "0.5");
+  await expect(label("Disabled checkbox")).toHaveCSS("opacity", "0.5");
+
+  await page.goto("/components/select");
+  await expect(label("Country")).toHaveCSS("opacity", "1");
+});
+
 test("a checkbox lines up with the text of its table row", async ({ page }) => {
   await page.goto("/demo/orders");
   const box = await rect(page.getByLabel("Select order 1046"));

@@ -10,7 +10,7 @@ const labelVariants = cva(
     "wrap-anywhere *:wrap-break-word",
     "sentence:block sentence:*:aria-hidden:ms-1",
     "peer-disabled:cursor-not-allowed peer-disabled:opacity-50",
-    "group-has-disabled/field:cursor-not-allowed group-has-disabled/field:opacity-50",
+    "group-has-[[aria-describedby]:disabled]/field:cursor-not-allowed group-has-[[aria-describedby]:disabled]/field:opacity-50",
   ],
   {
     variants: { tone },
