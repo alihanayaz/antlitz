@@ -1,7 +1,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot, Slottable } from "@radix-ui/react-slot";
-import { appendRefParam, cn, isExternalLink, isInternalLink } from "@/lib";
+import { cn, isExternalLink, isInternalLink } from "@/lib";
 
 const linkVariants = cva("wrap-break-word", {
   variants: {
@@ -18,7 +18,6 @@ export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
     as?: React.ElementType;
     asChild?: boolean;
     href?: string;
-    refValue?: string;
     newTabLabel?: string;
     ref?: React.Ref<HTMLAnchorElement>;
   };
@@ -27,7 +26,6 @@ export function Link({
   as = "a",
   asChild = false,
   href = asChild ? undefined : "#",
-  refValue,
   newTabLabel = "(opens in new tab)",
   variant,
   target,
@@ -46,7 +44,7 @@ export function Link({
   return (
     <Comp
       ref={ref}
-      href={isExternal && refValue ? appendRefParam(href, refValue) : href}
+      href={href}
       target={resolvedTarget}
       rel={rel ?? (isExternal ? "noopener noreferrer" : undefined)}
       className={cn(

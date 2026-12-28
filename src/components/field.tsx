@@ -22,7 +22,6 @@ export type FieldProps = Omit<
   FieldLabelProps & {
     description?: React.ReactNode;
     error?: React.ReactNode;
-    controlId?: string;
     ref?: React.Ref<HTMLDivElement>;
     children: React.ReactElement<ControlProps>;
   };
@@ -31,7 +30,6 @@ export function Field({
   label,
   description,
   error,
-  controlId,
   orientation = "vertical",
   ref,
   className,
@@ -40,7 +38,7 @@ export function Field({
 }: FieldProps) {
   const generatedId = React.useId();
   const control = React.Children.only(children);
-  const id = control.props.id ?? controlId ?? generatedId;
+  const id = control.props.id ?? generatedId;
   const isHorizontal = orientation === "horizontal";
   const isRequired =
     control.props.required || String(control.props["aria-required"]) === "true";

@@ -1,12 +1,11 @@
 import { cn } from "@/lib";
 import { Icon, type IconProps } from "./icon";
 
-export type SpinnerProps = IconProps;
+export type SpinnerProps = Omit<IconProps, "as" | "children" | "variant">;
 
 export function Spinner({ className, ...props }: SpinnerProps) {
   return (
     <Icon
-      variant="stroke"
       role="status"
       aria-label="Loading"
       className={cn("animate-spin", className)}

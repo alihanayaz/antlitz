@@ -34,28 +34,6 @@ describe("Link", () => {
     expect(a.querySelector(".sr-only")).toBeNull();
   });
 
-  it("appends the referrer parameter to external links only", () => {
-    const external = anchor(
-      render(
-        <Link href="https://example.com/a?b=1" refValue="antlitz">
-          Out
-        </Link>,
-      ),
-    );
-    const internal = anchor(
-      render(
-        <Link href="/a" refValue="antlitz">
-          In
-        </Link>,
-      ),
-    );
-
-    expect(external.getAttribute("href")).toBe(
-      "https://example.com/a?b=1&ref=antlitz",
-    );
-    expect(internal.getAttribute("href")).toBe("/a");
-  });
-
   it.each(["/docs", "?page=2", "docs/intro", "../up"])(
     "renders the same-origin href %s through the as component",
     (href) => {

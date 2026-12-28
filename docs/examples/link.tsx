@@ -14,9 +14,12 @@ export function Variants() {
 
 export function External() {
   return (
-    <Link href="https://example.com" refValue="antlitz.vercel.app">
-      External link with a referrer parameter
-    </Link>
+    <>
+      <Link href="https://example.com">Opens in a new tab</Link>
+      <Link href="https://example.com" target="_self">
+        Opens in this tab
+      </Link>
+    </>
   );
 }
 

@@ -23,25 +23,15 @@ describe("Checkbox", () => {
 });
 
 describe("Field", () => {
-  it("lets the control's own id win over controlId", () => {
+  it("uses the control's own id", () => {
     const container = render(
-      <Field label="Email" controlId="other">
+      <Field label="Email">
         <Input id="email" />
       </Field>,
     );
 
     expect(container.querySelector("input")?.id).toBe("email");
     expect(container.querySelector("label")?.htmlFor).toBe("email");
-  });
-
-  it("uses controlId when the control has no id", () => {
-    const container = render(
-      <Field label="Email" controlId="email">
-        <Input />
-      </Field>,
-    );
-
-    expect(container.querySelector("input")?.id).toBe("email");
   });
 
   it("generates an id that the label points at", () => {
@@ -70,13 +60,8 @@ describe("Field", () => {
 
   it("describes the control by its description and error, after any existing ids", () => {
     const container = render(
-      <Field
-        label="Email"
-        description="Work address"
-        error="Required"
-        controlId="email"
-      >
-        <Input aria-describedby="hint" />
+      <Field label="Email" description="Work address" error="Required">
+        <Input id="email" aria-describedby="hint" />
       </Field>,
     );
 
