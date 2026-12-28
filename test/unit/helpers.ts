@@ -23,6 +23,7 @@ export async function mount(element: ReactElement) {
 
   return {
     container,
+    root,
     rerender,
     unmount: () => act(async () => root.unmount()),
   };

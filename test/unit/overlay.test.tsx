@@ -1,4 +1,4 @@
-import { act, type ReactElement } from "react";
+import { act, startTransition, type ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Dialog, Toaster, Tooltip, toast } from "@/components";
 import { mount, render } from "./helpers";
@@ -53,6 +53,30 @@ describe("Dialog", () => {
 
     expect(close).not.toHaveBeenCalled();
     close.mockRestore();
+  });
+
+  it("doesn't report a change when a new page removes it while open", async () => {
+    const { prototype } = HTMLDialogElement;
+    prototype.showModal = function () {
+      this.open = true;
+    };
+    prototype.close = function () {
+      this.open = false;
+    };
+    const onOpenChange = vi.fn();
+    const { container, root } = await mount(
+      <Dialog open title="Photo" onOpenChange={onOpenChange} />,
+    );
+    const dialog = container.querySelector("dialog")!;
+    expect(dialog.open).toBe(true);
+
+    globalThis.IS_REACT_ACT_ENVIRONMENT = false;
+    startTransition(() => root.render(null));
+    await vi.waitFor(() => expect(container.innerHTML).toBe(""));
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+    expect(dialog.open).toBe(false);
+    expect(onOpenChange).not.toHaveBeenCalled();
   });
 });
 

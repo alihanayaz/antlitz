@@ -85,7 +85,7 @@ function useOpenState(
     else dialog.close();
   }, [ref, open]);
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     const dialog = ref.current!;
     const observer = new MutationObserver(() => {
       const { open, onOpenChange } = latest.current;
@@ -93,12 +93,8 @@ function useOpenState(
     });
 
     observer.observe(dialog, { attributeFilter: ["open"] });
-    return () => observer.disconnect();
-  }, [ref]);
-
-  React.useLayoutEffect(() => {
-    const dialog = ref.current!;
     return () => {
+      observer.disconnect();
       if (dialog.open) dialog.close();
     };
   }, [ref]);
