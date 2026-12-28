@@ -2,6 +2,41 @@
 
 What changed in every release. A minor release may change the API, and its section then starts with the breaking changes. Changes of look follow under a heading of their own. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.27.0 (2026-12-29)
+
+### Breaking changes
+
+- Alert: `title` is a line above the text. Before, it was the browser's tooltip.
+- Link, MenuItem and `toast()`: the default `variant` is now named after its look, `underline` on a Link, `plain` on a MenuItem and `outline` on a toast. Before, it was `default`.
+- Link no longer has `refValue`. Write the `ref` parameter into the address yourself.
+- Field no longer has `controlId`. Put the `id` on the control.
+- Spinner no longer takes `as`, `variant` and children, which only made sense on an Icon.
+- `antlitz/next`: `LinkProps` and `ImageProps` are the types of its own Link and Image, so a component of yours around them takes `prefetch`, `fill` and an imported image. They replace `NextLinkProps` and `NextImageProps`.
+
+### Changed look
+
+- The `description` of a Fieldset stands under the legend instead of under the controls, so it is read before the choice.
+
+### New
+
+- [Calendar](https://antlitz.vercel.app/components/calendar) component: a month of days to pick a date or a range from. It has limits, disabled days and the language of your choice, and works from the keyboard. In a Popover, it is a date picker.
+- Alert: `title` puts a line in bold above the text.
+- CodeBlock: `lineNumbers` numbers the lines. `highlightedLines`, `addedLines` and `removedLines` take the numbers of the lines to mark, such as `highlightedLines={[2, 3]}`. An added line has a `+` beside it and a removed line a `-`. Numbers and signs aren't copied with the code.
+- A [skill for coding agents](https://antlitz.vercel.app/#coding-agents) makes an agent read the page of a component before it uses one. `pnpm dlx skills add alihanayaz/antlitz` installs it.
+- Guides show how to [build your own components](https://antlitz.vercel.app/your-own-components) with antlitz, and how to use it with [React Router, TanStack Start and Astro](https://antlitz.vercel.app/frameworks).
+- Two more example pages to copy: [pricing](https://antlitz.vercel.app/examples/pricing) and [checkout](https://antlitz.vercel.app/examples/checkout).
+- The docs show a [Dialog as a sheet](https://antlitz.vercel.app/components/dialog#sheet-on-a-phone) on a phone, a [Dialog with an address of its own](https://antlitz.vercel.app/components/dialog#with-an-address-of-its-own) in Next.js and a [Select with a placeholder](https://antlitz.vercel.app/components/select#placeholder).
+- The [changelog](https://antlitz.vercel.app/changelog) is a page of the docs, and [Versions](https://antlitz.vercel.app/#versions) says what a new version may change.
+
+### Fixes
+
+- `init` replaces the styles that a new project with Next.js, Vite or React Router comes with. Before, they won over antlitz, and on a dark system the first page of a Next.js app was hard to read. A stylesheet that you have changed keeps its styles, and `init` names the ones that clash.
+- A Link with `asChild` and no `href` leaves the address to the link inside it. Before, a link from TanStack Router led to the current page.
+- `init` finds the stylesheet of any project that already has Tailwind CSS, such as one with React Router or Astro. Before, it created a second one that nothing loaded.
+- A Dialog that is removed while it is open no longer calls `onOpenChange`. Before, a link in a dialog with an address of its own led back to where it was.
+- Combobox treats "ı" and "i" as the same letter, so "ığdır" and "igdir" both find "Iğdır".
+- In a Field, a disabled option of a Select or a disabled button in an Input no longer dims the Label. Only a disabled control does.
+
 ## 0.26.0 (2026-12-27)
 
 ### Breaking changes
