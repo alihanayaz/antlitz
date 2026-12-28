@@ -17,8 +17,9 @@ command needs Node.js 22 or later.
 pnpm dlx antlitz init
 ```
 
-`init` installs the package and adds Tailwind CSS v4 and the theme to a Next.js
-or Vite project.
+`init` installs the package and adds Tailwind CSS v4 and the theme to a project
+with Next.js or Vite, such as React Router or TanStack Start. In an Astro project,
+run `astro add react tailwind` first.
 
 To do it by hand, clear the stylesheet of a new project, then add the package and
 the two imports.
@@ -44,6 +45,8 @@ export function Save() {
 
 In a Next.js app, import from `antlitz/next`. It has the same components and
 renders `Link` and `Image` through `next/link` and `next/image`.
+[Frameworks](https://antlitz.vercel.app/frameworks) shows the links of React
+Router, TanStack Start and Astro.
 
 For long texts from markdown or a CMS, import the Typeset stylesheet and put the
 content in an element with the `typeset` class.

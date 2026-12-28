@@ -54,6 +54,7 @@ export const sections = [
     title: "Overview",
     items: [
       { name: "Introduction", href: "/" },
+      { name: "Frameworks", href: "/frameworks" },
       { name: "Finding a component", href: "/finding-a-component" },
       { name: "Your own components", href: "/your-own-components" },
       { name: "Brand", href: "/brand" },

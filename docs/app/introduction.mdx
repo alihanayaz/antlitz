@@ -47,26 +47,17 @@ To see the components together on a page, look at the examples: an
 [sign-in form](/examples/sign-in) and a [team](/examples/team). Their code is
 there to copy.
 
-## Next.js
+## Frameworks
 
-In a Next.js app, import from `antlitz/next`. It has the same components,
-renders `Link` and `Image` through `next/link` and `next/image`, and adds
-[NavLink](/components/nav#the-current-page-in-next-js).
+In a Next.js app, import from `antlitz/next`. It has the same components, and its
+links navigate on the client.
 
 ```tsx
 import { Button, Link } from "antlitz/next";
 ```
 
-Next.js 15 needs one more setting, or a page with one component that has script
-gets the script of all of them. Next.js 16 needs none.
-
-```ts
-const nextConfig: NextConfig = {
-  experimental: {
-    optimizePackageImports: ["antlitz", "antlitz/next"],
-  },
-};
-```
+[Frameworks](/frameworks) has the rest for Next.js, and the first steps in React
+Router, TanStack Start and Astro.
 
 ## Coding agents
 
