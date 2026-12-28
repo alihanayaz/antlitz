@@ -9,7 +9,12 @@ the imports into your global stylesheet. In a Next.js app it also writes the
 PostCSS config. In a Vite app it installs `@tailwindcss/vite` and prints the
 lines to add to your Vite config.
 
-To do it by hand:
+A new project comes with styles of its own in that stylesheet, which win over
+antlitz. `init` replaces them as long as you haven't changed them, and otherwise
+names the ones that clash.
+
+To do it by hand, clear the stylesheet of a new project, then add the package and
+the two imports.
 
 ```sh
 pnpm add antlitz

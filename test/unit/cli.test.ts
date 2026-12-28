@@ -75,6 +75,51 @@ async function patch(stylesheet: string | null) {
 
 const THEME = '@import "antlitz/theme.css";';
 
+const NEXT_STARTER = `@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+`;
+
+const REACT_ROUTER_STARTER = `@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html,
+body {
+  @apply bg-white dark:bg-gray-950;
+
+  @media (prefers-color-scheme: dark) {
+    color-scheme: dark;
+  }
+}
+`;
+
 describe("antlitz init", () => {
   it("stops when there is no package.json", async () => {
     const cwd = mkdtempSync(path.join(tmpdir(), "antlitz-init-"));
@@ -203,6 +248,97 @@ describe("antlitz init in a Vite project", () => {
     );
 
     expect(result.output).not.toContain("Add the Tailwind CSS plugin");
+  });
+});
+
+describe("antlitz init and the styles of a template", () => {
+  const next = { next: "16.0.0", tailwindcss: "^4.1.0" };
+
+  it.each([
+    ["as they are", NEXT_STARTER],
+    ["with other line endings", NEXT_STARTER.replaceAll("\n", "\r\n")],
+  ])("replaces the ones of create-next-app %s", async (_, stylesheet) => {
+    const result = await run(next, { "app/globals.css": stylesheet });
+
+    expect(result.read("app/globals.css")).toBe(
+      `@import "tailwindcss";
+${THEME}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans, sans-serif);
+  --font-mono: var(--font-geist-mono, monospace);
+}
+`,
+    );
+    expect(result.output).toContain("Replaced the styles of create-next-app");
+  });
+
+  it("keeps the font of create-react-router", async () => {
+    const result = await run(
+      { vite: "^8.0.0", tailwindcss: "^4.1.0" },
+      { "app/app.css": REACT_ROUTER_STARTER },
+    );
+    const stylesheet = result.read("app/app.css");
+
+    expect(stylesheet).toContain('--font-sans: "Inter"');
+    expect(stylesheet).not.toContain("color-scheme");
+  });
+
+  it("leaves a changed stylesheet as it is and names what clashes", async () => {
+    const changed = `${NEXT_STARTER}\nh1,\nh2 {\n  color: red;\n}\n`;
+    const result = await run(next, { "app/globals.css": changed });
+
+    expect(result.read("app/globals.css")).toBe(
+      changed.replace("\n", `\n${THEME}\n`),
+    );
+    expect(result.output).toContain(
+      "win over antlitz: --background, --foreground, body, h1, h2.",
+    );
+  });
+
+  it("says nothing about styles that don't clash", async () => {
+    const result = await run(next, {
+      "app/globals.css":
+        '@import "tailwindcss";\n@layer base {\n  h1 {\n    color: red;\n  }\n}\n.card {\n  color: red;\n}\n',
+    });
+
+    expect(result.output).not.toContain("win over antlitz");
+  });
+});
+
+describe("antlitz init in other frameworks", () => {
+  it.each([
+    ["React Router", { vite: "^8.0.0" }, "app/app.css"],
+    [
+      "Astro",
+      { astro: "^7.0.0", "@astrojs/react": "^7.0.0" },
+      "src/styles/global.css",
+    ],
+  ])("finds the stylesheet of %s by its import", async (_, deps, file) => {
+    const result = await run(
+      { ...deps, tailwindcss: "^4.1.0" },
+      {
+        "node_modules/other/index.css": '@import "tailwindcss";\n',
+        "app/print.css": "body {}\n",
+        [file]: '@import "tailwindcss";\n',
+      },
+    );
+
+    expect(result.read(file)).toBe(`@import "tailwindcss";\n${THEME}\n`);
+    expect(result.exists("src/index.css")).toBe(false);
+    expect(result.exists("app/globals.css")).toBe(false);
+  });
+
+  it("asks for React and Tailwind in Astro before it changes anything", async () => {
+    const exit = vi.spyOn(process, "exit").mockImplementation(() => {
+      throw new Error("exit");
+    });
+
+    await expect(run({ astro: "^7.0.0" })).rejects.toThrow("exit");
+    expect(spawnSync).not.toHaveBeenCalled();
+    expect(output.join("")).toContain("pnpm astro add react tailwind");
+
+    exit.mockRestore();
   });
 });
 

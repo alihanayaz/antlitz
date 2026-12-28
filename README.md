@@ -18,7 +18,10 @@ pnpm dlx antlitz init
 ```
 
 `init` installs the package and adds Tailwind CSS v4 and the theme to a Next.js
-or Vite project. To do it by hand:
+or Vite project.
+
+To do it by hand, clear the stylesheet of a new project, then add the package and
+the two imports.
 
 ```sh
 pnpm add antlitz
