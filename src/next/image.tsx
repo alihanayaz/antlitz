@@ -1,13 +1,16 @@
-import NextImage, { type ImageProps, type StaticImageData } from "next/image";
+import NextImage, {
+  type ImageProps as NextImageProps,
+  type StaticImageData,
+} from "next/image";
 import {
   Image as BaseImage,
   type ImageProps as BaseImageProps,
 } from "@/components/image";
 import { cn, isExternalLink } from "@/lib";
 
-export type NextImageProps = Omit<BaseImageProps, "as" | "src"> &
-  Omit<ImageProps, keyof BaseImageProps | "as"> & {
-    src: ImageProps["src"];
+export type ImageProps = Omit<BaseImageProps, "as" | "src"> &
+  Omit<NextImageProps, keyof BaseImageProps | "as"> & {
+    src: NextImageProps["src"];
     optimize?: boolean;
   };
 
@@ -29,7 +32,7 @@ const NEXT_ONLY_PROPS = new Set([
   "lazyRoot",
 ]);
 
-function plainImageProps(props: Omit<NextImageProps, "src" | "optimize">) {
+function plainImageProps(props: Omit<ImageProps, "src" | "optimize">) {
   const rest = Object.fromEntries(
     Object.entries(props).filter(([key]) => !NEXT_ONLY_PROPS.has(key)),
   ) as Omit<BaseImageProps, "src">;
@@ -45,7 +48,7 @@ function plainImageProps(props: Omit<NextImageProps, "src" | "optimize">) {
   };
 }
 
-export function Image({ src, optimize = false, ...rest }: NextImageProps) {
+export function Image({ src, optimize = false, ...rest }: ImageProps) {
   const props = {
     ...rest,
     loading:

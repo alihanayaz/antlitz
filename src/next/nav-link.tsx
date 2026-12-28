@@ -1,8 +1,8 @@
 import { Link as BaseLink } from "@/components/link";
-import type { NextLinkProps } from "./link";
+import type { LinkProps } from "./link";
 import { CurrentLink } from "./nav-link-client";
 
-export type NavLinkProps = Omit<NextLinkProps, "asChild"> & {
+export type NavLinkProps = Omit<LinkProps, "asChild"> & {
   exact?: boolean;
 };
 
