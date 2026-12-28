@@ -31,7 +31,7 @@ const toastVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-border bg-background text-foreground",
+        outline: "border-border bg-background text-foreground",
         danger: "bg-danger-soft text-danger-soft-foreground",
         success: "bg-success-soft text-success-soft-foreground",
         warning: "bg-warning-soft text-warning-soft-foreground",
@@ -43,7 +43,7 @@ const toastVariants = cva(
       },
       radius,
     },
-    defaultVariants: { variant: "default", edge: "bottom", radius: "base" },
+    defaultVariants: { variant: "outline", edge: "bottom", radius: "base" },
   },
 );
 

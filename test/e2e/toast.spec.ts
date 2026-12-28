@@ -46,8 +46,10 @@ test("draws a border around a plain toast", async ({ page }) => {
 });
 
 test("announces a danger toast as an alert", async ({ page }) => {
-  await showToast(page, "danger", "A danger toast");
-  await expect(region(page).getByRole("alert")).toHaveText(/A danger toast/);
+  await showToast(page, "danger", "The danger variant");
+  await expect(region(page).getByRole("alert")).toHaveText(
+    /The danger variant/,
+  );
 });
 
 test("runs an action that dismisses its toast", async ({ page }) => {

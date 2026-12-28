@@ -6,11 +6,11 @@ import { cn, isExternalLink, isInternalLink } from "@/lib";
 const linkVariants = cva("wrap-break-word", {
   variants: {
     variant: {
-      default: "link",
+      underline: "link",
       plain: "",
     },
   },
-  defaultVariants: { variant: "default" },
+  defaultVariants: { variant: "underline" },
 });
 
 export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &

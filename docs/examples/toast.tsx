@@ -2,7 +2,7 @@
 
 import { Button, toast } from "antlitz";
 
-const VARIANTS = ["default", "danger", "success", "warning", "info"] as const;
+const VARIANTS = ["outline", "danger", "success", "warning", "info"] as const;
 
 export function Basic() {
   return (
@@ -33,7 +33,7 @@ export function Variants() {
     <Button
       key={variant}
       variant="outline"
-      onClick={() => toast({ title: `A ${variant} toast`, variant })}
+      onClick={() => toast({ title: `The ${variant} variant`, variant })}
     >
       {variant}
     </Button>

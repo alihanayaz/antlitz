@@ -19,12 +19,12 @@ const itemVariants = cva(
   {
     variants: {
       variant: {
-        default: "hover:bg-muted focus-visible:bg-muted",
+        plain: "hover:bg-muted focus-visible:bg-muted",
         danger:
           "text-foreground-danger hover:bg-danger-soft focus-visible:bg-danger-soft",
       },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "plain" },
   },
 );
 
