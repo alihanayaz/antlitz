@@ -1,6 +1,6 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { Slot } from "@radix-ui/react-slot";
+import { Slot, Slottable } from "@radix-ui/react-slot";
 import { cn } from "@/lib";
 import { radius, tone } from "./variants";
 
@@ -25,9 +25,9 @@ const alertVariants = cva(
         plain: "bg-transparent",
       },
       size: {
-        sm: "gap-2 p-3 sentence:has-[>svg]:ps-9 [&>svg]:start-3",
-        md: "gap-3 p-4 sentence:has-[>svg]:ps-11 [&>svg]:start-4",
-        lg: "gap-4 p-5 sentence:has-[>svg]:ps-13 [&>svg]:start-5",
+        sm: "gap-2 p-3 sentence:has-[>svg]:ps-9 [&>svg]:start-3 [&>svg]:top-3",
+        md: "gap-3 p-4 sentence:has-[>svg]:ps-11 [&>svg]:start-4 [&>svg]:top-4",
+        lg: "gap-4 p-5 sentence:has-[>svg]:ps-13 [&>svg]:start-5 [&>svg]:top-5",
       },
       radius,
     },
@@ -46,15 +46,17 @@ const liveRoles = {
   assertive: "alert",
 };
 
-export type AlertProps = React.HTMLAttributes<HTMLDivElement> &
+export type AlertProps = Omit<React.HTMLAttributes<HTMLDivElement>, "title"> &
   VariantProps<typeof alertVariants> & {
     asChild?: boolean;
+    title?: React.ReactNode;
     live?: "off" | "polite" | "assertive";
     ref?: React.Ref<HTMLDivElement>;
   };
 
 export function Alert({
   asChild = false,
+  title,
   live = "off",
   variant,
   size,
@@ -63,6 +65,7 @@ export function Alert({
   role,
   ref,
   className,
+  children,
   ...props
 }: AlertProps) {
   const Comp = asChild ? Slot : "div";
@@ -73,6 +76,9 @@ export function Alert({
       role={role ?? liveRoles[live]}
       className={cn(alertVariants({ variant, size, radius, tone }), className)}
       {...props}
-    />
+    >
+      {title && <strong className="block font-medium">{title}</strong>}
+      <Slottable>{children}</Slottable>
+    </Comp>
   );
 }

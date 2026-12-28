@@ -1,4 +1,4 @@
-import { Alert, Icon, Link, Text } from "antlitz";
+import { Alert, Button, Icon, Link } from "antlitz";
 import { RADII, SIZES, TONES } from "./shared";
 
 const VARIANTS = [
@@ -44,6 +44,22 @@ export function Tones() {
   ));
 }
 
+export function WithTitle() {
+  return (
+    <Alert
+      variant="warning"
+      title="Your card expires this month"
+      className="max-w-md"
+    >
+      <Icon size={16}>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v4M12 16h.01" />
+      </Icon>
+      Add a new one before 31 January to keep your plan.
+    </Alert>
+  );
+}
+
 export function WithLink() {
   return (
     <Alert variant="info" className="max-w-md">
@@ -59,19 +75,14 @@ export function WithLink() {
 
 export function Composition() {
   return (
-    <Alert variant="warning" className="max-w-md">
+    <Alert className="max-w-md items-center">
       <Icon size={16}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 8v4M12 16h.01" />
+        <path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v5h-5" />
       </Icon>
-      <div className="flex flex-col gap-1">
-        <Text as="span" weight="medium">
-          Payment method expiring
-        </Text>
-        <Text as="span" size="sm">
-          Update your card before the next billing cycle.
-        </Text>
-      </div>
+      <span className="flex-1">A new version is ready.</span>
+      <Button size="sm" variant="outline">
+        Reload
+      </Button>
     </Alert>
   );
 }

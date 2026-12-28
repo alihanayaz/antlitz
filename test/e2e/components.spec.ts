@@ -24,6 +24,15 @@ test("an accordion opens one disclosure at a time when they share a name", async
   await expect(first).not.toHaveAttribute("open", "");
 });
 
+test("an alert keeps its icon beside the title", async ({ page }) => {
+  await page.goto("/components/alert");
+  const title = page.locator("main div:has(> svg) > strong");
+  const icon = page.locator("main div:has(> strong) > svg");
+
+  near((await rect(icon)).top, (await rect(title)).top);
+  expect((await rect(icon)).right).toBeLessThan((await rect(title)).left);
+});
+
 test("an avatar keeps a loaded image and drops a broken one", async ({
   page,
 }) => {
@@ -384,7 +393,7 @@ test("a long address wraps on a phone instead of leaving its box", async ({
   await page.setViewportSize({ width: 375, height: 800 });
 
   for (const [path, selector] of [
-    ["alert", "main div:has(> svg) span"],
+    ["alert", "main div:has(> svg) > strong"],
     ["disclosure", "main summary"],
     ["field", 'main [class*="grid"] > label'],
     ["heading", "main h1"],
