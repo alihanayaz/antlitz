@@ -58,11 +58,17 @@ content in an element with the `typeset` class.
 ## Documentation
 
 [antlitz.vercel.app](https://antlitz.vercel.app) has a page for every component,
-with live examples and its full API. The source is in [`docs/`](./docs).
-[llms.txt](https://antlitz.vercel.app/llms.txt) lists the same pages as Markdown
-for coding agents.
+with live examples and its full API. The source is in [`docs/`](./docs). The
+[changelog](https://antlitz.vercel.app/changelog) lists what changed in every
+release.
 
-The [changelog](https://antlitz.vercel.app/changelog) lists what changed in every release.
+[llms.txt](https://antlitz.vercel.app/llms.txt) lists the same pages as Markdown
+for coding agents. The antlitz skill makes an agent read them before it uses a
+component.
+
+```sh
+pnpm dlx skills add alihanayaz/antlitz
+```
 
 ## Unpublished versions
 

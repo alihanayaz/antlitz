@@ -62,9 +62,17 @@ Router, TanStack Start and Astro.
 
 ## Coding agents
 
+With the antlitz skill, your coding agent reads the page of a component before it
+uses one, and knows the usual mistakes. It works in Claude Code, Codex, Cursor
+and many others.
+
+```sh
+pnpm dlx skills add alihanayaz/antlitz
+```
+
 Every page here is also plain Markdown, with the props of a component and the
 code of its examples: add `.md` to its address. [llms.txt](/llms.txt) lists them
-all. Tell your agent about it, for example in your `AGENTS.md` or `CLAUDE.md`.
+all. Without the skill, name that list in your `AGENTS.md` or `CLAUDE.md`.
 
 ```md
 Before you use a component of antlitz, read its page.
