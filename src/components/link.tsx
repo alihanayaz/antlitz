@@ -26,7 +26,7 @@ export type LinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement> &
 export function Link({
   as = "a",
   asChild = false,
-  href = "#",
+  href = asChild ? undefined : "#",
   refValue,
   newTabLabel = "(opens in new tab)",
   variant,
@@ -37,8 +37,9 @@ export function Link({
   children,
   ...props
 }: LinkProps) {
-  const isExternal = isExternalLink(href);
-  const isRouted = isInternalLink(href) && !href.startsWith("#");
+  const isExternal = href !== undefined && isExternalLink(href);
+  const isRouted =
+    href !== undefined && isInternalLink(href) && !href.startsWith("#");
   const Comp = asChild ? Slot : isRouted ? as : "a";
   const resolvedTarget = target ?? (isExternal ? "_blank" : undefined);
 

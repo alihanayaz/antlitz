@@ -88,6 +88,21 @@ describe("Link", () => {
     },
   );
 
+  it("leaves the address to the child when it has none itself", () => {
+    const Router = ({ to, href = to }: { to: string; href?: string }) => (
+      <a href={href}>Go</a>
+    );
+    const a = anchor(
+      render(
+        <Link asChild>
+          <Router to="/docs" />
+        </Link>,
+      ),
+    );
+
+    expect(a.getAttribute("href")).toBe("/docs");
+  });
+
   it("drops the new-tab text when a child supplies the element", () => {
     const a = anchor(
       render(
