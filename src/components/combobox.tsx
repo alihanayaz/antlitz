@@ -64,10 +64,10 @@ export function Combobox({
   const { contains } = BaseCombobox.useFilter();
   const matchesEveryWord = React.useCallback(
     (item: ComboboxItem, query: string) =>
-      query
+      withoutDotlessI(query)
         .trim()
         .split(/\s+/)
-        .every((word) => contains(item.label, word)),
+        .every((word) => contains(withoutDotlessI(item.label), word)),
     [contains],
   );
 
@@ -165,6 +165,10 @@ export function Combobox({
 
 function toItem(item: string | ComboboxItem): ComboboxItem {
   return typeof item === "string" ? { value: item, label: item } : item;
+}
+
+function withoutDotlessI(text: string) {
+  return text.replaceAll("ı", "i");
 }
 
 function showInTopLayer(element: HTMLDivElement | null) {
