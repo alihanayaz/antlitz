@@ -1,0 +1,75 @@
+export const metadata = { title: "Calendar" };
+
+# Calendar
+
+A month of days to pick a date or a range from. Use it when the weekday or the
+free days matter, such as for a booking or a report.
+
+```tsx
+import { Calendar } from "antlitz";
+```
+
+## API
+
+<PropsTable component="Calendar" />
+
+## Usage
+
+<Preview file="calendar" name="Basic" />
+
+A date is a string such as `2027-01-14`, as in an `<input type="date">`. It has
+no time and no time zone, so it is the same day everywhere. `onValueChange` gets
+the new one.
+
+Without a date, the calendar opens on the current month.
+
+## Range
+
+<Preview file="calendar" name="Range" />
+
+With `range`, the value is an object with a `start` and an `end`. The first click
+sets one end and the second the other, in any order. `onValueChange` runs after
+the second.
+
+## Limits
+
+<Preview file="calendar" name="Limits" />
+
+`min` and `max` are the first and the last day to pick. `disabled` takes a
+function that gets a date and returns `true` for a day that can't be picked, here
+the weekends. `new Date(date)` is midnight in UTC, so read it with `getUTCDay`.
+
+A range may still run over such a day. If yours must not, check it in
+`onValueChange`.
+
+## Languages
+
+<Preview file="calendar" name="Language" />
+
+`locale` sets the names of the months and days, and the day a week starts on.
+`en` starts on Sunday, `en-GB` on Monday. Translate the labels of the two buttons
+with `previousLabel` and `nextLabel`.
+
+## Date picker
+
+<Preview file="calendar" name="DatePicker" />
+
+A Button, a [Popover](/components/popover) and a Calendar make a date picker. The
+hidden input sends the date with a form.
+
+<Preview file="calendar" name="RangePicker" />
+
+## Keyboard
+
+| Key                    | What it does                               |
+| ---------------------- | ------------------------------------------ |
+| Arrow keys             | Move by a day or a week                    |
+| `Home`, `End`          | Move to the first or last day of the week  |
+| `Page Up`, `Page Down` | Move by a month, or by a year with `Shift` |
+| `Enter`, `Space`       | Pick the day                               |
+
+## Related
+
+For a date that the reader knows, such as a birthday, use an
+[Input](/components/input#types) with `type="date"`. It is faster to type than to
+find in a calendar, and a phone shows its own picker.

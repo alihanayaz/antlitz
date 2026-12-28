@@ -80,12 +80,17 @@ function typeText(prop, declarations, order = []) {
     return variants.map((name) => `"${name}"`).join(" | ");
   }
 
-  const written = declarations.map((declaration) =>
-    declaration.type
-      ? writtenType(declaration.type)
-      : checker.typeToString(type),
+  const written = new Set(
+    declarations.map((declaration) =>
+      declaration.type
+        ? writtenType(declaration.type)
+        : checker.typeToString(type),
+    ),
   );
-  return [...new Set(written)].join(" | ");
+  if (written.size === 1) return [...written][0];
+  return checker
+    .typeToString(checker.getTypeOfSymbol(prop))
+    .replace(" | undefined", "");
 }
 
 function writtenType(node) {

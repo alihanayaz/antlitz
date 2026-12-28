@@ -8,6 +8,7 @@ const components = [
   "Breadcrumb",
   "Button",
   "Button Group",
+  "Calendar",
   "Card",
   "Checkbox",
   "Code",
