@@ -146,6 +146,34 @@ test("a button keeps the focus while it is loading", async ({ page }) => {
   await expect(button).toBeFocused();
 });
 
+test("the marks of a code block line up with their lines", async ({ page }) => {
+  await page.goto("/components/code-block");
+  const marks = page.locator("main [style*='grid-area']");
+  await expect(marks).toHaveCount(3);
+
+  for (const mark of await marks.all()) {
+    const { line, box } = await mark.evaluate((element) => {
+      const row = Number(element.style.gridRowStart);
+      const body = element.parentElement!.parentElement!;
+      const text = body.querySelector("pre")!.firstChild!;
+      const lines = text.textContent!.split("\n");
+      const start = lines.slice(0, row - 1).join("\n").length + 1;
+      const range = document.createRange();
+      range.setStart(text, start);
+      range.setEnd(text, start + lines[row - 1].length);
+      return {
+        line: range.getBoundingClientRect().toJSON() as DOMRect,
+        box: body.getBoundingClientRect().toJSON() as DOMRect,
+      };
+    });
+    const { top, bottom, left, right } = await rect(mark);
+
+    near((top + bottom) / 2, (line.top + line.bottom) / 2);
+    near(left, box.left);
+    near(right, box.right);
+  }
+});
+
 test("a label dims with its control, not with an option", async ({ page }) => {
   const label = (text: string) => page.locator("label", { hasText: text });
 

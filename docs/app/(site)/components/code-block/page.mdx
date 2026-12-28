@@ -46,9 +46,32 @@ The header appears when there is a `title` or an `action`.
 `action` sits at the end of the header and usually holds a
 [CopyButton](/components/copy-button).
 
-## Highlighting
+## Line numbers
+
+<Preview file="code-block" name="LineNumbers" layout="stack" />
+
+The numbers stay in place when a long line scrolls, and they aren't copied with
+the code. CodeBlock counts the lines of its children, so pass the code or its
+markup, not a component that makes it.
+
+## Highlighted lines
+
+<Preview file="code-block" name="HighlightedLines" layout="stack" />
+
+`highlightedLines` takes the numbers of the lines, and the first one is 1.
+
+## Added and removed lines
+
+<Preview file="code-block" name="ChangedLines" layout="stack" />
+
+A screen reader doesn't read the signs and the colours, so say in the text what
+changes. A [CopyButton](/components/copy-button) copies the `text` you give it,
+so leave the removed lines out of it.
+
+## Syntax highlighting
 
 <Preview file="code-block" name="Highlighted" layout="stack" />
 
-CodeBlock doesn't highlight code itself. Pass it the markup that a syntax
-highlighter made.
+CodeBlock doesn't colour the code itself. Pass it the markup that a syntax
+highlighter made, such as Shiki or sugar-high. The props for lines work with any
+of them.

@@ -7,6 +7,11 @@ const SOURCE = `export function Save() {
   return <Button>Save</Button>;
 }`;
 
+const CHANGE = `export function Save() {
+  return <Button>Save</Button>;
+  return <Button loading={isPending}>Save</Button>;
+}`;
+
 export function Basic() {
   return <CodeBlock>{SOURCE}</CodeBlock>;
 }
@@ -43,6 +48,30 @@ export function Action() {
   return (
     <CodeBlock title="save.tsx" action={<CopyButton text={SOURCE} />}>
       {SOURCE}
+    </CodeBlock>
+  );
+}
+
+export function LineNumbers() {
+  return (
+    <CodeBlock title="save.tsx" lineNumbers>
+      {SOURCE}
+    </CodeBlock>
+  );
+}
+
+export function HighlightedLines() {
+  return (
+    <CodeBlock title="save.tsx" highlightedLines={[2]}>
+      {SOURCE}
+    </CodeBlock>
+  );
+}
+
+export function ChangedLines() {
+  return (
+    <CodeBlock title="save.tsx" lineNumbers removedLines={[2]} addedLines={[3]}>
+      {CHANGE}
     </CodeBlock>
   );
 }

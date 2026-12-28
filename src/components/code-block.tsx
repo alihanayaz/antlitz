@@ -1,6 +1,7 @@
 import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
+import { LineGutter, LineMarks, type CodeLinesProps } from "./code-lines";
 import { radius } from "./variants";
 
 const codeBlockVariants = cva("overflow-hidden", {
@@ -32,23 +33,22 @@ const headerVariants = cva(
   },
 );
 
-const preVariants = cva(
-  [
-    "overflow-x-auto border-0 bg-transparent font-mono",
-    "print:overflow-visible print:wrap-anywhere print:whitespace-pre-wrap",
-    "focus-visible:-outline-offset-2",
-    "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:[font-size:inherit] [&_code]:text-inherit",
-  ],
-  {
-    variants: {
-      size: {
-        sm: "p-3 text-xs",
-        md: "p-4 text-sm",
-        lg: "p-5 text-base",
-      },
+const bodyVariants = cva("", {
+  variants: {
+    size: {
+      sm: "p-3 text-xs",
+      md: "p-4 text-sm",
+      lg: "p-5 text-base",
     },
-    defaultVariants: { size: "md" },
   },
+  defaultVariants: { size: "md" },
+});
+
+const pre = cn(
+  "relative min-w-0 flex-1 overflow-x-auto border-0 bg-transparent font-mono",
+  "print:overflow-visible print:wrap-anywhere print:whitespace-pre-wrap",
+  "focus-visible:-outline-offset-2",
+  "[&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:font-mono [&_code]:[font-size:inherit] [&_code]:text-inherit",
 );
 
 export type CodeBlockProps = Omit<
@@ -56,7 +56,8 @@ export type CodeBlockProps = Omit<
   "title"
 > &
   VariantProps<typeof codeBlockVariants> &
-  VariantProps<typeof headerVariants> & {
+  VariantProps<typeof headerVariants> &
+  CodeLinesProps & {
     title?: React.ReactNode;
     action?: React.ReactNode;
     ref?: React.Ref<HTMLPreElement>;
@@ -65,6 +66,10 @@ export type CodeBlockProps = Omit<
 export function CodeBlock({
   title,
   action,
+  lineNumbers = false,
+  highlightedLines = [],
+  addedLines = [],
+  removedLines = [],
   variant,
   size,
   radius,
@@ -72,6 +77,18 @@ export function CodeBlock({
   className,
   ...props
 }: CodeBlockProps) {
+  const body = bodyVariants({ size });
+  const lines = { lineNumbers, highlightedLines, addedLines, removedLines };
+  const hasGutter = lineNumbers || addedLines.length + removedLines.length > 0;
+  const code = (
+    <pre
+      ref={ref}
+      tabIndex={0}
+      className={cn(pre, body, hasGutter && "ps-2")}
+      {...props}
+    />
+  );
+
   return (
     <div className={cn(codeBlockVariants({ variant, radius }), className)}>
       {(title || action) && (
@@ -80,12 +97,15 @@ export function CodeBlock({
           {action && <span className="ms-auto">{action}</span>}
         </div>
       )}
-      <pre
-        ref={ref}
-        tabIndex={0}
-        className={preVariants({ size })}
-        {...props}
-      />
+      {hasGutter || highlightedLines.length > 0 ? (
+        <div className="relative flex">
+          <LineMarks {...lines} className={body} />
+          {hasGutter && <LineGutter {...lines} code={code} className={body} />}
+          {code}
+        </div>
+      ) : (
+        code
+      )}
     </div>
   );
 }
