@@ -1,0 +1,25 @@
+export const metadata = { title: "Pricing" };
+
+# Pricing
+
+Three plans, a switch between monthly and yearly prices, and the questions
+people ask before they pay.
+
+<ExampleFrame name="pricing" title="Pricing" />
+
+- The plan you recommend is a `solid` [Card](/components/card). Its
+  [Badge](/components/badge) and its [Button](/components/button) take colours
+  that stand out from it.
+- Each button names its plan, "Choose Pro" and not "Choose", so a screen reader
+  can tell the three apart.
+- The list of features takes the space that is left (`flex-1`), so the buttons
+  line up however long the lists are.
+- The [Segmented Control](/components/segmented-control) changes the prices and
+  not the content, so these are not [Tabs](/components/tabs).
+
+## Code
+
+In a Next.js app, import from `antlitz/next`, so the links navigate on the
+client.
+
+<ExampleCode name="pricing" />

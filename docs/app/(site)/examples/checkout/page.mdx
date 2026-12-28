@@ -1,0 +1,26 @@
+export const metadata = { title: "Checkout" };
+
+# Checkout
+
+An address, a choice of delivery and the order with its total. Send the empty
+form to see the messages of the fields.
+
+<ExampleFrame name="checkout" title="Checkout" />
+
+- The form doesn't ask for a card number. Leave that to the page of a payment
+  provider, so your site never handles it.
+- `autoComplete` lets the browser fill in the whole address at once.
+- Each delivery is a [Card](/components/card) that is the `label` of its
+  [Radio](/components/radio), so a click anywhere on it picks it.
+- The order is a [Table](/components/table) with the total in a `tfoot`. On a
+  phone it comes after the form, so the total is right above the button.
+- The first option of the [Select](/components/select) is empty and `disabled`.
+  With `required`, the browser then asks for a country.
+
+## Code
+
+`order` waits for a moment and then shows a [Toast](/components/toast), which
+needs a `Toaster` in your layout. Replace it with your own, for example one that
+saves the order and opens the payment page.
+
+<ExampleCode name="checkout" />

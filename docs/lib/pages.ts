@@ -72,8 +72,10 @@ export const sections = [
     title: "Examples",
     items: [
       { name: "Article", href: "/examples/article" },
+      { name: "Checkout", href: "/examples/checkout" },
       { name: "Orders", href: "/examples/orders" },
       { name: "Post list", href: "/examples/post-list" },
+      { name: "Pricing", href: "/examples/pricing" },
       { name: "Settings", href: "/examples/settings" },
       { name: "Sign in", href: "/examples/sign-in" },
       { name: "Team", href: "/examples/team" },
