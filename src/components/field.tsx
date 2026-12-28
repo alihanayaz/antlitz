@@ -1,6 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib";
-import { FieldMessages, fieldDescribedBy } from "./field-messages";
+import {
+  FieldDescription,
+  FieldError,
+  fieldDescribedBy,
+} from "./field-messages";
 import { Label } from "./label";
 
 type ControlProps = {
@@ -40,6 +44,7 @@ export function Field({
   const control = React.Children.only(children);
   const id = control.props.id ?? generatedId;
   const isHorizontal = orientation === "horizontal";
+  const messageClassName = isHorizontal ? "col-start-2" : undefined;
   const isRequired =
     control.props.required || String(control.props["aria-required"]) === "true";
 
@@ -72,12 +77,12 @@ export function Field({
         </Label>
       )}
       {!isHorizontal && controlElement}
-      <FieldMessages
-        id={id}
-        description={description}
-        error={error}
-        className={isHorizontal ? "col-start-2" : undefined}
-      />
+      <FieldDescription id={id} className={messageClassName}>
+        {description}
+      </FieldDescription>
+      <FieldError id={id} className={messageClassName}>
+        {error}
+      </FieldError>
     </div>
   );
 }

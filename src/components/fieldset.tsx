@@ -1,6 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib";
-import { FieldMessages, fieldDescribedBy } from "./field-messages";
+import {
+  FieldDescription,
+  FieldError,
+  fieldDescribedBy,
+} from "./field-messages";
 import { Label } from "./label";
 
 export type FieldsetProps =
@@ -42,12 +46,20 @@ export function Fieldset({
       {...props}
     >
       {legend && (
-        <legend className="mb-3 group-disabled/fieldset:opacity-50">
+        <legend
+          className={cn(
+            "group-disabled/fieldset:opacity-50",
+            description ? "mb-0.5" : "mb-3",
+          )}
+        >
           <Label asChild required={required}>
             <span>{legend}</span>
           </Label>
         </legend>
       )}
+      <FieldDescription id={fieldsetId} className="mb-3">
+        {description}
+      </FieldDescription>
       <div
         className={
           orientation === "horizontal"
@@ -57,12 +69,9 @@ export function Fieldset({
       >
         {children}
       </div>
-      <FieldMessages
-        id={fieldsetId}
-        description={description}
-        error={error}
-        className="mt-3"
-      />
+      <FieldError id={fieldsetId} className="mt-3">
+        {error}
+      </FieldError>
     </fieldset>
   );
 }

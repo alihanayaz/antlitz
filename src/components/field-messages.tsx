@@ -20,39 +20,40 @@ export function fieldDescribedBy(
     .join(" ");
 }
 
-export type FieldMessagesProps = {
+type FieldMessageProps = {
   id: string;
-  description?: React.ReactNode;
-  error?: React.ReactNode;
   className?: string;
+  children?: React.ReactNode;
 };
 
-export function FieldMessages({
+export function FieldDescription({
   id,
-  description,
-  error,
   className,
-}: FieldMessagesProps) {
+  children,
+}: FieldMessageProps) {
+  if (!children) return null;
+
   return (
-    <>
-      {description && (
-        <Text
-          id={descriptionIdFor(id)}
-          size="xs"
-          tone="subtle"
-          className={className}
-        >
-          {description}
-        </Text>
-      )}
-      <Text
-        id={errorIdFor(id)}
-        size="xs"
-        tone="danger"
-        className={cn("empty:hidden", className)}
-      >
-        {error || <ValidationMessage id={id} />}
-      </Text>
-    </>
+    <Text
+      id={descriptionIdFor(id)}
+      size="xs"
+      tone="subtle"
+      className={className}
+    >
+      {children}
+    </Text>
+  );
+}
+
+export function FieldError({ id, className, children }: FieldMessageProps) {
+  return (
+    <Text
+      id={errorIdFor(id)}
+      size="xs"
+      tone="danger"
+      className={cn("empty:hidden", className)}
+    >
+      {children || <ValidationMessage id={id} />}
+    </Text>
   );
 }
