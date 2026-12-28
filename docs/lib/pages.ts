@@ -57,6 +57,7 @@ export const sections = [
       { name: "Frameworks", href: "/frameworks" },
       { name: "Finding a component", href: "/finding-a-component" },
       { name: "Your own components", href: "/your-own-components" },
+      { name: "Changelog", href: "/changelog" },
       { name: "Brand", href: "/brand" },
     ],
   },
@@ -93,7 +94,10 @@ export const sections = [
 export const pages = sections.flatMap(({ items }) => items);
 
 export function headingId(text: string) {
-  return text.toLowerCase().replace(/\W+/g, "-");
+  return text
+    .replace(/ \(.+\)$/, "")
+    .toLowerCase()
+    .replace(/\W+/g, "-");
 }
 
 export function markdownPath(href: string) {

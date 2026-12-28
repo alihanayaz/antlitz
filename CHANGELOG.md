@@ -1,6 +1,6 @@
 # Changelog
 
-Each release has a section here, written before the release commit. The release workflow publishes the section for the tagged version as the GitHub release notes. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
+What changed in every release. A minor release may change the API, and its section then starts with the breaking changes. Changes of look follow under a heading of their own. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
 ## 0.26.0 (2026-12-27)
 

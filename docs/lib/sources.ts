@@ -30,6 +30,7 @@ export async function readDemo(file: string, name: string) {
 }
 
 export function readPage(href: string) {
+  if (href === "/changelog") return read("../CHANGELOG.md");
   return read(
     href === "/" ? "app/introduction.mdx" : `app/(site)${href}/page.mdx`,
   );

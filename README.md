@@ -3,8 +3,8 @@
 A minimal neo-grotesque design system with atomic components and design tokens.
 Built for React and Tailwind CSS.
 
-**Under heavy development.** The API is unstable, and minor releases may contain
-breaking changes.
+**Not 1.0 yet.** A minor release may still change the API.
+[Versions](https://antlitz.vercel.app/#versions) says what to expect.
 
 ## Requirements
 
@@ -62,7 +62,7 @@ with live examples and its full API. The source is in [`docs/`](./docs).
 [llms.txt](https://antlitz.vercel.app/llms.txt) lists the same pages as Markdown
 for coding agents.
 
-The [changelog](./CHANGELOG.md) lists what changed in every release.
+The [changelog](https://antlitz.vercel.app/changelog) lists what changed in every release.
 
 ## Unpublished versions
 

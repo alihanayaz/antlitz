@@ -8,5 +8,6 @@ const nextConfig: NextConfig = {
 };
 
 export default createMDX({
+  extension: /\.mdx?$/,
   options: { remarkPlugins: ["remark-gfm"] },
 })(nextConfig);
