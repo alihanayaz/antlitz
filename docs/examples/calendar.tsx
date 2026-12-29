@@ -1,7 +1,15 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Button, Calendar, Popover, type CalendarRange } from "antlitz";
+import {
+  Button,
+  Calendar,
+  Field,
+  Icon,
+  Input,
+  Popover,
+  type CalendarRange,
+} from "antlitz";
 
 export function Basic() {
   return <Calendar defaultValue="2027-01-14" />;
@@ -65,6 +73,65 @@ export function DatePicker() {
       </Popover>
       <input type="hidden" name="delivery" value={date} />
     </>
+  );
+}
+
+export function DateField() {
+  const popover = useRef<HTMLDivElement>(null);
+  const [date, setDate] = useState("");
+  const isWeekend = (date: string) =>
+    [0, 6].includes(new Date(date).getUTCDay());
+
+  return (
+    <form
+      className="flex w-full max-w-xs flex-col items-start gap-6"
+      onSubmit={(event) => event.preventDefault()}
+    >
+      <Field
+        label="Pickup date"
+        description="Monday to Friday."
+        error={isWeekend(date) && "We are closed at the weekend."}
+        className="w-full"
+      >
+        <Input
+          type="date"
+          name="pickup"
+          required
+          value={date}
+          onChange={(event) => setDate(event.target.value)}
+          className="[&>input::-webkit-calendar-picker-indicator]:hidden"
+          end={
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label="Open the calendar"
+              popoverTarget="calendar-pickup"
+            >
+              <Icon size={16}>
+                <rect width="18" height="18" x="3" y="4" />
+                <path d="M8 2v4M16 2v4M3 10h18" />
+              </Icon>
+            </Button>
+          }
+        />
+      </Field>
+      <Popover
+        ref={popover}
+        id="calendar-pickup"
+        align="end"
+        aria-label="Pickup date"
+      >
+        <Calendar
+          value={date || null}
+          disabled={isWeekend}
+          onValueChange={(next) => {
+            setDate(next);
+            popover.current?.hidePopover();
+          }}
+        />
+      </Popover>
+      <Button type="submit">Reserve</Button>
+    </form>
   );
 }
 

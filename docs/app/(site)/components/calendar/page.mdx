@@ -59,6 +59,19 @@ hidden input sends the date with a form.
 
 <Preview file="calendar" name="RangePicker" />
 
+## In a form
+
+<Preview file="calendar" name="DateField" />
+
+A hidden input sends the date, but the browser can't ask for it. For a date that
+is `required`, open the Calendar from an [Input](/components/input) with
+`type="date"`. The reader can also type the date, and `min`, `max` and the
+messages of a [Field](/components/field) work as in any other field. Give `min`
+and `max` to both, and check the other days yourself.
+
+The class hides the browser's own calendar button. Firefox keeps it, so there
+are two.
+
 ## Keyboard
 
 | Key                    | What it does                               |

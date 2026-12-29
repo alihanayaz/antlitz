@@ -59,6 +59,29 @@ test("a calendar stops at its limits and skips disabled days", async ({
 test.describe("west of Greenwich", () => {
   test.use({ timezoneId: "America/Los_Angeles" });
 
+  test("a date field asks for a date and takes a picked or a typed one", async ({
+    page,
+  }) => {
+    await page.goto("/components/calendar");
+    const field = page.getByLabel(/^Pickup date/).first();
+    await page.getByRole("button", { name: "Reserve" }).click();
+    await expect(field).toBeFocused();
+    await expect(field).toHaveAccessibleDescription(/field/);
+
+    await page.getByRole("button", { name: "Open the calendar" }).click();
+    const calendar = page.locator("#calendar-pickup");
+    await calendar
+      .getByRole("button", { name: /^Wednesday/ })
+      .last()
+      .click();
+    await expect(calendar).toBeHidden();
+    await expect(field).toHaveValue(/^\d{4}-\d\d-\d\d$/);
+    await expect(field).toHaveAccessibleDescription("Monday to Friday.");
+
+    await field.fill("2027-01-09");
+    await expect(field).toHaveAccessibleDescription(/closed/);
+  });
+
   test("a date picker sends the day that was picked and closes", async ({
     page,
   }) => {
