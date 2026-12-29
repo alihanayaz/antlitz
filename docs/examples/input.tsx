@@ -55,6 +55,7 @@ export function Types() {
       <Input aria-label="Search" type="search" placeholder="Search" />
       <Input aria-label="File" type="file" />
       <Input aria-label="Date" type="date" />
+      <Input aria-label="Time" type="time" />
       <Input aria-label="Number" type="number" defaultValue="42" />
       <Input aria-label="Colour" type="color" defaultValue="#737373" />
     </>

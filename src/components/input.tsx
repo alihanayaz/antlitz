@@ -9,6 +9,7 @@ const inputVariants = cva(
     "file:me-3 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground",
     "[&::-webkit-search-cancel-button]:appearance-none",
     "[&::-webkit-color-swatch-wrapper]:p-0",
+    "[&::-webkit-calendar-picker-indicator]:h-[1em]",
   ],
   {
     variants: {

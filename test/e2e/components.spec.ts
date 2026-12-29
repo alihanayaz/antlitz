@@ -435,14 +435,18 @@ test("an image drops its loading background once it has loaded", async ({
   }
 });
 
-test("a colour input is as tall as a text field", async ({ page }) => {
+test("every type of input is as tall as a text field", async ({ page }) => {
   await page.goto("/components/input");
   const height = (type: string) =>
     page
       .locator(`main input[type="${type}"]`)
+      .first()
       .evaluate((input) => input.getBoundingClientRect().height);
 
-  near(await height("color"), await height("email"));
+  const text = await height("email");
+  for (const type of ["color", "date", "file", "time"]) {
+    expect(await height(type), type).toBe(text);
+  }
 });
 
 test("an input takes clicks on its icon but not on its button", async ({
