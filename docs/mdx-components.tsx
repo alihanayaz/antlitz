@@ -4,6 +4,7 @@ import { CodeBlock, CopyButton } from "antlitz";
 import { ExampleCode, ExampleFrame } from "@/components/example";
 import { Preview } from "@/components/preview";
 import { PropsTable } from "@/components/props-table";
+import { ThemeTrial } from "@/components/theme-trial";
 import { TokenTable } from "@/components/token-table";
 import { headingId } from "@/lib/pages";
 
@@ -13,6 +14,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ExampleFrame,
     Preview,
     PropsTable,
+    ThemeTrial,
     TokenTable,
     h2: SectionHeading,
     pre: CodeSample,

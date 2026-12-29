@@ -10,6 +10,13 @@ changing the tokens and not by overriding components.
 @import "antlitz/theme.css";
 ```
 
+## Try it
+
+Pick a hue and the corners, then copy the result into your stylesheet. The hue
+is the last number of each colour, and text stays readable in all of them.
+
+<ThemeTrial />
+
 ## Colours
 
 <TokenTable />
@@ -40,6 +47,7 @@ Set a token again after the import, and every component that uses it follows.
 ```
 
 The values are `oklch`, where one step in lightness looks the same in every hue.
+Any other CSS colour works too, such as the hex value of your brand.
 
 Give `--primary` a contrast of about 6.5:1 with `--primary-foreground`. The
 quieter text on a solid `Card` is a mix of the two, and stays readable then.

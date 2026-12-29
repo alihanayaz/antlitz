@@ -6,6 +6,7 @@ import {
   readPage,
   readTokens,
 } from "@/lib/sources";
+import { themeCss } from "@/lib/theme-css";
 
 const hrefs = pages.map(({ href }) => href);
 const blocks = /^(```[\s\S]*?^```|<[A-Z][^>]*\/>)$/m;
@@ -79,6 +80,7 @@ const components: Record<
       ]),
     )}`;
   },
+  ThemeTrial: () => codeBlock(themeCss(), "css"),
   TokenTable: async () =>
     table(
       ["Token", "Light", "Dark"],
@@ -96,8 +98,8 @@ const components: Record<
   Formats: () => "",
 };
 
-function codeBlock(code: string) {
-  return `\`\`\`tsx\n${code}\n\`\`\``;
+function codeBlock(code: string, language = "tsx") {
+  return `\`\`\`${language}\n${code}\n\`\`\``;
 }
 
 function table(head: string[], rows: string[][]) {
