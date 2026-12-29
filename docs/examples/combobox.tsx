@@ -129,6 +129,22 @@ export function Values() {
   );
 }
 
+export function Multiple() {
+  const [cities, setCities] = useState(["Berlin", "Oslo"]);
+
+  return (
+    <Field label="Offices" description="Every city where you have a desk.">
+      <Combobox
+        items={CITIES}
+        multiple
+        value={cities}
+        placeholder="Add a city"
+        onValueChange={setCities}
+      />
+    </Field>
+  );
+}
+
 export function Form() {
   function send(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();

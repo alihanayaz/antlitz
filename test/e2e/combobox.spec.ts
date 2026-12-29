@@ -66,6 +66,36 @@ test("writes the reason when it is empty and starts over with the form", async (
   await expect(country).toHaveValue("");
 });
 
+test("picks several items, and removes them with the keyboard or their button", async ({
+  page,
+}) => {
+  const offices = combobox(page, "Offices");
+  const chosen = page.getByRole("button", { name: /^Remove / });
+
+  await offices.fill("rome");
+  await offices.press("Enter");
+  await expect(offices).toHaveValue("");
+  await expect(page.getByRole("listbox")).toBeHidden();
+
+  await offices.press("ArrowDown");
+  await page.getByRole("option", { name: "Paris" }).click();
+  await expect(page.getByRole("listbox")).toBeVisible();
+
+  await offices.press("Escape");
+  await expect(page.getByRole("listbox")).toBeHidden();
+  await offices.press("Escape");
+  await expect(chosen).toHaveCount(4);
+
+  await offices.press("Backspace");
+  await offices.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Delete");
+  await page.getByRole("button", { name: "Remove Berlin" }).click();
+  await expect(chosen).toHaveCount(1);
+  await expect(chosen).toHaveAccessibleName("Remove Rome");
+  await expect(offices).toBeFocused();
+});
+
 test("opens above a dialog, and Escape closes only the list", async ({
   page,
 }) => {

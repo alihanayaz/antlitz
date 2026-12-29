@@ -103,6 +103,8 @@ function writtenType(node) {
     .getText()
     .replace(/\s+/g, " ")
     .replace(/^\| /, "")
+    .replace(/\( (.+), \)/, "($1)")
+    .replace(/\w+ extends true \? (.+?) : ([^)]+)/, "$2 | $1")
     .replace(/\bReact\./g, "")
     .replace(/^ReactElement<.*>$/, "ReactElement");
 }

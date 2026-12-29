@@ -2,6 +2,7 @@ import { act, useState } from "react";
 import { describe, expect, it } from "vitest";
 import {
   Checkbox,
+  Combobox,
   Field,
   Fieldset,
   Input,
@@ -18,6 +19,35 @@ describe("Checkbox", () => {
     );
 
     expect(container.querySelector("input")?.indeterminate).toBe(true);
+    await unmount();
+  });
+});
+
+describe("Combobox", () => {
+  it("sends every item of several, and is required until there is one", async () => {
+    const cities = (value: string[]) => (
+      <form>
+        <Combobox
+          name="city"
+          items={["Berlin", "Oslo", "Rome"]}
+          multiple
+          value={value}
+          required
+          aria-label="Cities"
+        />
+      </form>
+    );
+    const { container, rerender, unmount } = await mount(cities([]));
+    const form = container.querySelector("form")!;
+    const input = container.querySelector<HTMLInputElement>(
+      '[aria-label="Cities"]',
+    )!;
+    expect(input.required).toBe(true);
+    expect(new FormData(form).getAll("city")).toEqual([]);
+
+    await rerender(cities(["Oslo", "Berlin"]));
+    expect(input.required).toBe(false);
+    expect(new FormData(form).getAll("city")).toEqual(["Oslo", "Berlin"]);
     await unmount();
   });
 });

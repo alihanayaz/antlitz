@@ -2,11 +2,52 @@
 
 import * as React from "react";
 import { Combobox as BaseCombobox } from "@base-ui/react/combobox";
-import type { VariantProps } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib";
 import { Icon } from "./icon";
 import { chevronVariants, selectVariants } from "./select-variants";
 import { fieldBox, fieldVariants } from "./variants";
+
+const chipBoxVariants = cva("relative flex-wrap", {
+  variants: {
+    size: {
+      sm: "gap-0.75 p-0.75 pe-7",
+      md: "gap-1 p-1 pe-8",
+      lg: "gap-1.5 p-1.5 pe-9",
+    },
+  },
+  defaultVariants: { size: "md" },
+});
+
+const chipInputVariants = cva("w-24 flex-1 p-0", {
+  variants: {
+    size: {
+      sm: "h-5.5 ps-1.75",
+      md: "h-7 ps-2",
+      lg: "h-8 ps-2",
+    },
+  },
+  defaultVariants: { size: "md" },
+});
+
+const chipVariants = cva(
+  "flex max-w-full min-w-0 cursor-default items-center rounded-[inherit] text-sm select-none",
+  {
+    variants: {
+      variant: {
+        soft: "bg-background",
+        outline: "bg-muted",
+        plain: "bg-muted",
+      },
+      size: {
+        sm: "h-5.5 px-1.75",
+        md: "h-7 px-2",
+        lg: "h-8 px-2",
+      },
+    },
+    defaultVariants: { variant: "outline", size: "md" },
+  },
+);
 
 export type ComboboxItem = {
   value: string;
@@ -14,51 +55,69 @@ export type ComboboxItem = {
   disabled?: boolean;
 };
 
-export type ComboboxProps = Omit<
+export type ComboboxProps<Multiple extends boolean = false> = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
   "defaultValue" | "list" | "onChange" | "size" | "type" | "value"
 > &
   VariantProps<typeof fieldVariants> &
   VariantProps<typeof selectVariants> & {
     items: readonly (string | ComboboxItem)[];
-    value?: string | null;
-    defaultValue?: string | null;
+    multiple?: Multiple;
+    value?: Multiple extends true ? readonly string[] : string | null;
+    defaultValue?: Multiple extends true ? readonly string[] : string | null;
     emptyLabel?: string;
-    onValueChange?: (value: string | null) => void;
+    removeLabel?: string;
+    onValueChange?: (
+      value: Multiple extends true ? string[] : string | null,
+    ) => void;
     ref?: React.Ref<HTMLInputElement>;
   };
 
-export function Combobox({
+type Value = string | readonly string[] | null | undefined;
+
+type InputKeyboardEvent = React.KeyboardEvent<HTMLInputElement> & {
+  preventBaseUIHandler: () => void;
+};
+
+const NO_CHIPS: readonly string[] = [];
+
+export function Combobox<Multiple extends boolean = false>({
   items,
+  multiple,
   value,
-  defaultValue = null,
+  defaultValue,
   emptyLabel = "No results",
+  removeLabel = "Remove",
   variant,
   size,
   radius,
   name,
   form,
   autoComplete,
+  placeholder,
   disabled,
   readOnly,
+  required,
   ref,
   className,
   onValueChange,
   onKeyDown,
   ...props
-}: ComboboxProps) {
-  const wrapperRef = React.useRef<HTMLSpanElement>(null);
+}: ComboboxProps<Multiple>) {
+  const wrapperRef = React.useRef<HTMLDivElement & HTMLSpanElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const [ownValue = defaultValue, setOwnValue] = React.useState<
-    string | null
-  >();
+  const [ownValue = defaultValue, setOwnValue] = React.useState<Value>();
+  const currentValue: Value = value === undefined ? ownValue : value;
+  const chips = Array.isArray(currentValue) ? currentValue : NO_CHIPS;
+  const Box = multiple ? BaseCombobox.Chips : "span";
+  const choices = React.useMemo(() => items.map(toItem), [items]);
   const collection = React.useMemo(
     () =>
-      BaseCombobox.createItems(items.map(toItem), {
+      BaseCombobox.createItems(choices, {
         getValue: (item) => item.value,
         getLabel: (item) => item.label,
       }),
-    [items],
+    [choices],
   );
 
   const { contains } = BaseCombobox.useFilter();
@@ -80,24 +139,28 @@ export function Combobox({
     return () => owner?.removeEventListener("reset", handleReset);
   }, []);
 
-  const handleValueChange = (next: string | null) => {
+  const handleValueChange = (next: string | string[] | null) => {
     setOwnValue(next);
-    onValueChange?.(next);
+    (onValueChange as ((value: Value) => void) | undefined)?.(next);
     setTimeout(() =>
       inputRef.current?.dispatchEvent(new Event("change", { bubbles: true })),
     );
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (event: InputKeyboardEvent) => {
     onKeyDown?.(event);
     const isOpen = event.currentTarget.ariaExpanded === "true";
     if (event.key === "Enter" && isOpen) event.preventDefault();
+    if (event.key === "Escape" && !isOpen && multiple) {
+      event.preventBaseUIHandler();
+    }
   };
 
   return (
     <BaseCombobox.Root
       items={collection}
-      value={value === undefined ? ownValue : value}
+      multiple={Boolean(multiple)}
+      value={currentValue ?? (multiple ? NO_CHIPS : null)}
       name={name}
       form={form}
       autoComplete={autoComplete}
@@ -107,20 +170,56 @@ export function Combobox({
       autoHighlight
       onValueChange={handleValueChange}
     >
-      <span
+      <Box
         ref={wrapperRef}
-        className={cn(fieldVariants({ variant, radius }), fieldBox, className)}
+        className={cn(
+          fieldVariants({ variant, radius }),
+          fieldBox,
+          multiple && chipBoxVariants({ size }),
+          className,
+        )}
       >
+        {chips.map((chip) => {
+          const label =
+            choices.find((choice) => choice.value === chip)?.label ?? chip;
+          return (
+            <BaseCombobox.Chip
+              key={chip}
+              className={chipVariants({ variant, size })}
+            >
+              <span className="truncate">{label}</span>
+              {!readOnly && (
+                <BaseCombobox.ChipRemove
+                  aria-label={`${removeLabel} ${label}`}
+                  className="-me-1.75 flex h-full w-6 shrink-0 items-center justify-center text-foreground-subtle transition-colors hover:text-foreground"
+                >
+                  <Icon size={14}>
+                    <path d="M18 6 6 18M6 6l12 12" />
+                  </Icon>
+                </BaseCombobox.ChipRemove>
+              )}
+            </BaseCombobox.Chip>
+          );
+        })}
         <BaseCombobox.Input
           ref={inputRef}
+          required={required && chips.length === 0}
+          aria-required={required || undefined}
+          placeholder={chips.length === 0 ? placeholder : undefined}
           className={cn(
             selectVariants({ size }),
             "placeholder:text-foreground-subtle",
+            multiple && chipInputVariants({ size }),
           )}
           onKeyDown={handleKeyDown}
           {...props}
         />
-        <Icon className={chevronVariants({ size })}>
+        <Icon
+          className={cn(
+            chevronVariants({ size }),
+            multiple && "absolute inset-y-0 end-0 my-auto",
+          )}
+        >
           <path d="m6 9 6 6 6-6" />
         </Icon>
         <BaseCombobox.Portal container={wrapperRef}>
@@ -158,7 +257,7 @@ export function Combobox({
             </BaseCombobox.Popup>
           </BaseCombobox.Positioner>
         </BaseCombobox.Portal>
-      </span>
+      </Box>
     </BaseCombobox.Root>
   );
 }

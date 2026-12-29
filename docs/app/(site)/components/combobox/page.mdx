@@ -52,11 +52,23 @@ an Input, a Select or a Button of the same size.
 emptied. `emptyLabel` is the text for a search without a match, "No results" by
 default. Translate it for a page in another language.
 
+## Multiple
+
+<Preview file="combobox" name="Multiple" layout="col" />
+
+With `multiple`, the reader picks as many items as they like, and the value is
+an array. The list stays open for the next one, and closes after a search.
+
+Backspace in the empty field removes the last item, and the arrow keys move
+through all of them. `removeLabel` names the button that removes one, "Remove" by
+default.
+
 ## Forms
 
 <Preview file="combobox" name="Form" layout="col" />
 
-With a `name`, the form sends the `value` of the item and not its label.
+With a `name`, the form sends the `value` of the item and not its label. With
+`multiple`, it sends one for each item, and `formData.getAll()` reads them.
 `required`, the message of a [Field](/components/field) and a reset work as they
 do for a Select. For React Hook Form, see
 [Field](/components/field#react-hook-form).
@@ -70,7 +82,7 @@ edge. Escape closes the list first.
 
 ## Script size
 
-The behaviour comes from [Base UI](https://base-ui.com), which adds about 50 kB
+The behaviour comes from [Base UI](https://base-ui.com), which adds about 55 kB
 of script, more than all the other components together. An app without a Combobox
 doesn't load it. In an app with one, Next.js may send it to other pages too, if
 they have a component with script of its own.
