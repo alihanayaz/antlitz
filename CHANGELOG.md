@@ -2,6 +2,21 @@
 
 What changed in every release. A minor release may change the API, and its section then starts with the breaking changes. Changes of look follow under a heading of their own. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.28.0 (2026-12-30)
+
+### New
+
+- Combobox: `multiple` lets the reader [pick several items](https://antlitz.vercel.app/components/combobox#multiple), such as cities or tags. Each one has a button that removes it, and Backspace removes the last. The value is an array, and a form sends every item.
+- The Theme page has a [theme to try](https://antlitz.vercel.app/styles/theme#try-it): pick a hue and the corners, and copy the result.
+- The docs show how to [ask for a date in a form](https://antlitz.vercel.app/components/calendar#in-a-form), how to give a [Dialog an address of its own](https://antlitz.vercel.app/components/dialog#with-an-address-of-its-own) in React Router, and [how much script](https://antlitz.vercel.app/#size) the components add. Every component page links to its source.
+
+### Fixes
+
+- A SegmentedControl, a ButtonGroup or a Calendar in a Field takes its name from the `label`. Before, a screen reader didn't connect the two.
+- A solid Button in a Nav or a Pagination keeps its colours. Before, its text turned as dark as the button under the pointer or on the current page. Your own classes on a link there win too.
+- The `onChange` of a form hears a choice in a Combobox, as it does for a Select, so a filter can send itself. Before, it only heard the typing.
+- An Input for a time is as tall as the others. Before, it was a little taller in Chrome.
+
 ## 0.27.0 (2026-12-29)
 
 ### Breaking changes
