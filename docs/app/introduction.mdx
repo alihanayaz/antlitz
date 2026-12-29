@@ -79,6 +79,23 @@ Before you use a component of antlitz, read its page.
 https://antlitz.vercel.app/llms.txt lists them all.
 ```
 
+## Size
+
+A component that you don't import adds no script to your app.
+
+| What you import                 | Compressed script, without React |
+| ------------------------------- | -------------------------------- |
+| Button                          | 12 kB                            |
+| Button, Input, Field and Dialog | 16 kB                            |
+| Everything but Combobox         | 29 kB                            |
+| Everything                      | 85 kB                            |
+
+The stylesheet has the classes of every component, used or not. With Tailwind's
+own base styles, it is 12 kB compressed.
+
+[Combobox](/components/combobox#script-size) is the largest by far, because its
+behaviour comes from Base UI.
+
 ## Versions
 
 Before you update, read the [changelog](/changelog). The number of the version
