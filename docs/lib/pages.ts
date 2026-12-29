@@ -1,4 +1,5 @@
 export const siteUrl = "https://antlitz.vercel.app";
+export const repositoryUrl = "https://github.com/alihanayaz/antlitz";
 
 const components = [
   "Accordion",

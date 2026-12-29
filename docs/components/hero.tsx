@@ -3,13 +3,14 @@ import { Link } from "antlitz/next";
 import { Eyes } from "@/components/eyes";
 import { Frame } from "@/components/frame";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { repositoryUrl } from "@/lib/pages";
 
 const links = [
   { name: "Install", href: "#installation" },
   { name: "Components", href: "/components/accordion" },
   { name: "Theme", href: "/styles/theme" },
   { name: "Typeset", href: "/styles/typeset" },
-  { name: "GitHub", href: "https://github.com/alihanayaz/antlitz" },
+  { name: "GitHub", href: repositoryUrl },
 ];
 
 const command = "pnpm dlx antlitz init";
