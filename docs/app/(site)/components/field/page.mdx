@@ -12,9 +12,13 @@ import { Field } from "antlitz";
 
 <PropsTable component="Field" />
 
-Field takes one control as its child and adds the `id`, `aria-describedby` and
-`aria-invalid` that connect the parts. For an `id` that never changes, set one
-on the control.
+Field takes one control as its child and adds the `id` and the `aria-` props that
+connect the parts. For an `id` that never changes, set one on the control.
+
+A [SegmentedControl](/components/segmented-control), a
+[ButtonGroup](/components/button-group) or a [Calendar](/components/calendar)
+takes its name from the `label` too. For radios or several checkboxes, use a
+[Fieldset](/components/fieldset).
 
 ## Usage
 

@@ -161,6 +161,7 @@ export function Calendar({
   return (
     <div
       ref={ref}
+      role="group"
       className={cn(
         "w-fit text-sm text-foreground",
         !today && !selected && "invisible",

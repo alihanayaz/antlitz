@@ -105,6 +105,26 @@ describe("Field", () => {
     );
   });
 
+  it("names a group by its label, and leaves a name of its own", () => {
+    const container = render(
+      <>
+        <Field label="Corners">
+          <SegmentedControl id="corners" />
+        </Field>
+        <Field label="Email">
+          <Input aria-label="Work email" />
+        </Field>
+      </>,
+    );
+
+    const labelId = container.querySelector("label")!.id;
+    const group = container.querySelector("#corners")!;
+    expect(group.getAttribute("aria-labelledby")).toBe(labelId);
+    expect(
+      container.querySelector("input")!.hasAttribute("aria-labelledby"),
+    ).toBe(false);
+  });
+
   it("marks the label required when the control is", () => {
     const label = render(
       <Field label="Email">

@@ -10,6 +10,8 @@ import { Label } from "./label";
 type ControlProps = {
   id?: string;
   required?: boolean;
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
   "aria-describedby"?: string;
   "aria-invalid"?: React.AriaAttributes["aria-invalid"];
   "aria-required"?: React.AriaAttributes["aria-required"];
@@ -43,6 +45,9 @@ export function Field({
   const generatedId = React.useId();
   const control = React.Children.only(children);
   const id = control.props.id ?? generatedId;
+  const labelId = `${id}-label`;
+  const ownName =
+    control.props["aria-label"] ?? control.props["aria-labelledby"];
   const isHorizontal = orientation === "horizontal";
   const messageClassName = isHorizontal ? "col-start-2" : undefined;
   const isRequired =
@@ -50,6 +55,8 @@ export function Field({
 
   const controlElement = React.cloneElement(control, {
     id,
+    "aria-labelledby":
+      label && !ownName ? labelId : control.props["aria-labelledby"],
     "aria-describedby": fieldDescribedBy(
       id,
       description,
@@ -72,7 +79,7 @@ export function Field({
     >
       {isHorizontal && controlElement}
       {label && (
-        <Label htmlFor={id} required={isRequired}>
+        <Label id={labelId} htmlFor={id} required={isRequired}>
           {label}
         </Label>
       )}

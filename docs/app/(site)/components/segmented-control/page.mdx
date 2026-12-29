@@ -15,7 +15,8 @@ import { SegmentedControl, SegmentedControlItem } from "antlitz";
 
 <PropsTable component="SegmentedControlItem" />
 
-Name the group with `aria-label` or `aria-labelledby`. Give all of its items the
+Name the group with the `label` of a [Field](/components/field), or with
+`aria-label` when no text should be visible. Give all of its items the
 same `name` and each its own `value`, and the first choice `defaultChecked`. To
 control the choice, use `checked` and `onChange`.
 
