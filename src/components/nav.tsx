@@ -20,9 +20,9 @@ export function Nav({
       ref={ref}
       className={cn(
         "text-sm text-foreground-muted",
-        "[&_li>a]:flex [&_li>a]:items-center [&_li>a]:gap-2 [&_li>a]:py-0.75 [&_li>a]:transition-colors",
-        "[&_li>a:hover]:text-foreground",
-        "[&_[aria-current]]:font-medium [&_[aria-current]]:text-foreground",
+        "[:where(&_li>a)]:flex [:where(&_li>a)]:items-center [:where(&_li>a)]:gap-2 [:where(&_li>a)]:py-0.75 [:where(&_li>a)]:transition-colors",
+        "[:where(&_li>a:hover)]:text-foreground",
+        "[:where(&_[aria-current])]:font-medium [:where(&_[aria-current])]:text-foreground",
         "[&_[aria-current]]:forced-color-adjust-none forced-colors:[&_[aria-current]]:bg-[Highlight]! forced-colors:[&_[aria-current]]:text-[HighlightText]!",
         className,
       )}

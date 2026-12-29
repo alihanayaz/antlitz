@@ -522,6 +522,27 @@ test("a nav lines its links up with a button among them", async ({ page }) => {
   for (const middle of middles) near(middle, middles[0]);
 });
 
+for (const component of ["nav", "pagination"]) {
+  test(`a solid button in a ${component} keeps its colours`, async ({
+    page,
+  }) => {
+    await page.goto(`/components/${component}`);
+    await withoutScripts(page);
+    const link = page.locator("main .not-typeset nav [aria-current]").first();
+    const body = await page.evaluate(() => {
+      const { color, backgroundColor } = getComputedStyle(document.body);
+      return { color, backgroundColor };
+    });
+
+    await link.evaluate((element) => {
+      element.setAttribute("class", "bg-primary text-primary-foreground");
+    });
+    await link.hover();
+    await expect(link).toHaveCSS("color", body.backgroundColor);
+    await expect(link).toHaveCSS("background-color", body.color);
+  });
+}
+
 test("a radio's dot stays in the middle in a row that stretches it", async ({
   page,
 }) => {

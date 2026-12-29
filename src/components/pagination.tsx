@@ -21,9 +21,9 @@ export function Pagination({
       aria-label={label}
       className={cn(
         "text-sm text-foreground-muted",
-        "[&_li>*]:inline-flex [&_li>*]:min-w-9 [&_li>*]:items-center [&_li>*]:justify-center [&_li>*]:rounded-(--radius) [&_li>*]:border [&_li>*]:border-transparent [&_li>*]:px-2 [&_li>*]:py-1.5 [&_li>*]:transition-colors",
-        "[&_li>a:hover]:bg-muted [&_li>button:hover]:bg-muted",
-        "[&_[aria-current]]:border-border [&_[aria-current]]:font-medium [&_[aria-current]]:text-foreground",
+        "[:where(&_li>*)]:inline-flex [:where(&_li>*)]:min-w-9 [:where(&_li>*)]:items-center [:where(&_li>*)]:justify-center [:where(&_li>*)]:rounded-(--radius) [:where(&_li>*)]:border [:where(&_li>*)]:px-2 [:where(&_li>*)]:py-1.5 [:where(&_li>*)]:transition-colors [:where(&_li>:not([aria-current]))]:border-transparent",
+        "[:where(&_li>a:hover)]:bg-muted [:where(&_li>button:hover)]:bg-muted",
+        "[:where(&_[aria-current])]:border-border [:where(&_[aria-current])]:font-medium [:where(&_[aria-current])]:text-foreground",
         "[&_[aria-current]]:forced-color-adjust-none forced-colors:[&_[aria-current]]:bg-[Highlight]! forced-colors:[&_[aria-current]]:text-[HighlightText]!",
         "[&_[aria-disabled=true]]:pointer-events-none [&_[aria-disabled=true]]:opacity-50",
         className,
