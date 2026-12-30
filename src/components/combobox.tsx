@@ -106,6 +106,7 @@ export function Combobox<Multiple extends boolean = false>({
 }: ComboboxProps<Multiple>) {
   const wrapperRef = React.useRef<HTMLDivElement & HTMLSpanElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const changeRef = React.useRef<HTMLSelectElement>(null);
   const [ownValue = defaultValue, setOwnValue] = React.useState<Value>();
   const currentValue: Value = value === undefined ? ownValue : value;
   const chips = Array.isArray(currentValue) ? currentValue : NO_CHIPS;
@@ -143,7 +144,7 @@ export function Combobox<Multiple extends boolean = false>({
     setOwnValue(next);
     (onValueChange as ((value: Value) => void) | undefined)?.(next);
     setTimeout(() =>
-      inputRef.current?.dispatchEvent(new Event("change", { bubbles: true })),
+      changeRef.current?.dispatchEvent(new Event("change", { bubbles: true })),
     );
   };
 
@@ -211,9 +212,11 @@ export function Combobox<Multiple extends boolean = false>({
             "placeholder:text-foreground-subtle",
             multiple && chipInputVariants({ size }),
           )}
+          onChange={(event) => event.stopPropagation()}
           onKeyDown={handleKeyDown}
           {...props}
         />
+        <select ref={changeRef} hidden />
         <Icon
           className={cn(
             chevronVariants({ size }),

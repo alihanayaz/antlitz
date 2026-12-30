@@ -50,6 +50,46 @@ describe("Combobox", () => {
     expect(new FormData(form).getAll("city")).toEqual(["Oslo", "Berlin"]);
     await unmount();
   });
+
+  it("tells the form about a choice, and not about the typing", async () => {
+    const changes: unknown[] = [];
+    const { container, unmount } = await mount(
+      <form
+        onChange={({ currentTarget }) =>
+          changes.push(new FormData(currentTarget).getAll("city"))
+        }
+      >
+        <Combobox
+          name="city"
+          items={["Berlin", "Oslo", "Rome"]}
+          multiple
+          defaultValue={["Berlin", "Oslo"]}
+          aria-label="Cities"
+        />
+      </form>,
+    );
+    const input = container.querySelector<HTMLInputElement>(
+      '[aria-label="Cities"]',
+    )!;
+
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(
+        HTMLInputElement.prototype,
+        "value",
+      )!.set!.call(input, "ro");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    expect(changes).toEqual([]);
+
+    await act(async () => {
+      container
+        .querySelector<HTMLElement>('[aria-label="Remove Oslo"]')!
+        .click();
+      await new Promise((resolve) => setTimeout(resolve));
+    });
+    expect(changes).toEqual([["Berlin"]]);
+    await unmount();
+  });
 });
 
 describe("Field", () => {
