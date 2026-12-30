@@ -150,6 +150,34 @@ export default async function PhotoInDialog({
 
 The route opens the dialog and removes it, and closing the dialog goes back.
 
+In React Router, make the dialog a child route. The page under it renders an
+`Outlet`, which shows the dialog, also after a reload.
+
+```tsx
+// app/routes/photo.tsx
+import { useNavigate } from "react-router";
+import { Dialog } from "antlitz";
+import type { Route } from "./+types/photo";
+
+export default function Photo({ params }: Route.ComponentProps) {
+  const navigate = useNavigate();
+  const close = () => navigate("..", { preventScrollReset: true });
+
+  return (
+    <Dialog
+      open
+      onOpenChange={(open) => !open && close()}
+      title={`Photo ${params.id}`}
+    >
+      …
+    </Dialog>
+  );
+}
+```
+
+Put `preventScrollReset` on the link to the dialog too, or the page jumps to its
+top.
+
 ## Related
 
 A [Popover](/components/popover) floats beside its button and leaves the page
