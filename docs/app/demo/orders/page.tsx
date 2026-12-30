@@ -45,7 +45,7 @@ export default function Orders() {
   const [sortKey, setSortKey] = useState<Column>("id");
   const [isAscending, setIsAscending] = useState(false);
 
-  const sorted = orders.toSorted((a, b) => {
+  const sorted = [...orders].sort((a, b) => {
     const [x, y] = isAscending ? [a, b] : [b, a];
     return sortKey === "id" || sortKey === "total"
       ? x[sortKey] - y[sortKey]
