@@ -70,6 +70,7 @@ export type DialogProps = Omit<
     description?: React.ReactNode;
     actions?: React.ReactNode;
     open?: boolean;
+    closedby?: "any" | "closerequest" | "none";
     onOpenChange?: (open: boolean) => void;
     ref?: React.Ref<HTMLDialogElement>;
   };
