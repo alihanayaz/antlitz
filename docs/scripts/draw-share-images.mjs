@@ -18,7 +18,7 @@ const pages = readdirSync(appDir, { recursive: true, encoding: "utf8" }).filter(
 
 for (const page of pages) {
   const source = readFileSync(join(appDir, page), "utf8");
-  const [, title] = source.match(/title: "(.+?)"/);
+  const [, title] = source.match(/pageMetadata\("(.+?)"\)/);
   const image = join(appDir, dirname(page), "opengraph-image");
 
   writeFileSync(`${image}.png`, await draw(title, letters[title]));

@@ -108,6 +108,27 @@ test("the eyes stay still under reduced motion", async ({ page }) => {
   near((await rect(eyes)).left, left);
 });
 
+test("every page in the sitemap has an address and a description of its own", async ({
+  request,
+}) => {
+  const read = async (path: string) => (await request.get(path)).text();
+  const addresses = Array.from(
+    (await read("/sitemap.xml")).matchAll(/<loc>(.+?)\/?<\/loc>/g),
+    ([, address]) => address,
+  );
+  const descriptions = new Set<string | undefined>();
+
+  for (const address of addresses) {
+    const html = await read(new URL(address).pathname);
+    expect(html).toContain(`<link rel="canonical" href="${address}"/>`);
+    descriptions.add(
+      html.match(/<meta name="description" content="(.+?)"/)?.[1],
+    );
+  }
+  expect(addresses.length).toBeGreaterThan(30);
+  expect(descriptions.size).toBe(addresses.length);
+});
+
 test("the brand page offers every logo file", async ({ page, request }) => {
   await page.goto("/brand");
   const files = await page

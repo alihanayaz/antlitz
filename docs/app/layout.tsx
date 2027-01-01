@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: { default: "antlitz", template: "%s · antlitz" },
   description:
     "A minimal neo-grotesque design system with atomic components and design tokens. Built for React and Tailwind CSS.",
+  alternates: { canonical: "./" },
   openGraph: { type: "website", siteName: "antlitz" },
 };
 
