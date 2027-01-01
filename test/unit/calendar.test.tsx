@@ -32,6 +32,27 @@ describe("Calendar", () => {
     await unmount();
   });
 
+  it("opens without a date when its value isn't one", async () => {
+    const values = [
+      <Calendar key="empty" value="" />,
+      <Calendar key="typed" value="20275-12-01" min="20275-12-01" />,
+      <Calendar key="range" range value={{ start: "2027-01-14", end: "" }} />,
+    ];
+    for (const calendar of values) {
+      const { container, unmount } = await mount(calendar);
+      expect(container.querySelectorAll("td button")).toHaveLength(42);
+      expect(container.querySelector("[aria-selected]")).toBeNull();
+      await unmount();
+    }
+  });
+
+  it("counts on after the year 9999", () => {
+    const days = render(<Calendar value="9999-12-31" />).querySelectorAll("td");
+    const last = Array.from(days, (day) => day.textContent).slice(-9);
+
+    expect(last).toEqual(["31", "1", "2", "3", "4", "5", "6", "7", "8"]);
+  });
+
   it("starts the week on the day of its locale", () => {
     const first = (locale: string) =>
       render(<Calendar value="2027-01-14" locale={locale} />).querySelector(

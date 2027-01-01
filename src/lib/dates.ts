@@ -3,7 +3,13 @@ export function toDate(date: string) {
 }
 
 function toText(date: Date) {
-  return date.toISOString().slice(0, 10);
+  return date.toISOString().split("T")[0]!;
+}
+
+export function readDate(text?: string | null) {
+  const date = toDate(text ?? "");
+  const isDate = !Number.isNaN(date.getTime()) && toText(date) === text;
+  return isDate ? text : undefined;
 }
 
 export function addDays(date: string, days: number) {

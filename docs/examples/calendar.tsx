@@ -64,7 +64,7 @@ export function DatePicker() {
         aria-label="Delivery date"
       >
         <Calendar
-          value={date || null}
+          value={date}
           onValueChange={(next) => {
             setDate(next);
             popover.current?.hidePopover();
@@ -122,7 +122,7 @@ export function DateField() {
         aria-label="Pickup date"
       >
         <Calendar
-          value={date || null}
+          value={date}
           disabled={isWeekend}
           onValueChange={(next) => {
             setDate(next);

@@ -9,6 +9,7 @@ import {
   cn,
   getToday,
   isWithin,
+  readDate,
   toDate,
 } from "@/lib";
 import { Button } from "./button";
@@ -66,8 +67,8 @@ export function Calendar({
   locale = "en",
   previousLabel = "Previous month",
   nextLabel = "Next month",
-  min,
-  max,
+  min: minValue,
+  max: maxValue,
   disabled = false,
   ref,
   className,
@@ -88,9 +89,9 @@ export function Calendar({
   const [picking, setPicking] = React.useState<CalendarRange | null>(null);
   const [active, setActive] = React.useState<string | null>(null);
 
-  const current = value === undefined ? ownValue : value;
-  const selected =
-    typeof current === "string" ? { start: current, end: current } : current;
+  const min = readDate(minValue);
+  const max = readDate(maxValue);
+  const selected = readRange(value === undefined ? ownValue : value);
   const { start, end } = (picking ? inOrder(picking) : selected) ?? {};
 
   const selection = `${selected?.start}/${selected?.end}`;
@@ -103,7 +104,7 @@ export function Calendar({
 
   const shown =
     active ?? selected?.start ?? clamp(today ?? UNKNOWN_DAY, min, max);
-  const firstOfMonth = `${shown.slice(0, 7)}-01`;
+  const firstOfMonth = `${shown.slice(0, -2)}01`;
   const columnOf = (date: string) =>
     (toDate(date).getUTCDay() - firstDay + 7) % 7;
   const firstShown = addDays(firstOfMonth, -columnOf(firstOfMonth));
@@ -219,7 +220,7 @@ export function Calendar({
             <tr key={week[0]}>
               {week.map((date) => {
                 const isSelected = !!start && isWithin(date, start, end);
-                const isOtherMonth = !date.startsWith(shown.slice(0, 7));
+                const isOtherMonth = !date.startsWith(shown.slice(0, -2));
                 return (
                   <td
                     key={date}
@@ -247,7 +248,7 @@ export function Calendar({
                         picking && setPicking({ ...picking, end: date })
                       }
                     >
-                      {Number(date.slice(8))}
+                      {Number(date.slice(-2))}
                     </button>
                   </td>
                 );
@@ -305,6 +306,12 @@ function readLocale(name: string) {
     shortWeekdayOf: textOf({ weekday: "short" }),
     fullDateOf: textOf({ dateStyle: "full" }),
   };
+}
+
+function readRange(value: string | CalendarRange | null) {
+  const range =
+    typeof value === "string" ? { start: value, end: value } : value;
+  return readDate(range?.start) && readDate(range?.end) ? range : null;
 }
 
 function inOrder({ start, end }: CalendarRange) {
