@@ -5,7 +5,7 @@ import { radius } from "./variants";
 
 const popoverVariants = cva(
   [
-    "border border-transparent text-sm text-foreground",
+    "max-h-[calc(100dvh-0.5rem)] border border-transparent text-sm text-foreground",
     "not-supports-[position-area:bottom]:m-auto",
     "opacity-0 not-open:hidden open:opacity-100",
     "motion-safe:transition-[opacity,display,overlay] motion-safe:transition-discrete motion-safe:starting:open:opacity-0",

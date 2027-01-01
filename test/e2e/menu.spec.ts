@@ -80,6 +80,16 @@ test("opens on its last item with ArrowUp", async ({ page }) => {
   await expect(item("Delete")).toBeFocused();
 });
 
+test("scrolls when it is taller than the screen", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 90 });
+  const { trigger, menu } = options(page);
+
+  await openWithKeyboard(page, trigger, menu, "ArrowUp");
+  const { top, bottom } = await rect(menu);
+  expect(bottom - top).toBeLessThan(90);
+  await expect(menu.getByRole("menuitem").last()).toBeInViewport({ ratio: 1 });
+});
+
 test("closes on Escape and returns focus to the trigger", async ({ page }) => {
   const { trigger, menu } = options(page);
   await openWithKeyboard(page, trigger, menu);
