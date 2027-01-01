@@ -17,7 +17,7 @@ export function CheckboxElement({
 
   React.useLayoutEffect(() => {
     inputRef.current!.indeterminate = indeterminate;
-  }, [indeterminate]);
+  });
 
   return <input ref={inputRef} type="checkbox" {...props} />;
 }

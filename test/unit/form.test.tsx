@@ -21,6 +21,26 @@ describe("Checkbox", () => {
     expect(container.querySelector("input")?.indeterminate).toBe(true);
     await unmount();
   });
+
+  it("keeps its dash when a click leaves the choice partial", async () => {
+    function All() {
+      const [count, setCount] = useState(1);
+      return (
+        <Checkbox
+          indeterminate={count > 0}
+          checked={false}
+          onChange={() => setCount(count + 1)}
+          aria-label="All"
+        />
+      );
+    }
+    const { container, unmount } = await mount(<All />);
+    const box = container.querySelector("input")!;
+
+    await act(async () => box.click());
+    expect(box.indeterminate).toBe(true);
+    await unmount();
+  });
 });
 
 describe("Combobox", () => {
