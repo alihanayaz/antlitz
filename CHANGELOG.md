@@ -2,6 +2,15 @@
 
 What changed in every release. A minor release may change the API, and its section then starts with the breaking changes. Changes of look follow under a heading of their own. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.28.1 (2027-01-01)
+
+### Fixes
+
+- A Calendar no longer breaks the page when its value is an empty string or isn't a date, as while someone types a year with five digits.
+- A Menu or Popover taller than the screen scrolls. Before, a part of it was out of reach.
+- A Checkbox keeps its dash when a click leaves it `indeterminate`.
+- `DialogProps` has `closedby`. Before, it was a type error with older versions of `@types/react`.
+
 ## 0.28.0 (2026-12-30)
 
 ### New
