@@ -3,9 +3,6 @@
 A minimal neo-grotesque design system with atomic components and design tokens.
 Built for React and Tailwind CSS.
 
-**Not 1.0 yet.** A minor release may still change the API.
-[Versions](https://antlitz.alihanayaz.com/#versions) says what to expect.
-
 ## Why antlitz
 
 - **A look of its own.** Square corners, black and white, and type instead of
@@ -52,7 +49,8 @@ React Router, TanStack Start and Astro.
 
 [antlitz.alihanayaz.com](https://antlitz.alihanayaz.com) has a page for every
 component, with live examples and its full API. The
-[changelog](https://antlitz.alihanayaz.com/changelog) lists what changed in every release.
+[changelog](https://antlitz.alihanayaz.com/changelog) lists what changed in every release, and
+[Versions](https://antlitz.alihanayaz.com/#versions) says what its number means.
 
 For coding agents, [llms.txt](https://antlitz.alihanayaz.com/llms.txt) lists the same
 pages as Markdown. The antlitz skill makes an agent read them before it uses a

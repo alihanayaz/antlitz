@@ -21,7 +21,7 @@ export async function GET() {
     [
       `# ${antlitz.name}\n`,
       `> ${antlitz.description}\n`,
-      `These pages describe version ${antlitz.version} for React 19 and Tailwind CSS 4. Minor versions may change the API. Each page has the props of a component and the code of its examples.\n`,
+      `These pages describe version ${antlitz.version} for React 19 and Tailwind CSS 4. Each page has the props of a component and the code of its examples.\n`,
       ...lists,
     ].join("\n"),
   );

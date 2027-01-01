@@ -9,7 +9,7 @@ antlitz is a package. Import its components and never copy or edit their source.
 
 ## Read the page first
 
-Don't write a component from memory. The names and props differ from shadcn/ui, and a minor version may change them.
+Don't write a component from memory. The names and props differ from shadcn/ui.
 
 1. Open https://antlitz.alihanayaz.com/llms.txt. It lists every page with a line about it.
 2. Read the page of each component that you use, such as https://antlitz.alihanayaz.com/components/dialog.md. It has all the props and the code of the examples.
