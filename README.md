@@ -30,19 +30,8 @@ pnpm dlx antlitz init
 
 `init` installs the package and adds Tailwind CSS v4 and the theme to a project
 with Next.js or Vite, such as React Router or TanStack Start. In an Astro project,
-run `astro add react tailwind` first.
-
-To do it by hand, clear the stylesheet of a new project, then add the package and
-the two imports.
-
-```sh
-pnpm add antlitz
-```
-
-```css
-@import "tailwindcss";
-@import "antlitz/theme.css";
-```
+run `astro add react tailwind` first. To do it by hand, see
+[Installation](https://antlitz.alihanayaz.com/#installation).
 
 ## Usage
 
@@ -59,32 +48,19 @@ renders `Link` and `Image` through `next/link` and `next/image`.
 [Frameworks](https://antlitz.alihanayaz.com/frameworks) shows the links of
 React Router, TanStack Start and Astro.
 
-For long texts from markdown or a CMS, import the Typeset stylesheet and put the
-content in an element with the `typeset` class.
-
-```css
-@import "antlitz/typeset.css";
-```
-
 ## Documentation
 
 [antlitz.alihanayaz.com](https://antlitz.alihanayaz.com) has a page for every
-component, with live examples and its full API. The source is in
-[`docs/`](./docs). The [changelog](https://antlitz.alihanayaz.com/changelog)
-lists what changed in every release.
+component, with live examples and its full API. The
+[changelog](https://antlitz.alihanayaz.com/changelog) lists what changed in every release.
 
-[llms.txt](https://antlitz.alihanayaz.com/llms.txt) lists the same pages as
-Markdown for coding agents. The antlitz skill makes an agent read them before it
-uses a component.
+For coding agents, [llms.txt](https://antlitz.alihanayaz.com/llms.txt) lists the same
+pages as Markdown. The antlitz skill makes an agent read them before it uses a
+component.
 
 ```sh
 pnpm dlx skills add alihanayaz/antlitz
 ```
-
-## Unpublished versions
-
-`0.0.0`–`0.9.0` were unpublished from npm and cannot be restored. Upgrade to
-`0.10.0` or later.
 
 ## License
 
