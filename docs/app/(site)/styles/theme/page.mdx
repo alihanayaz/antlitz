@@ -7,11 +7,6 @@ export const generateMetadata = () => pageMetadata("Theme");
 Every colour and corner comes from a named token, so you restyle the system by
 changing the tokens and not by overriding components.
 
-```css
-@import "tailwindcss";
-@import "antlitz/theme.css";
-```
-
 ## Try it
 
 Pick a hue and the corners, then copy the result into your stylesheet. The hue
@@ -53,6 +48,20 @@ Any other CSS colour works too, such as the hex value of your brand.
 
 Give `--primary` a contrast of about 6.5:1 with `--primary-foreground`. The
 quieter text on a solid `Card` is a mix of the two, and stays readable then.
+
+## Dark mode
+
+The dark values apply inside a `.dark` class. [Dark mode](/styles/dark-mode)
+shows how to follow the reader's system and how to add a button.
+
+To change a token there too, set it again inside `.dark`.
+
+```css
+.dark {
+  --primary: oklch(70% 0.15 265);
+  --primary-hover: oklch(78% 0.12 265);
+}
+```
 
 ## Adding a colour
 
@@ -101,36 +110,6 @@ A `radius` prop sets one component apart: `radius="none"` keeps it square and
 `radius="full"` makes it a pill. Radio and Switch are round in every theme, and
 a Checkbox never rounds far enough to look like a Radio.
 
-## Dark mode
-
-The dark values apply inside a `.dark` class. [Dark mode](/styles/dark-mode)
-shows how to follow the reader's system and how to add a button.
-
-To change a token there too, set it again inside `.dark`.
-
-```css
-.dark {
-  --primary: oklch(70% 0.15 265);
-  --primary-hover: oklch(78% 0.12 265);
-}
-```
-
-## More contrast
-
-When the reader asks for more contrast, as macOS and iOS allow, muted and subtle
-text reach at least 7:1, and `--border` and `--input` at least 3:1. The other
-tokens stay as they are.
-
-## Forced colors
-
-In a forced colors mode, such as the contrast themes of Windows, the browser
-replaces every colour with the reader's own. Components keep their edges there,
-and show states such as a checked Switch or the current page in the system's
-highlight colour.
-
-When you use `Highlight` for something of your own, add
-`forced-color-adjust-none`. Without it, Chromium hides the text on it.
-
 ## Other tokens
 
 `--font-sans` and `--font-mono` use Geist when the app loads it as
@@ -149,3 +128,18 @@ style yourself.
   Read more
 </a>
 ```
+
+## More contrast
+
+When the reader asks for more contrast, as macOS and iOS allow, muted and subtle
+text reach at least 7:1, and `--border` and `--input` at least 3:1.
+
+## Forced colors
+
+In a forced colors mode, such as the contrast themes of Windows, the browser
+replaces every colour with the reader's own. Components keep their edges there,
+and show states such as a checked Switch or the current page in the system's
+highlight colour.
+
+When you use `Highlight` for something of your own, add
+`forced-color-adjust-none`. Without it, Chromium hides the text on it.

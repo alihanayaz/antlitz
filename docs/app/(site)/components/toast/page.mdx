@@ -55,6 +55,15 @@ there is usually better.
 
 <Preview file="toast" name="Variants" />
 
+## Placement
+
+`position` puts the toasts in a corner or at the middle of an edge: `top-start`,
+`top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end`. New
+ones appear nearest the edge.
+
+A toast shown while a [Dialog](/components/dialog) is open appears above it, but
+it can't be clicked until the dialog closes.
+
 ## Action
 
 <Preview file="toast" name="Action" />
@@ -79,12 +88,3 @@ region around the toasts. Translate both for a page in another language.
 
 Call `toast()` with the `id` of a toast on screen to replace it, for example
 when some work is done. The time starts over.
-
-## Placement
-
-`position` puts the toasts in a corner or at the middle of an edge: `top-start`,
-`top-center`, `top-end`, `bottom-start`, `bottom-center` or `bottom-end`. New
-ones appear nearest the edge.
-
-A toast shown while a [Dialog](/components/dialog) is open appears above it, but
-it can't be clicked until the dialog closes.

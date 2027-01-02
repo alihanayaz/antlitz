@@ -76,6 +76,29 @@ export function DatePicker() {
   );
 }
 
+export function RangePicker() {
+  const [stay, setStay] = useState<CalendarRange>({
+    start: "2027-01-12",
+    end: "2027-01-21",
+  });
+  const format = (date: string) =>
+    new Date(date).toLocaleDateString("en", {
+      dateStyle: "medium",
+      timeZone: "UTC",
+    });
+
+  return (
+    <>
+      <Button variant="outline" popoverTarget="calendar-stay">
+        {format(stay.start)} – {format(stay.end)}
+      </Button>
+      <Popover id="calendar-stay" align="start" aria-label="Your stay">
+        <Calendar range value={stay} onValueChange={setStay} />
+      </Popover>
+    </>
+  );
+}
+
 export function DateField() {
   const popover = useRef<HTMLDivElement>(null);
   const [date, setDate] = useState("");
@@ -132,28 +155,5 @@ export function DateField() {
       </Popover>
       <Button type="submit">Reserve</Button>
     </form>
-  );
-}
-
-export function RangePicker() {
-  const [stay, setStay] = useState<CalendarRange>({
-    start: "2027-01-12",
-    end: "2027-01-21",
-  });
-  const format = (date: string) =>
-    new Date(date).toLocaleDateString("en", {
-      dateStyle: "medium",
-      timeZone: "UTC",
-    });
-
-  return (
-    <>
-      <Button variant="outline" popoverTarget="calendar-stay">
-        {format(stay.start)} – {format(stay.end)}
-      </Button>
-      <Popover id="calendar-stay" align="start" aria-label="Your stay">
-        <Calendar range value={stay} onValueChange={setStay} />
-      </Popover>
-    </>
   );
 }
