@@ -2,6 +2,13 @@
 
 What changed in every release. A minor release may change the API, and its section then starts with the breaking changes. Changes of look follow under a heading of their own. Versions 0.0.0 to 0.9.0 were unpublished from npm and are not listed.
 
+## 0.28.2 (2027-01-02)
+
+### Fixes
+
+- The package is less than half as large, 253 kB instead of 550 kB, because it no longer has source maps. The script in your app stays the same.
+- The docs have a new address, [antlitz.alihanayaz.com](https://antlitz.alihanayaz.com). The links of the package lead there, and the old address redirects.
+
 ## 0.28.1 (2027-01-01)
 
 ### Fixes
