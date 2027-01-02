@@ -12,7 +12,7 @@ import {
 import { ICON_SIZES, SIZES } from "./shared";
 
 const COMMAND = "pnpm add antlitz";
-const LINK = "https://antlitz.vercel.app";
+const LINK = "https://antlitz.alihanayaz.com";
 
 export function Basic() {
   return <CopyButton text="pnpm add antlitz" />;

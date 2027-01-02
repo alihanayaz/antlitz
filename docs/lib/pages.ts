@@ -1,4 +1,4 @@
-export const siteUrl = "https://antlitz.vercel.app";
+export const siteUrl = "https://antlitz.alihanayaz.com";
 export const repositoryUrl = "https://github.com/alihanayaz/antlitz";
 
 const components = [

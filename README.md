@@ -4,7 +4,7 @@ A minimal neo-grotesque design system with atomic components and design tokens.
 Built for React and Tailwind CSS.
 
 **Not 1.0 yet.** A minor release may still change the API.
-[Versions](https://antlitz.vercel.app/#versions) says what to expect.
+[Versions](https://antlitz.alihanayaz.com/#versions) says what to expect.
 
 ## Requirements
 
@@ -45,8 +45,8 @@ export function Save() {
 
 In a Next.js app, import from `antlitz/next`. It has the same components and
 renders `Link` and `Image` through `next/link` and `next/image`.
-[Frameworks](https://antlitz.vercel.app/frameworks) shows the links of React
-Router, TanStack Start and Astro.
+[Frameworks](https://antlitz.alihanayaz.com/frameworks) shows the links of
+React Router, TanStack Start and Astro.
 
 For long texts from markdown or a CMS, import the Typeset stylesheet and put the
 content in an element with the `typeset` class.
@@ -57,14 +57,14 @@ content in an element with the `typeset` class.
 
 ## Documentation
 
-[antlitz.vercel.app](https://antlitz.vercel.app) has a page for every component,
-with live examples and its full API. The source is in [`docs/`](./docs). The
-[changelog](https://antlitz.vercel.app/changelog) lists what changed in every
-release.
+[antlitz.alihanayaz.com](https://antlitz.alihanayaz.com) has a page for every
+component, with live examples and its full API. The source is in
+[`docs/`](./docs). The [changelog](https://antlitz.alihanayaz.com/changelog)
+lists what changed in every release.
 
-[llms.txt](https://antlitz.vercel.app/llms.txt) lists the same pages as Markdown
-for coding agents. The antlitz skill makes an agent read them before it uses a
-component.
+[llms.txt](https://antlitz.alihanayaz.com/llms.txt) lists the same pages as
+Markdown for coding agents. The antlitz skill makes an agent read them before it
+uses a component.
 
 ```sh
 pnpm dlx skills add alihanayaz/antlitz

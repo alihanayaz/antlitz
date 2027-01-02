@@ -15,9 +15,9 @@ What changed in every release. A minor release may change the API, and its secti
 
 ### New
 
-- Combobox: `multiple` lets the reader [pick several items](https://antlitz.vercel.app/components/combobox#multiple), such as cities or tags. Each one has a button that removes it, and Backspace removes the last. The value is an array, and a form sends every item.
-- The Theme page has a [theme to try](https://antlitz.vercel.app/styles/theme#try-it): pick a hue and the corners, and copy the result.
-- The docs show how to [ask for a date in a form](https://antlitz.vercel.app/components/calendar#in-a-form), how to give a [Dialog an address of its own](https://antlitz.vercel.app/components/dialog#with-an-address-of-its-own) in React Router, and [how much script](https://antlitz.vercel.app/#size) the components add. Every component page links to its source.
+- Combobox: `multiple` lets the reader [pick several items](https://antlitz.alihanayaz.com/components/combobox#multiple), such as cities or tags. Each one has a button that removes it, and Backspace removes the last. The value is an array, and a form sends every item.
+- The Theme page has a [theme to try](https://antlitz.alihanayaz.com/styles/theme#try-it): pick a hue and the corners, and copy the result.
+- The docs show how to [ask for a date in a form](https://antlitz.alihanayaz.com/components/calendar#in-a-form), how to give a [Dialog an address of its own](https://antlitz.alihanayaz.com/components/dialog#with-an-address-of-its-own) in React Router, and [how much script](https://antlitz.alihanayaz.com/#size) the components add. Every component page links to its source.
 
 ### Fixes
 
@@ -43,14 +43,14 @@ What changed in every release. A minor release may change the API, and its secti
 
 ### New
 
-- [Calendar](https://antlitz.vercel.app/components/calendar) component: a month of days to pick a date or a range from. It has limits, disabled days and the language of your choice, and works from the keyboard. In a Popover, it is a date picker.
+- [Calendar](https://antlitz.alihanayaz.com/components/calendar) component: a month of days to pick a date or a range from. It has limits, disabled days and the language of your choice, and works from the keyboard. In a Popover, it is a date picker.
 - Alert: `title` puts a line in bold above the text.
 - CodeBlock: `lineNumbers` numbers the lines. `highlightedLines`, `addedLines` and `removedLines` take the numbers of the lines to mark, such as `highlightedLines={[2, 3]}`. An added line has a `+` beside it and a removed line a `-`. Numbers and signs aren't copied with the code.
-- A [skill for coding agents](https://antlitz.vercel.app/#coding-agents) makes an agent read the page of a component before it uses one. `pnpm dlx skills add alihanayaz/antlitz` installs it.
-- Guides show how to [build your own components](https://antlitz.vercel.app/your-own-components) with antlitz, and how to use it with [React Router, TanStack Start and Astro](https://antlitz.vercel.app/frameworks).
-- Two more example pages to copy: [pricing](https://antlitz.vercel.app/examples/pricing) and [checkout](https://antlitz.vercel.app/examples/checkout).
-- The docs show a [Dialog as a sheet](https://antlitz.vercel.app/components/dialog#sheet-on-a-phone) on a phone, a [Dialog with an address of its own](https://antlitz.vercel.app/components/dialog#with-an-address-of-its-own) in Next.js and a [Select with a placeholder](https://antlitz.vercel.app/components/select#placeholder).
-- The [changelog](https://antlitz.vercel.app/changelog) is a page of the docs, and [Versions](https://antlitz.vercel.app/#versions) says what a new version may change.
+- A [skill for coding agents](https://antlitz.alihanayaz.com/#coding-agents) makes an agent read the page of a component before it uses one. `pnpm dlx skills add alihanayaz/antlitz` installs it.
+- Guides show how to [build your own components](https://antlitz.alihanayaz.com/your-own-components) with antlitz, and how to use it with [React Router, TanStack Start and Astro](https://antlitz.alihanayaz.com/frameworks).
+- Two more example pages to copy: [pricing](https://antlitz.alihanayaz.com/examples/pricing) and [checkout](https://antlitz.alihanayaz.com/examples/checkout).
+- The docs show a [Dialog as a sheet](https://antlitz.alihanayaz.com/components/dialog#sheet-on-a-phone) on a phone, a [Dialog with an address of its own](https://antlitz.alihanayaz.com/components/dialog#with-an-address-of-its-own) in Next.js and a [Select with a placeholder](https://antlitz.alihanayaz.com/components/select#placeholder).
+- The [changelog](https://antlitz.alihanayaz.com/changelog) is a page of the docs, and [Versions](https://antlitz.alihanayaz.com/#versions) says what a new version may change.
 
 ### Fixes
 
@@ -74,7 +74,7 @@ What changed in every release. A minor release may change the API, and its secti
 - Popover: `as="span"` for one inside a paragraph.
 - The docs have a search. ⌘K or Ctrl K opens it, and it knows other names too, so "modal" finds Dialog.
 - On a wide screen, every page of the docs lists its sections.
-- A guide shows how to [add a colour](https://antlitz.vercel.app/styles/theme#adding-a-colour) to the theme.
+- A guide shows how to [add a colour](https://antlitz.alihanayaz.com/styles/theme#adding-a-colour) to the theme.
 
 ### Fixes
 
@@ -107,8 +107,8 @@ What changed in every release. A minor release may change the API, and its secti
 - `flush` variant for List, Accordion and Table, for one that sits directly on a page. Its text and its lines keep to the edge of the text around it.
 - MenuItem: `checked` puts a tick on the chosen item of several. With `role="menuitemcheckbox"`, an item turns on and off on its own.
 - MenuItem: `command` and `commandFor` work as on a Button, for example to open a Dialog.
-- The docs have example pages to copy: an [article](https://antlitz.vercel.app/examples/article), [orders](https://antlitz.vercel.app/examples/orders), a [post list](https://antlitz.vercel.app/examples/post-list), [settings](https://antlitz.vercel.app/examples/settings), a [sign-in form](https://antlitz.vercel.app/examples/sign-in) and a [team](https://antlitz.vercel.app/examples/team). There are guides for [dark mode](https://antlitz.vercel.app/styles/dark-mode), [errors from a server](https://antlitz.vercel.app/components/field#server-errors) and [React Hook Form](https://antlitz.vercel.app/components/field#react-hook-form).
-- Every page of the docs is also plain Markdown for coding agents. [llms.txt](https://antlitz.vercel.app/llms.txt) lists them all.
+- The docs have example pages to copy: an [article](https://antlitz.alihanayaz.com/examples/article), [orders](https://antlitz.alihanayaz.com/examples/orders), a [post list](https://antlitz.alihanayaz.com/examples/post-list), [settings](https://antlitz.alihanayaz.com/examples/settings), a [sign-in form](https://antlitz.alihanayaz.com/examples/sign-in) and a [team](https://antlitz.alihanayaz.com/examples/team). There are guides for [dark mode](https://antlitz.alihanayaz.com/styles/dark-mode), [errors from a server](https://antlitz.alihanayaz.com/components/field#server-errors) and [React Hook Form](https://antlitz.alihanayaz.com/components/field#react-hook-form).
+- Every page of the docs is also plain Markdown for coding agents. [llms.txt](https://antlitz.alihanayaz.com/llms.txt) lists them all.
 
 ### Fixes
 
@@ -155,7 +155,7 @@ What changed in every release. A minor release may change the API, and its secti
 - CopyButton component: a button that puts text on the clipboard and says whether that worked. `useCopy` is the script behind it, for a button of your own.
 - `antlitz/next` has NavLink: a Link that sets `aria-current` when it points to the current page or to the section around it.
 - Dialog: `open` and `onOpenChange` props tie it to your own state, for when something other than a button opens or closes it.
-- Image, Avatar and Checkbox render on the server. On a page without other client components, each adds less than 1 kB of script instead of 16 kB. With webpack, as in Next.js 15, that takes [one setting](https://antlitz.vercel.app/#next-js).
+- Image, Avatar and Checkbox render on the server. On a page without other client components, each adds less than 1 kB of script instead of 16 kB. With webpack, as in Next.js 15, that takes [one setting](https://antlitz.alihanayaz.com/#next-js).
 
 ### Fixes
 
@@ -167,7 +167,7 @@ What changed in every release. A minor release may change the API, and its secti
 
 ### New
 
-- antlitz has a logo: its name, with two eyes in the first letter. The files and the rules for using them are on the [brand page](https://antlitz.vercel.app/brand), and the docs site has a new look to match.
+- antlitz has a logo: its name, with two eyes in the first letter. The files and the rules for using them are on the [brand page](https://antlitz.alihanayaz.com/brand), and the docs site has a new look to match.
 - `antlitz init` opens with the logo and names what it found in the project: the framework, Tailwind CSS and the package manager. Without a terminal, in CI for example, the output stays plain text.
 
 ## 0.21.0 (2026-12-24)
