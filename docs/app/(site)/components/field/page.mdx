@@ -19,8 +19,7 @@ connect the parts. For an `id` that never changes, set one on the control.
 
 A [SegmentedControl](/components/segmented-control), a
 [ButtonGroup](/components/button-group) or a [Calendar](/components/calendar)
-takes its name from the `label` too. For radios or several checkboxes, use a
-[Fieldset](/components/fieldset).
+takes its name from the `label` too.
 
 ## Usage
 
@@ -56,8 +55,8 @@ control instead of in the browser's bubble. Submit the empty form above to see
 it.
 
 Nothing is red when the page loads. A field is checked after someone has edited
-it or tried to submit the form, and a failed submit moves focus to the first
-field that needs a change.
+it or tried to submit the form. A failed submit moves focus to the first field
+that needs a change.
 
 The words are the browser's, in the reader's language. For your own, call the
 native `setCustomValidity` on the control. `error` replaces the reason, and
@@ -117,5 +116,5 @@ off the messages of the browser.
 
 ## Related
 
-For several controls with one label and one error, use
-[Fieldset](/components/fieldset).
+For radios, several checkboxes or other controls with one label and one error,
+use [Fieldset](/components/fieldset).

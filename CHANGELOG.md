@@ -155,7 +155,7 @@ What changed in every release. A minor release may change the API, and its secti
 - CopyButton component: a button that puts text on the clipboard and says whether that worked. `useCopy` is the script behind it, for a button of your own.
 - `antlitz/next` has NavLink: a Link that sets `aria-current` when it points to the current page or to the section around it.
 - Dialog: `open` and `onOpenChange` props tie it to your own state, for when something other than a button opens or closes it.
-- Image, Avatar and Checkbox render on the server. On a page without other client components, each adds less than 1 kB of script instead of 16 kB. With webpack, as in Next.js 15, that takes [one setting](https://antlitz.alihanayaz.com/#next-js).
+- Image, Avatar and Checkbox render on the server. On a page without other client components, each adds less than 1 kB of script instead of 16 kB. With webpack, as in Next.js 15, that takes [one setting](https://antlitz.alihanayaz.com/frameworks#next-js).
 
 ### Fixes
 
