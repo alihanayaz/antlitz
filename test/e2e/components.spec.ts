@@ -155,45 +155,6 @@ test("a button keeps the focus while it is loading", async ({ page }) => {
   await expect(button).toBeFocused();
 });
 
-test("the marks of a code block line up with their lines", async ({ page }) => {
-  await page.goto("/components/code-block");
-  const marks = page.locator("main [style*='grid-area']");
-  await expect(marks).toHaveCount(3);
-
-  for (const mark of await marks.all()) {
-    const { line, box } = await mark.evaluate((element) => {
-      const row = Number(element.style.gridRowStart);
-      const body = element.parentElement!.parentElement!;
-      const text = body.querySelector("pre")!.firstChild!;
-      const lines = text.textContent!.split("\n");
-      const start = lines.slice(0, row - 1).join("\n").length + 1;
-      const range = document.createRange();
-      range.setStart(text, start);
-      range.setEnd(text, start + lines[row - 1].length);
-      return {
-        line: range.getBoundingClientRect().toJSON() as DOMRect,
-        box: body.getBoundingClientRect().toJSON() as DOMRect,
-      };
-    });
-    const { top, bottom, left, right } = await rect(mark);
-
-    near((top + bottom) / 2, (line.top + line.bottom) / 2);
-    near(left, box.left);
-    near(right, box.right);
-  }
-});
-
-test("a label dims with its control, not with an option", async ({ page }) => {
-  const label = (text: string) => page.locator("label", { hasText: text });
-
-  await page.goto("/components/label");
-  await expect(label("Disabled input")).toHaveCSS("opacity", "0.5");
-  await expect(label("Disabled checkbox")).toHaveCSS("opacity", "0.5");
-
-  await page.goto("/components/select");
-  await expect(label("Country")).toHaveCSS("opacity", "1");
-});
-
 test("a checkbox lines up with the text of its table row", async ({ page }) => {
   await page.goto("/demo/orders");
   const box = await rect(page.getByLabel("Select order 1046"));
@@ -239,6 +200,34 @@ for (const component of ["code", "kbd"]) {
     expect(new Set(heights).size).toBe(1);
   });
 }
+
+test("the marks of a code block line up with their lines", async ({ page }) => {
+  await page.goto("/components/code-block");
+  const marks = page.locator("main [style*='grid-area']");
+  await expect(marks).toHaveCount(3);
+
+  for (const mark of await marks.all()) {
+    const { line, box } = await mark.evaluate((element) => {
+      const row = Number(element.style.gridRowStart);
+      const body = element.parentElement!.parentElement!;
+      const text = body.querySelector("pre")!.firstChild!;
+      const lines = text.textContent!.split("\n");
+      const start = lines.slice(0, row - 1).join("\n").length + 1;
+      const range = document.createRange();
+      range.setStart(text, start);
+      range.setEnd(text, start + lines[row - 1].length);
+      return {
+        line: range.getBoundingClientRect().toJSON() as DOMRect,
+        box: body.getBoundingClientRect().toJSON() as DOMRect,
+      };
+    });
+    const { top, bottom, left, right } = await rect(mark);
+
+    near((top + bottom) / 2, (line.top + line.bottom) / 2);
+    near(left, box.left);
+    near(right, box.right);
+  }
+});
 
 test("a code block too wide for its box scrolls from the keyboard", async ({
   page,
@@ -292,19 +281,6 @@ test("a disclosure's focus ring stays inside its clipped box", async ({
   expect(ring.reach).toBeLessThanOrEqual(0);
 });
 
-test("a link into a closed disclosure opens it and scrolls to the target", async ({
-  page,
-}) => {
-  await page.goto("/components/disclosure");
-  const target = page.locator("details").getByText("The lg padding.");
-
-  await target.evaluate((element) => {
-    element.id = "target";
-    location.hash = "target";
-  });
-  await expect(target).toBeInViewport();
-});
-
 for (const [reducedMotion, title] of [
   ["no-preference", "a disclosure grows and fades as it opens and closes"],
   ["reduce", "a disclosure opens and closes at once when motion is reduced"],
@@ -349,6 +325,19 @@ for (const [reducedMotion, title] of [
   });
 }
 
+test("a link into a closed disclosure opens it and scrolls to the target", async ({
+  page,
+}) => {
+  await page.goto("/components/disclosure");
+  const target = page.locator("details").getByText("The lg padding.");
+
+  await target.evaluate((element) => {
+    element.id = "target";
+    location.hash = "target";
+  });
+  await expect(target).toBeInViewport();
+});
+
 test("a required radio group is marked once, on its legend", async ({
   page,
 }) => {
@@ -358,61 +347,6 @@ test("a required radio group is marked once, on its legend", async ({
 
   await expect(marks).toHaveCount(1);
   await expect(plan.locator("legend").getByText("*")).toBeVisible();
-});
-
-for (const [component, selector] of [
-  ["alert", "main div:has(> svg, > a)"],
-  ["label", "main label:has(> a)"],
-]) {
-  test(`a link in the text of ${component} stays part of the sentence`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
-    await page.goto(`/components/${component}`);
-
-    const gap = await page
-      .locator(`${selector}:has(> .link)`)
-      .first()
-      .evaluate((element) => {
-        const link = element.querySelector(":scope > .link")!;
-        const range = document.createRange();
-        range.selectNodeContents(link.previousSibling!);
-        const text = [...range.getClientRects()].at(-1)!;
-        const start = link.getClientRects()[0];
-        return { x: start.left - text.right, y: start.bottom - text.bottom };
-      });
-
-    expect(Math.abs(gap.x)).toBeLessThan(6);
-    near(gap.y, 0);
-  });
-}
-
-test("a long address wraps on a phone instead of leaving its box", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-
-  for (const [path, selector] of [
-    ["alert", "main div:has(> svg) > strong"],
-    ["disclosure", "main summary"],
-    ["field", 'main [class*="grid"] > label'],
-    ["heading", "main h1"],
-  ]) {
-    await page.goto(`/components/${path}`);
-    await withoutScripts(page);
-
-    const isInside = await page
-      .locator(selector)
-      .first()
-      .evaluate((element) => {
-        element.firstChild!.textContent =
-          "alexandra.konstantinopoulos@accounting.example-company.com";
-        const range = document.createRange();
-        range.selectNodeContents(element);
-        return range.getBoundingClientRect().right <= innerWidth - 16;
-      });
-    expect(isInside, path).toBe(true);
-  }
 });
 
 test("an image drops its loading background once it has loaded", async ({
@@ -478,6 +412,17 @@ test("an input keeps its button inside at any width", async ({ page }) => {
   );
 });
 
+test("a label dims with its control, not with an option", async ({ page }) => {
+  const label = (text: string) => page.locator("label", { hasText: text });
+
+  await page.goto("/components/label");
+  await expect(label("Disabled input")).toHaveCSS("opacity", "0.5");
+  await expect(label("Disabled checkbox")).toHaveCSS("opacity", "0.5");
+
+  await page.goto("/components/select");
+  await expect(label("Country")).toHaveCSS("opacity", "1");
+});
+
 test("an external link's arrow stays out of its accessible name", async ({
   page,
   browserName,
@@ -504,6 +449,33 @@ test("an external link's arrow stays out of its accessible name", async ({
     expect(nodes[0].name?.value).toBe("External link (opens in new tab)");
   }
 });
+
+for (const [component, selector] of [
+  ["alert", "main div:has(> svg, > a)"],
+  ["label", "main label:has(> a)"],
+]) {
+  test(`a link in the text of ${component} stays part of the sentence`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto(`/components/${component}`);
+
+    const gap = await page
+      .locator(`${selector}:has(> .link)`)
+      .first()
+      .evaluate((element) => {
+        const link = element.querySelector(":scope > .link")!;
+        const range = document.createRange();
+        range.selectNodeContents(link.previousSibling!);
+        const text = [...range.getClientRects()].at(-1)!;
+        const start = link.getClientRects()[0];
+        return { x: start.left - text.right, y: start.bottom - text.bottom };
+      });
+
+    expect(Math.abs(gap.x)).toBeLessThan(6);
+    near(gap.y, 0);
+  });
+}
 
 test("a nav lines its links up with a button among them", async ({ page }) => {
   await page.goto("/components/nav");
@@ -735,6 +707,34 @@ test("hidden text in a wide table doesn't widen the page", async ({ page }) => {
     });
 
   expect(isWider).toBe(false);
+});
+
+test("a long address wraps on a phone instead of leaving its box", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+
+  for (const [path, selector] of [
+    ["alert", "main div:has(> svg) > strong"],
+    ["disclosure", "main summary"],
+    ["field", 'main [class*="grid"] > label'],
+    ["heading", "main h1"],
+  ]) {
+    await page.goto(`/components/${path}`);
+    await withoutScripts(page);
+
+    const isInside = await page
+      .locator(selector)
+      .first()
+      .evaluate((element) => {
+        element.firstChild!.textContent =
+          "alexandra.konstantinopoulos@accounting.example-company.com";
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect().right <= innerWidth - 16;
+      });
+    expect(isInside, path).toBe(true);
+  }
 });
 
 test.describe("in a right-to-left page", () => {

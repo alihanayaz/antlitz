@@ -17,6 +17,9 @@ vi.mock("node:child_process", () => ({
 
 const { init } = await import("../../src/cli/init");
 
+const NEXT = { next: "16.0.0", tailwindcss: "^4.1.0" };
+const THEME = '@import "antlitz/theme.css";';
+
 const output: string[] = [];
 
 beforeAll(() => {
@@ -55,25 +58,10 @@ async function run(
   };
 }
 
-async function patch(stylesheet: string | null) {
-  const cwd = mkdtempSync(path.join(tmpdir(), "antlitz-init-"));
-  writeFileSync(
-    path.join(cwd, "package.json"),
-    JSON.stringify({
-      dependencies: { next: "16.0.0", tailwindcss: "^4.1.0" },
-    }),
-  );
-  writeFileSync(path.join(cwd, "package-lock.json"), "{}");
-  mkdirSync(path.join(cwd, "app"));
-  if (stylesheet !== null) {
-    writeFileSync(path.join(cwd, "app/globals.css"), stylesheet);
-  }
-
-  await init({ yes: true, cwd });
-  return readFileSync(path.join(cwd, "app/globals.css"), "utf8");
+async function patch(stylesheet: string) {
+  const { read } = await run(NEXT, { "app/globals.css": stylesheet });
+  return read("app/globals.css");
 }
-
-const THEME = '@import "antlitz/theme.css";';
 
 const NEXT_STARTER = `@import "tailwindcss";
 
@@ -180,13 +168,32 @@ describe("antlitz init", () => {
   });
 
   it("creates the stylesheet when there is none", async () => {
-    expect(await patch(null)).toBe(`@import "tailwindcss";\n${THEME}\n`);
+    const { read } = await run(NEXT);
+
+    expect(read("app/globals.css")).toBe(`@import "tailwindcss";\n${THEME}\n`);
   });
 
   it("keeps Windows line endings", async () => {
     expect(await patch('@import "tailwindcss";\r\nbody {}\r\n')).toBe(
       `@import "tailwindcss";\r\n${THEME}\r\nbody {}\r\n`,
     );
+  });
+});
+
+describe("antlitz init in a Next.js project without Tailwind", () => {
+  it("installs the PostCSS plugin and writes its config", async () => {
+    const result = await run({ next: "16.0.0" }, { "app/globals.css": "" });
+
+    expect(result.installed).toEqual([
+      "add",
+      "antlitz",
+      "tailwindcss@^4",
+      "@tailwindcss/postcss@^4",
+    ]);
+    expect(result.read("postcss.config.mjs")).toContain(
+      '"@tailwindcss/postcss"',
+    );
+    expect(result.output).not.toContain("@tailwindcss/vite");
   });
 });
 
@@ -251,61 +258,6 @@ describe("antlitz init in a Vite project", () => {
   });
 });
 
-describe("antlitz init and the styles of a template", () => {
-  const next = { next: "16.0.0", tailwindcss: "^4.1.0" };
-
-  it.each([
-    ["as they are", NEXT_STARTER],
-    ["with other line endings", NEXT_STARTER.replaceAll("\n", "\r\n")],
-  ])("replaces the ones of create-next-app %s", async (_, stylesheet) => {
-    const result = await run(next, { "app/globals.css": stylesheet });
-
-    expect(result.read("app/globals.css")).toBe(
-      `@import "tailwindcss";
-${THEME}
-
-@theme inline {
-  --font-sans: var(--font-geist-sans, sans-serif);
-  --font-mono: var(--font-geist-mono, monospace);
-}
-`,
-    );
-    expect(result.output).toContain("Replaced the styles of create-next-app");
-  });
-
-  it("keeps the font of create-react-router", async () => {
-    const result = await run(
-      { vite: "^8.0.0", tailwindcss: "^4.1.0" },
-      { "app/app.css": REACT_ROUTER_STARTER },
-    );
-    const stylesheet = result.read("app/app.css");
-
-    expect(stylesheet).toContain('--font-sans: "Inter"');
-    expect(stylesheet).not.toContain("color-scheme");
-  });
-
-  it("leaves a changed stylesheet as it is and names what clashes", async () => {
-    const changed = `${NEXT_STARTER}\nh1,\nh2 {\n  color: red;\n}\n`;
-    const result = await run(next, { "app/globals.css": changed });
-
-    expect(result.read("app/globals.css")).toBe(
-      changed.replace("\n", `\n${THEME}\n`),
-    );
-    expect(result.output).toContain(
-      "win over antlitz: --background, --foreground, body, h1, h2.",
-    );
-  });
-
-  it("says nothing about styles that don't clash", async () => {
-    const result = await run(next, {
-      "app/globals.css":
-        '@import "tailwindcss";\n@layer base {\n  h1 {\n    color: red;\n  }\n}\n.card {\n  color: red;\n}\n',
-    });
-
-    expect(result.output).not.toContain("win over antlitz");
-  });
-});
-
 describe("antlitz init in other frameworks", () => {
   it.each([
     ["React Router", { vite: "^8.0.0" }, "app/app.css"],
@@ -342,28 +294,64 @@ describe("antlitz init in other frameworks", () => {
   });
 });
 
-describe("antlitz init in a Next.js project without Tailwind", () => {
-  it("installs the PostCSS plugin and writes its config", async () => {
-    const result = await run({ next: "16.0.0" }, { "app/globals.css": "" });
+describe("antlitz init and the styles of a template", () => {
+  it.each([
+    ["as they are", NEXT_STARTER],
+    ["with other line endings", NEXT_STARTER.replaceAll("\n", "\r\n")],
+  ])("replaces the ones of create-next-app %s", async (_, stylesheet) => {
+    const result = await run(NEXT, { "app/globals.css": stylesheet });
 
-    expect(result.installed).toEqual([
-      "add",
-      "antlitz",
-      "tailwindcss@^4",
-      "@tailwindcss/postcss@^4",
-    ]);
-    expect(result.read("postcss.config.mjs")).toContain(
-      '"@tailwindcss/postcss"',
+    expect(result.read("app/globals.css")).toBe(
+      `@import "tailwindcss";
+${THEME}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans, sans-serif);
+  --font-mono: var(--font-geist-mono, monospace);
+}
+`,
     );
-    expect(result.output).not.toContain("@tailwindcss/vite");
+    expect(result.output).toContain("Replaced the styles of create-next-app");
+  });
+
+  it("keeps the font of create-react-router", async () => {
+    const result = await run(
+      { vite: "^8.0.0", tailwindcss: "^4.1.0" },
+      { "app/app.css": REACT_ROUTER_STARTER },
+    );
+    const stylesheet = result.read("app/app.css");
+
+    expect(stylesheet).toContain('--font-sans: "Inter"');
+    expect(stylesheet).not.toContain("color-scheme");
+  });
+
+  it("leaves a changed stylesheet as it is and names what clashes", async () => {
+    const changed = `${NEXT_STARTER}\nh1,\nh2 {\n  color: red;\n}\n`;
+    const result = await run(NEXT, { "app/globals.css": changed });
+
+    expect(result.read("app/globals.css")).toBe(
+      changed.replace("\n", `\n${THEME}\n`),
+    );
+    expect(result.output).toContain(
+      "win over antlitz: --background, --foreground, body, h1, h2.",
+    );
+  });
+
+  it("says nothing about styles that don't clash", async () => {
+    const result = await run(NEXT, {
+      "app/globals.css":
+        '@import "tailwindcss";\n@layer base {\n  h1 {\n    color: red;\n  }\n}\n.card {\n  color: red;\n}\n',
+    });
+
+    expect(result.output).not.toContain("win over antlitz");
   });
 });
 
 describe("antlitz init greeting", () => {
   it("names what it found in the project", async () => {
-    expect(
-      (await run({ next: "16.0.0", tailwindcss: "^4.1.0" })).output,
-    ).toContain("Next.js, Tailwind CSS v4, pnpm");
+    expect((await run(NEXT)).output).toContain(
+      "Next.js, Tailwind CSS v4, pnpm",
+    );
     expect((await run({ vite: "^7.0.0" })).output).toContain("Vite, pnpm");
   });
 
