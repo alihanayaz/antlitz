@@ -1,7 +1,7 @@
 "use client";
 
 import type * as React from "react";
-import { useCopy } from "@/hooks";
+import { useCopy } from "@/hooks/use-copy";
 
 type ByStatus<T> = Record<ReturnType<typeof useCopy>["status"], T>;
 

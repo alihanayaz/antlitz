@@ -1,5 +1,5 @@
 export * from "@/components";
 export * from "@/components/image";
 export * from "@/components/link";
-export * from "@/hooks";
+export { useCopy } from "@/hooks/use-copy";
 export { cn } from "@/lib";
