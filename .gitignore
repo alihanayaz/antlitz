@@ -10,9 +10,7 @@ dist/
 # misc
 .DS_Store
 *.log
-.env
-.env.*
-!.env.example
+.env*
 
 # docs
 docs/.next/
@@ -25,4 +23,3 @@ docs/AGENTS.md
 # tests
 test-results/
 playwright-report/
-blob-report/
