@@ -279,8 +279,7 @@ function ToastItem({
         onClick={() => toast.dismiss(item.id)}
       >
         <Icon size={14}>
-          <path d="M18 6 6 18" />
-          <path d="m6 6 12 12" />
+          <path d="M18 6 6 18M6 6l12 12" />
         </Icon>
       </button>
     </li>
