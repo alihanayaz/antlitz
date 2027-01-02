@@ -26,7 +26,7 @@ export async function pageAsMarkdown(markdownFile: string) {
 }
 
 export async function pageSummary(href: string) {
-  if (href === "/") return "Installation, first steps and Next.js.";
+  if (href === "/") return "Reasons to use it, installation and first steps.";
 
   const markdown = await pageAsMarkdown(markdownPath(href));
   const [, summary] = markdown.split("\n\n");

@@ -6,6 +6,17 @@ Built for React and Tailwind CSS.
 **Not 1.0 yet.** A minor release may still change the API.
 [Versions](https://antlitz.alihanayaz.com/#versions) says what to expect.
 
+## Why antlitz
+
+- **A look of its own.** Square corners, black and white, and type instead of
+  decoration. The colours and the corners are yours to [change](https://antlitz.alihanayaz.com/styles/theme).
+- **One look for interface and text.** An article from markdown or a CMS matches
+  the components, through [Typeset](https://antlitz.alihanayaz.com/styles/typeset).
+- **Light on script.** Most components are native HTML elements. Button, Input,
+  Field and Dialog together add [16 kB](https://antlitz.alihanayaz.com/#size), compressed.
+- **A package to update.** A fix comes with the next version, and your project
+  holds no code of the components.
+
 ## Requirements
 
 React 19 and Tailwind CSS 4.1 or later. Next.js 15 or 16 is optional. The `init`
